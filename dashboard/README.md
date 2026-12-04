@@ -1,0 +1,30 @@
+# Panel personal · oriolhuguet.com/dashboard
+
+Next.js 15 (App Router). Acceso solo con contraseña (cookie firmada, 30 días, 8 intentos/15 min por IP). Todo el contenido vive bajo `/dashboard`.
+
+## Desplegar en Vercel
+Esta carpeta vive en el repositorio de la web (`oriolhuguetmarcapersonal/dashboard`) y se despliega como un **segundo proyecto de Vercel**. La web principal (`oriolhuguet.com`) reenvía `/dashboard` a ese proyecto con un *rewrite* en su `vercel.json`, y `.vercelignore` evita que el código del panel se publique como archivos estáticos de la web.
+
+1. Vercel → **Add New → Project** → importa el repositorio `oriolhuguetmarcapersonal` otra vez.
+   - **Project Name:** `oriolhuguet-dashboard` (si está cogido, avisa: hay que cambiar el destino del rewrite en el `vercel.json` de la raíz).
+   - **Root Directory:** `dashboard`. Framework: Next.js (se detecta solo).
+2. **Settings → Environment Variables** (Production): `DASH_PASSWORD_HASH` y `SESSION_SECRET`.
+3. **Storage → Create → Upstash Redis** (plan gratis) → *Connect to Project*. Añade solo `KV_REST_API_URL` y `KV_REST_API_TOKEN`. Sin esto los datos solo se guardan en el navegador.
+4. **Redeploy**. El panel queda en `https://www.oriolhuguet.com/dashboard`.
+
+## App en el móvil
+Abre `oriolhuguet.com/dashboard` en el móvil y añádelo a la pantalla de inicio (iPhone: Safari → Compartir → *Añadir a pantalla de inicio*; Android: Chrome → ⋮ → *Instalar app*). Se abre a pantalla completa, con barra de pestañas abajo (Inicio, Agenda, Proyectos, Finanzas y Más). El service worker no guarda datos en caché: todo se lee siempre de la nube.
+
+## Cambiar la contraseña
+`PW='nueva-contraseña' node scripts/hash-password.mjs` → copia las dos líneas a Vercel (Environment Variables) y redeploy. Cambiar `SESSION_SECRET` cierra todas las sesiones.
+
+## Cómo está montado
+- `src/middleware.ts`: bloquea todo (páginas y API) sin sesión válida.
+- `src/app/api/data/[key]`: almacén clave-valor (Upstash Redis). Cada lista/tabla es una clave.
+- `src/components/RecordList.tsx`: tabla/tablero/formulario genérico; casi todas las secciones son configuración de este componente.
+- Proyectos: `proj:<id>:tasks|meetings|fin|folders|clubs|cal…`. Plantilla “Con CRM de clubes” (Recomed) añade CRM y clasificación.
+
+## Integraciones (estado)
+- **Google Calendar**: embebido (pestaña Planning → Calendario) + botón “GCal ↗” en cada evento. Sincronización bidireccional = requiere OAuth de Google (siguiente fase).
+- **Drive / carpetas locales**: enlaces y rutas de referencia por proyecto. Una web alojada no puede leer tu disco.
+- **Mapa**: Leaflet + OpenStreetMap (sin API key). Pegar un enlace de Google Maps fija el pin.

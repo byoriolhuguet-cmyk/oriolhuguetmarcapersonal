@@ -1,0 +1,23 @@
+{
+  "name": "Oriol · Panel",
+  "short_name": "Panel",
+  "description": "Panel personal de Oriol Huguet",
+  "lang": "es",
+  "id": "/dashboard/",
+  "start_url": "/dashboard/home",
+  "scope": "/dashboard/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    { "src": "/dashboard/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/dashboard/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/dashboard/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agenda", "url": "/dashboard/planning" },
+    { "name": "Proyectos", "url": "/dashboard/projects" },
+    { "name": "Finanzas", "url": "/dashboard/finance" }
+  ]
+}

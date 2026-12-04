@@ -1,0 +1,19 @@
+'use client';
+import { PageHead, Tabs, NoteBox } from '@/components/ui';
+import RecordList from '@/components/RecordList';
+
+export default function Career() {
+  return (
+    <>
+      <PageHead n="07" title="Career" sub="Experiencia, CV, habilidades, networking y plan de carrera." />
+      <Tabs tabs={[
+        { id: 'exp', label: 'Experiencia', node: <RecordList storeKey="car:exp" titleField="role" sort={{ key: 'start', dir: 'desc' }} fields={[{ key: 'role', label: 'Puesto' }, { key: 'company', label: 'Organización' }, { key: 'start', label: 'Inicio', type: 'date' }, { key: 'end', label: 'Fin (vacío = actual)', type: 'date' }, { key: 'desc', label: 'Funciones', type: 'long' }, { key: 'wins', label: 'Logros', type: 'long' }]} columns={['role', 'company', 'start', 'end']} addLabel="Nueva experiencia" /> },
+        { id: 'cv', label: 'CV y portfolio', node: <div className="stack"><RecordList storeKey="car:cv" titleField="name" fields={[{ key: 'name', label: 'Documento' }, { key: 'kind', label: 'Tipo', type: 'select', options: ['CV', 'Portfolio', 'LinkedIn', 'Web personal', 'Carta de presentación', 'Otro'] }, { key: 'url', label: 'Enlace', type: 'url' }, { key: 'version', label: 'Versión' }, { key: 'updated', label: 'Actualizado', type: 'date' }]} columns={['name', 'kind', 'version', 'updated', 'url']} addLabel="Añadir documento" /><NoteBox storeKey="car:pitch" label="Mi pitch personal (30 segundos)" rows={4} /></div> },
+        { id: 'skills', label: 'Habilidades', node: <RecordList storeKey="car:skills" titleField="skill" groupBy="category" fields={[{ key: 'skill', label: 'Habilidad' }, { key: 'category', label: 'Categoría', type: 'select', options: ['Clínica', 'Negocio', 'Marketing', 'Técnica', 'Idiomas', 'Liderazgo', 'Otra'] }, { key: 'level', label: 'Nivel', type: 'rating' }, { key: 'target', label: 'Objetivo', type: 'rating' }]} columns={['skill', 'category', 'level', 'target']} filters={['category']} addLabel="Nueva habilidad" /> },
+        { id: 'net', label: 'Networking', node: <RecordList storeKey="car:net" titleField="name" sort={{ key: 'last', dir: 'desc' }} fields={[{ key: 'name', label: 'Nombre' }, { key: 'company', label: 'Organización' }, { key: 'role', label: 'Cargo' }, { key: 'how', label: 'Cómo nos conocimos' }, { key: 'last', label: 'Último contacto', type: 'date' }, { key: 'next', label: 'Siguiente paso' }, { key: 'url', label: 'LinkedIn / web', type: 'url' }, { key: 'notes', label: 'Notas', type: 'long' }]} columns={['name', 'company', 'role', 'last', 'next']} addLabel="Nuevo contacto" /> },
+        { id: 'opp', label: 'Oportunidades', node: <RecordList storeKey="car:opps" titleField="title" groupBy="stage" defaultView="board" fields={[{ key: 'title', label: 'Oportunidad' }, { key: 'company', label: 'Organización' }, { key: 'kind', label: 'Tipo', type: 'select', options: ['Empleo', 'Prácticas', 'Beca', 'Colaboración', 'Proyecto'] }, { key: 'stage', label: 'Fase', type: 'select', options: ['Detectada', 'Aplicada', 'Entrevista', 'Oferta', 'Cerrada'], def: 'Detectada' }, { key: 'deadline', label: 'Fecha límite', type: 'date' }, { key: 'url', label: 'Enlace', type: 'url' }, { key: 'notes', label: 'Notas', type: 'long' }]} columns={['title', 'company', 'kind', 'stage', 'deadline']} addLabel="Nueva oportunidad" /> },
+        { id: 'plan', label: 'Plan de carrera', node: <div className="grid g2"><NoteBox storeKey="car:plan:text" label="Dirección profesional (¿dónde quiero estar?)" rows={12} /><RecordList storeKey="car:plan" titleField="milestone" sort={{ key: 'year', dir: 'asc' }} fields={[{ key: 'milestone', label: 'Hito' }, { key: 'year', label: 'Año', type: 'number' }, { key: 'needs', label: 'Qué necesito', type: 'long' }, { key: 'status', label: 'Estado', type: 'select', options: ['Pendiente', 'En marcha', 'Logrado'], def: 'Pendiente' }]} columns={['milestone', 'year', 'status']} addLabel="Nuevo hito" /></div> },
+      ]} />
+    </>
+  );
+}
