@@ -15,6 +15,12 @@ Esta carpeta vive en el repositorio de la web (`oriolhuguetmarcapersonal/dashboa
 ## App en el móvil
 Abre `oriolhuguet.com/dashboard` en el móvil y añádelo a la pantalla de inicio (iPhone: Safari → Compartir → *Añadir a pantalla de inicio*; Android: Chrome → ⋮ → *Instalar app*). Se abre a pantalla completa, con barra de pestañas abajo (Inicio, Agenda, Proyectos, Finanzas y Más). El service worker no guarda datos en caché: todo se lee siempre de la nube.
 
+## Sincronización entre dispositivos
+- Cada cambio se guarda al momento en el dispositivo y, medio segundo después, en la nube (Upstash Redis).
+- Al volver a la app (desbloquear el móvil, cambiar de pestaña, recuperar conexión) o al cambiar de sección, se vuelve a leer de la nube lo que hay en pantalla.
+- Si un guardado falla (sin cobertura), se reintenta cada 10 s y al recuperar la conexión; lo editado sin conexión se sube al volver.
+- Cada lista se guarda entera: si editas la misma lista en dos dispositivos a la vez sin refrescar, gana el último que guarda.
+
 ## Cambiar la contraseña
 `PW='nueva-contraseña' node scripts/hash-password.mjs` → copia las dos líneas a Vercel (Environment Variables) y redeploy. Cambiar `SESSION_SECRET` cierra todas las sesiones.
 

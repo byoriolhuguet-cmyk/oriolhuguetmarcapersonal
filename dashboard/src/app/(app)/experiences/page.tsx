@@ -8,7 +8,7 @@ import RecordList, { FieldT } from '@/components/RecordList';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false, loading: () => <div className="map" /> });
 const CATS = ['Bucket list', 'Viaje', 'Restaurante', 'Lugar por conocer', 'Experiencia'];
-const COLORS: Record<string, string> = { 'Bucket list': '#a8472a', Viaje: '#4f7a8a', Restaurante: '#c9a66b', 'Lugar por conocer': '#5d6b3a', Experiencia: '#7d4a63' };
+const COLORS: Record<string, string> = { 'Bucket list': '#00215e', Viaje: '#0a6fb8', Restaurante: '#ffc72c', 'Lugar por conocer': '#1f7a4d', Experiencia: '#7a3e9d' };
 const FIELDS: FieldT[] = [
   { key: 'name', label: 'Nombre' }, { key: 'category', label: 'Categoría', type: 'select', options: CATS, def: 'Bucket list' },
   { key: 'status', label: 'Estado', type: 'select', options: ['Pendiente', 'Planificado', 'Hecho'], def: 'Pendiente' }, { key: 'place', label: 'Lugar / ciudad / país' },

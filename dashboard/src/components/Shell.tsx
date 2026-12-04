@@ -39,7 +39,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="shell">
       <aside className="side">
-        <div className="brand"><i />Oriol</div>
+        <div className="brand"><b>OH</b>Oriol Huguet</div>
         <nav className="nav">{NAV.map(([h, n, l]) => <Link key={h} href={`/${h}`} className={seg === h ? 'on' : ''}><b>{n}</b>{l}</Link>)}</nav>
         <div className="foot">
           <span>{status}</span>
@@ -48,7 +48,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <header className="topbar">
-        <span className="brand"><i />{current ? current[2] : 'Oriol'}</span>
+        <span className="brand"><b>OH</b>{current ? current[2] : 'Oriol Huguet'}</span>
         <span className={'sync' + (sync.error ? ' bad' : '')} aria-live="polite">{sync.error ? '⚠' : sync.saving ? '…' : sync.backend === 'redis' ? '✓' : ''}</span>
       </header>
 

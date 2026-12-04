@@ -16,7 +16,7 @@ export default function Login() {
   return (
     <div className="login">
       <form onSubmit={submit}>
-        <div><div className="muted small" style={{ letterSpacing: '.14em', textTransform: 'uppercase' }}>Privado</div><h1>Oriol · Panel</h1></div>
+        <div className="logo" aria-hidden="true">OH</div><div><div className="muted small" style={{ letterSpacing: '.14em', textTransform: 'uppercase' }}>Privado</div><h1>Oriol Huguet</h1><div className="muted small">Panel personal</div></div>
         <input className="input" type="password" autoFocus autoComplete="current-password" placeholder="Contraseña" value={pw} onChange={(e) => setPw(e.target.value)} />
         <div className="err" role="alert">{err}</div>
         <button className="btn primary" disabled={busy || !pw} style={{ justifyContent: 'center' }}>{busy ? 'Entrando…' : 'Entrar'}</button>

@@ -33,9 +33,9 @@ function persist(key: string) {
   clearTimeout(e.timer); e.dirty = true;
   e.timer = setTimeout(() => push(key), 600);
 }
-function load(key: string) {
+function load(key: string, force = false) {
   const e = ent(key);
-  if (e.loading) return e.loading;
+  if (e.loading && !force) return e.loading;
   e.loading = (async () => {
     let local: { v: any; t: number } | null = null;
     try { const raw = localStorage.getItem('dash:' + key); if (raw) local = JSON.parse(raw); } catch {}
@@ -44,10 +44,20 @@ function load(key: string) {
       if (r.status === 401) { location.href = BASE + '/login'; return; }
       const j = await r.json();
       status.backend = j.backend; emitStatus();
-      const edited = e.value !== undefined && e.t > (j.t || 0);
-      if (!edited) {
-        if (j.value !== null && j.value !== undefined && (!local || j.t >= local.t)) { e.value = j.value; e.t = j.t; }
+      const st = j.t || 0, has = j.value !== null && j.value !== undefined;
+      if (e.dirty) {
+        // Hay cambios de este dispositivo sin subir: se suben y no se pisan.
+        if (j.backend === 'redis') push(key);
+      } else if (e.value === undefined) {
+        if (has && (!local || st >= local.t)) { e.value = j.value; e.t = st; }
         else if (local) { e.value = local.v; e.t = local.t; if (j.backend === 'redis') push(key); }
+      } else if (has && st > e.t) {
+        // Otro dispositivo guardó algo más nuevo: se trae.
+        e.value = j.value; e.t = st;
+        try { localStorage.setItem('dash:' + key, JSON.stringify({ v: e.value, t: e.t })); } catch {}
+      } else if (e.t > st && j.backend === 'redis') {
+        // Este dispositivo tiene algo más nuevo que la nube (p. ej. editado sin conexión): se sube.
+        push(key);
       }
     } catch {
       if (local && e.value === undefined) { e.value = local.v; e.t = local.t; }
@@ -57,8 +67,26 @@ function load(key: string) {
   return e.loading;
 }
 
+// Reintenta lo pendiente y vuelve a leer de la nube lo que está en pantalla.
+function retryDirty() { cache.forEach((e, k) => { if (e.dirty) { clearTimeout(e.timer); push(k); } }); }
+let lastSync = 0;
+function resync() {
+  const now = Date.now();
+  if (now - lastSync < 3000) return;
+  lastSync = now;
+  retryDirty();
+  cache.forEach((e, k) => { if (e.listeners.size && !e.dirty) load(k, true); });
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', () => cache.forEach((e, k) => { if (e.dirty) push(k, true); }));
+  // Al volver a la app (cambiar de pestaña, desbloquear el móvil, recuperar conexión) se sincroniza.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resync(); });
+  window.addEventListener('focus', resync);
+  window.addEventListener('online', resync);
+  window.addEventListener('pageshow', (ev) => { if ((ev as PageTransitionEvent).persisted) resync(); });
+  // Si un guardado falla, se reintenta cada 10 s.
+  setInterval(() => { if (status.error) retryDirty(); }, 10000);
 }
 
 export function useStore<T>(key: string, initial: T): [T, (u: T | ((p: T) => T)) => void, boolean] {
@@ -67,7 +95,7 @@ export function useStore<T>(key: string, initial: T): [T, (u: T | ((p: T) => T))
   const init = useRef(initial); init.current = initial;
   useEffect(() => {
     const l = () => force((n) => n + 1);
-    e.listeners.add(l); load(key); if (e.loaded) l();
+    e.listeners.add(l); load(key, e.loaded && !e.dirty); if (e.loaded) l();
     return () => { e.listeners.delete(l); };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   const value = (e.value === undefined ? initial : e.value) as T;
