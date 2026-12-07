@@ -8,7 +8,7 @@ Esta carpeta vive en el repositorio de la web (`oriolhuguetmarcapersonal/dashboa
 1. Vercel → **Add New → Project** → importa el repositorio `oriolhuguetmarcapersonal` otra vez.
    - **Project Name:** `oriolhuguet-dashboard` (si está cogido, avisa: hay que cambiar el destino del rewrite en el `vercel.json` de la raíz).
    - **Root Directory:** `dashboard`. Framework: Next.js (se detecta solo).
-   - Si el build dice `NEXT_NO_VERSION`, es que el Root Directory no está en `dashboard`: corrígelo, pulsa Save y lanza un despliegue nuevo (un Redeploy antiguo puede conservar la configuración anterior).
+   - No añadas un `.vercelignore` en la raíz que excluya `dashboard`: Vercel también lo aplica a este proyecto y el build falla con `NEXT_NO_VERSION`. El código del panel se protege en la web principal con los `redirects` del `vercel.json` de la raíz.
 2. **Settings → Environment Variables** (Production): `DASH_PASSWORD_HASH` y `SESSION_SECRET`.
 3. **Storage → Create → Upstash Redis** (plan gratis) → *Connect to Project*. Añade solo `KV_REST_API_URL` y `KV_REST_API_TOKEN`. Sin esto los datos solo se guardan en el navegador.
 4. **Redeploy**. El panel queda en `https://www.oriolhuguet.com/dashboard`.
