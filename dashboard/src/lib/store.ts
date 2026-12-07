@@ -14,7 +14,7 @@ function ent(key: string): Entry {
   return e;
 }
 const emit = (e: Entry) => e.listeners.forEach((f) => f());
-const url = (key: string) => `${BASE}/api/data/${encodeURIComponent(key)}`;
+const url = (key: string) => `${BASE}/api/data?key=${encodeURIComponent(key)}`;
 
 async function push(key: string, keepalive = false) {
   const e = ent(key);

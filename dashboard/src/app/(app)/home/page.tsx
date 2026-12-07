@@ -14,7 +14,7 @@ function ProjectPulse({ p }: { p: any }) {
   const [tasks] = useStore<any[]>(`proj:${p.id}:tasks`, []);
   const open = tasks.filter((t) => t.status !== 'Hecho'); const pct = tasks.length ? ((tasks.length - open.length) / tasks.length) * 100 : 0;
   return (
-    <Link href={`/projects/${p.id}`} className="pcard">
+    <Link href={`/projects/view?id=${encodeURIComponent(p.id)}`} className="pcard">
       <div className="row between"><span className="e">{p.emoji}</span><Badge>{p.status}</Badge></div>
       <h3 style={{ margin: '8px 0 2px' }}>{p.name}</h3>
       <div className="small muted" style={{ marginBottom: 8 }}>{open.length} tareas abiertas</div>

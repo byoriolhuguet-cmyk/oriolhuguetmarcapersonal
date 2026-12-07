@@ -3,10 +3,12 @@ import { backend, getRaw, setRaw } from '@/lib/storage';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+// La clave va en ?key= (no en un segmento dinámico): en Vercel, las rutas [param]
+// con middleware + basePath daban INFINITE_LOOP_DETECTED.
 const OK = /^[a-zA-Z0-9:_.\-]{1,90}$/;
 
-export async function GET(_: NextRequest, { params }: { params: Promise<{ key: string }> }) {
-  const { key } = await params;
+export async function GET(req: NextRequest) {
+  const key = req.nextUrl.searchParams.get('key') || '';
   if (!OK.test(key)) return NextResponse.json({ error: 'bad key' }, { status: 400 });
   const raw = await getRaw(key);
   if (!raw) return NextResponse.json({ value: null, t: 0, backend });
@@ -14,8 +16,8 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ key: s
   catch { return NextResponse.json({ value: null, t: 0, backend }); }
 }
 
-export async function PUT(req: NextRequest, { params }: { params: Promise<{ key: string }> }) {
-  const { key } = await params;
+export async function PUT(req: NextRequest) {
+  const key = req.nextUrl.searchParams.get('key') || '';
   if (!OK.test(key)) return NextResponse.json({ error: 'bad key' }, { status: 400 });
   const text = await req.text();
   if (text.length > 900_000) return NextResponse.json({ error: 'too large' }, { status: 413 });

@@ -12,7 +12,7 @@ function stats(tasks: any[]) { const open = tasks.filter((t) => t.status !== 'He
 function Card1({ p }: { p: any }) {
   const [tasks] = useStore<any[]>(`proj:${p.id}:tasks`, []); const s = stats(tasks);
   return (
-    <Link href={`/projects/${p.id}`} className="pcard">
+    <Link href={`/projects/view?id=${encodeURIComponent(p.id)}`} className="pcard">
       <div className="row between"><span className="e">{p.emoji}</span><Badge i={STATUSES.indexOf(p.status)}>{p.status}</Badge></div>
       <h3 style={{ margin: '8px 0 2px' }}>{p.name}</h3><div className="small muted" style={{ minHeight: 36 }}>{p.desc || p.category}</div>
       <div className="row between tiny muted" style={{ margin: '8px 0 4px' }}><span>{s.open} abiertas</span><span>{Math.round(s.pct)}%</span></div><Progress value={s.pct} />
@@ -22,7 +22,7 @@ function Card1({ p }: { p: any }) {
 function Tasks({ p }: { p: any }) {
   const [tasks] = useStore<any[]>(`proj:${p.id}:tasks`, []); const open = tasks.filter((t) => t.status !== 'Hecho');
   return (
-    <Card title={<Link href={`/projects/${p.id}`}>{p.emoji} {p.name}</Link>} action={<span className="muted small">{open.length} abiertas</span>}>
+    <Card title={<Link href={`/projects/view?id=${encodeURIComponent(p.id)}`}>{p.emoji} {p.name}</Link>} action={<span className="muted small">{open.length} abiertas</span>}>
       {open.length ? open.slice(0, 8).map((t) => <div key={t.id} className="item"><span style={{ flex: 1 }}>{t.task}</span><Badge>{t.status}</Badge>{t.due && <span className="tiny muted">{fdate(t.due)}</span>}</div>) : <div className="muted small">Sin tareas abiertas.</div>}
     </Card>
   );

@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { PROJECT_SEED } from '@/lib/seeds';
 import { STATUSES, TIERS, PIPE } from '@/lib/projectMeta';
@@ -95,8 +96,8 @@ function Clubs({ id }: { id: string }) {
     modalExtra={(d) => d.nextDate ? <a className="small" href={gcalLink(`${d.next || 'Seguimiento'} — ${d.name}`, d.nextDate)} target="_blank" rel="noopener noreferrer">Añadir siguiente acción a Google Calendar ↗</a> : null} />;
 }
 
-export default function ProjectPage() {
-  const { id } = useParams<{ id: string }>();
+function ProjectView() {
+  const id = useSearchParams().get('id') || '';
   const [ps] = useStore<any[]>('projects:index', PROJECT_SEED);
   const p = ps.find((x) => x.id === id);
   if (!p) return <div className="empty">Proyecto no encontrado. <Link href="/projects">Volver</Link></div>;
@@ -117,4 +118,9 @@ export default function ProjectPage() {
       <Tabs tabs={tabs} />
     </>
   );
+}
+
+// El id va en ?id= (sin segmento dinámico) por el bucle de Vercel con [param] + middleware.
+export default function ProjectPage() {
+  return <Suspense fallback={null}><ProjectView /></Suspense>;
 }
