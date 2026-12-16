@@ -495,7 +495,11 @@ def contact_form(preset=""):
     types = ["Club deportivo", "Federación", "Marca deportiva", "Escuela de negocio", "Evento o congreso", "Otra"]
     needs = ["Charla o formación", "Sesión práctica para mi club", "Consultoría de IA", "Otra cosa"]
     opt = lambda xs, sel="": "".join(f'<option{" selected" if x == sel else ""}>{x}</option>' for x in xs)
-    return f'''<form class="o-form" data-contact action="mailto:{EMAIL}" method="post" enctype="text/plain">
+    return f'''<form class="o-form" data-contact action="https://formsubmit.co/{EMAIL}" method="post">
+  <input type="hidden" name="_subject" value="Nueva consulta desde oriolhuguet.com">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="{SITE}/contacto/?enviado=1">
+  <p class="o-hp" aria-hidden="true"><label>No rellenar<input name="_honey" tabindex="-1" autocomplete="off"></label></p>
   <p><label for="c-name">Nombre</label><input id="c-name" name="nombre" autocomplete="name" required maxlength="80"></p>
   <p><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="254"></p>
   <p><label for="c-org">Organización</label><input id="c-org" name="organizacion" autocomplete="organization" required maxlength="120" placeholder="Club, marca, escuela o evento"></p>
@@ -504,7 +508,7 @@ def contact_form(preset=""):
   <p><label for="c-date">Fecha aproximada <i>(opcional)</i></label><input id="c-date" name="fecha" maxlength="60" placeholder="Ejemplo: marzo de 2027"></p>
   <p class="full"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" required maxlength="3000" placeholder="Cuéntame el contexto en dos o tres líneas"></textarea></p>
   <p class="full"><label class="o-check" for="c-ok"><input id="c-ok" name="privacidad" type="checkbox" required><span>He leído la <a href="/privacidad/">política de privacidad</a>.</span></label></p>
-  <div class="full o-form-foot"><button class="o-btn o-btn--navy" type="submit">Enviar {ARROW}</button><p class="o-form-msg" role="status" aria-live="polite">Se abrirá tu correo con el mensaje preparado.</p></div>
+  <div class="full o-form-foot"><button class="o-btn o-btn--navy" type="submit">Enviar {ARROW}</button><p class="o-form-msg" role="status" aria-live="polite">Te respondo personalmente por email.</p></div>
 </form>'''
 
 

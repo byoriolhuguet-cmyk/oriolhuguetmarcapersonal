@@ -461,7 +461,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-acc h3{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.035em;line-height:1.08}
 .o-acc-n{font-size:.92rem;font-weight:500;opacity:.55}
 .o-acc-b{max-height:calc(var(--p) * var(--bh,420px));opacity:calc(var(--p) * 1.4 - .4);overflow:hidden}
-.o-acc-b>div{transform:translateY(calc((1 - var(--p)) * 14px))}
+.o-acc-b>div{display:flow-root;padding-bottom:8px;transform:translateY(calc((1 - var(--p)) * 14px))}
 .o-acc p{margin-top:16px;max-width:52ch;color:#c4cde4;font-size:1.05rem}
 .o-acc-go{display:inline-flex;align-items:center;gap:12px;margin-top:22px;margin-bottom:4px;color:#fff;font-weight:600;text-decoration:none}
 .o-go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--o-dark);transition:transform .5s var(--o-ease)}
@@ -502,6 +502,10 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
   .o-mq-track{flex-wrap:wrap;justify-content:center;padding:0 var(--o-pad)}
   .js .o-acc-i{--p:1}
 }
+
+.o-acc-i.full .o-acc-b{max-height:none}
+.o-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.o-form button:disabled{opacity:.6;cursor:progress}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.oriolhuguet.com/"},{"@type":"ListItem","position":2,"name":"Sobre mí","item":"https://www.oriolhuguet.com/sobre-mi/"}]},{"@type":"AboutPage","@id":"https://www.oriolhuguet.com/sobre-mi/#page","url":"https://www.oriolhuguet.com/sobre-mi/","mainEntity":{"@id":"https://www.oriolhuguet.com/#oriol"},"inLanguage":"es"}]}</script>
 

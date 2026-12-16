@@ -461,7 +461,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-acc h3{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.035em;line-height:1.08}
 .o-acc-n{font-size:.92rem;font-weight:500;opacity:.55}
 .o-acc-b{max-height:calc(var(--p) * var(--bh,420px));opacity:calc(var(--p) * 1.4 - .4);overflow:hidden}
-.o-acc-b>div{transform:translateY(calc((1 - var(--p)) * 14px))}
+.o-acc-b>div{display:flow-root;padding-bottom:8px;transform:translateY(calc((1 - var(--p)) * 14px))}
 .o-acc p{margin-top:16px;max-width:52ch;color:#c4cde4;font-size:1.05rem}
 .o-acc-go{display:inline-flex;align-items:center;gap:12px;margin-top:22px;margin-bottom:4px;color:#fff;font-weight:600;text-decoration:none}
 .o-go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--o-dark);transition:transform .5s var(--o-ease)}
@@ -502,6 +502,10 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
   .o-mq-track{flex-wrap:wrap;justify-content:center;padding:0 var(--o-pad)}
   .js .o-acc-i{--p:1}
 }
+
+.o-acc-i.full .o-acc-b{max-height:none}
+.o-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.o-form button:disabled{opacity:.6;cursor:progress}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.oriolhuguet.com/"},{"@type":"ListItem","position":2,"name":"Charlas y formaciones","item":"https://www.oriolhuguet.com/charlas/"}]},{"@type":"ProfessionalService","@id":"https://www.oriolhuguet.com/charlas/#servicio","name":"Charlas y formaciones de IA aplicada al deporte","url":"https://www.oriolhuguet.com/charlas/","provider":{"@id":"https://www.oriolhuguet.com/#oriol"},"areaServed":"ES","inLanguage":"es","hasOfferCatalog":{"@type":"OfferCatalog","name":"Charlas y formaciones de IA aplicada al deporte","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Charla","description":"Para eventos y jornadas. Inspira y deja ideas claras."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Masterclass","description":"Para escuelas de negocio y másteres. Más profundidad y casos."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Taller práctico","description":"Con ordenador delante. Cada asistente sale con algo montado."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Formación para equipo","description":"Para el equipo de un club o una marca, con sus propias tareas y herramientas."}}]}},{"@type":"FAQPage","@id":"https://www.oriolhuguet.com/charlas/#faq","mainEntity":[{"@type":"Question","name":"¿Qué temas trata una charla de IA aplicada al deporte?","acceptedAnswer":{"@type":"Answer","text":"IA en la gestión de clubes, captación de socios, automatización para equipos pequeños, contenido y CRM, y transformación digital en el deporte. Siempre con ejemplos del deporte."}},{"@type":"Question","name":"¿Para qué público están pensadas?","acceptedAnswer":{"@type":"Answer","text":"Directivos y equipos de clubes, federaciones, marcas deportivas, alumnos de másteres y escuelas de negocio, y asistentes a eventos y congresos."}},{"@type":"Question","name":"¿Hace falta saber de tecnología para seguirla?","acceptedAnswer":{"@type":"Answer","text":"No. Explico la IA con casos y tareas del día a día. En los talleres, cada asistente trabaja con su propio ordenador."}},{"@type":"Question","name":"¿Se puede adaptar a un deporte concreto?","acceptedAnswer":{"@type":"Answer","text":"Sí. Adapto los ejemplos a vuestro deporte, vuestro tamaño y vuestros retos: fútbol, baloncesto, pádel, tenis o el que sea."}},{"@type":"Question","name":"¿Haces formaciones para másteres y escuelas de negocio?","acceptedAnswer":{"@type":"Answer","text":"Sí. He sido profesor invitado en Founderz con la masterclass «La IA en la gestión deportiva», ante más de 200 asistentes."}},{"@type":"Question","name":"¿Con cuánta antelación hay que reservar?","acceptedAnswer":{"@type":"Answer","text":"Cuanto antes, mejor, sobre todo para fechas de eventos. Escríbeme con la fecha aproximada y te confirmo disponibilidad."}}]}]}</script>
 
@@ -554,7 +558,11 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 
 <section class="o-sec" id="reserva" aria-labelledby="res-t"><div class="o-wrap o-split">
   <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Reserva</span><h2 class="o-h2" id="res-t">Reserva una charla o sesión práctica</h2><p class="o-lead">Cuéntame qué tienes en mente y te respondo con una propuesta.</p><p><a class="o-more" href="/reservar/">¿Prefieres una llamada? Reserva 1 hora conmigo</a></p><p><a class="o-more" href="/servicios/">Ver servicios para clubes y marcas</a></p></div>
-  <form class="o-form" data-contact action="mailto:byoriolhuguet@gmail.com" method="post" enctype="text/plain">
+  <form class="o-form" data-contact action="https://formsubmit.co/byoriolhuguet@gmail.com" method="post">
+  <input type="hidden" name="_subject" value="Nueva consulta desde oriolhuguet.com">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://www.oriolhuguet.com/contacto/?enviado=1">
+  <p class="o-hp" aria-hidden="true"><label>No rellenar<input name="_honey" tabindex="-1" autocomplete="off"></label></p>
   <p><label for="c-name">Nombre</label><input id="c-name" name="nombre" autocomplete="name" required maxlength="80"></p>
   <p><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="254"></p>
   <p><label for="c-org">Organización</label><input id="c-org" name="organizacion" autocomplete="organization" required maxlength="120" placeholder="Club, marca, escuela o evento"></p>
@@ -563,7 +571,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
   <p><label for="c-date">Fecha aproximada <i>(opcional)</i></label><input id="c-date" name="fecha" maxlength="60" placeholder="Ejemplo: marzo de 2027"></p>
   <p class="full"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" required maxlength="3000" placeholder="Cuéntame el contexto en dos o tres líneas"></textarea></p>
   <p class="full"><label class="o-check" for="c-ok"><input id="c-ok" name="privacidad" type="checkbox" required><span>He leído la <a href="/privacidad/">política de privacidad</a>.</span></label></p>
-  <div class="full o-form-foot"><button class="o-btn o-btn--navy" type="submit">Enviar <span class="o-arrow" aria-hidden="true">↗</span></button><p class="o-form-msg" role="status" aria-live="polite">Se abrirá tu correo con el mensaje preparado.</p></div>
+  <div class="full o-form-foot"><button class="o-btn o-btn--navy" type="submit">Enviar <span class="o-arrow" aria-hidden="true">↗</span></button><p class="o-form-msg" role="status" aria-live="polite">Te respondo personalmente por email.</p></div>
 </form>
 </div></section>
 </main>

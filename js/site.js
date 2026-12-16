@@ -69,16 +69,34 @@
     const q = new URLSearchParams(location.search).get('tipo'), sel = f.querySelector('#c-need');
     const map = { charla: 'Charla o formación', club: 'Sesión práctica para mi club', consultoria: 'Consultoría de IA' };
     if (q && map[q] && sel) sel.value = map[q];
-    f.addEventListener('submit', e => {
+    const m = f.querySelector('.o-form-msg'), btn = f.querySelector('[type=submit]');
+    if (m && new URLSearchParams(location.search).has('enviado')) m.textContent = 'Mensaje enviado. Te respondo en cuanto pueda.';
+    f.addEventListener('submit', async e => {
       e.preventDefault();
       if (!f.reportValidity()) return;
       const d = Object.fromEntries(new FormData(f));
+      if (d._honey) return;
       const subject = `[Web] ${d.necesidad} · ${d.organizacion}`;
-      const body = [`Nombre: ${d.nombre}`, `Email: ${d.email}`, `Organización: ${d.organizacion} (${d.tipo})`,
-        `Qué necesito: ${d.necesidad}`, `Fecha aproximada: ${d.fecha || '—'}`, '', d.mensaje].join('\n');
-      location.href = `mailto:byoriolhuguet@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const m = f.querySelector('.o-form-msg');
-      if (m) m.textContent = 'Se ha abierto tu correo con el mensaje preparado. Solo falta darle a enviar.';
+      const mailto = () => {
+        const body = [`Nombre: ${d.nombre}`, `Email: ${d.email}`, `Organización: ${d.organizacion} (${d.tipo})`,
+          `Qué necesito: ${d.necesidad}`, `Fecha aproximada: ${d.fecha || '—'}`, '', d.mensaje].join('\n');
+        location.href = `mailto:byoriolhuguet@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (m) m.textContent = 'No se ha podido enviar desde la web. Se ha abierto tu correo con el mensaje preparado.';
+      };
+      if (btn) btn.disabled = true;
+      if (m) m.textContent = 'Enviando…';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/byoriolhuguet@gmail.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: subject, _template: 'table', _replyto: d.email, Nombre: d.nombre, Email: d.email,
+            Organización: d.organizacion, Tipo: d.tipo, Necesidad: d.necesidad, Fecha: d.fecha || '—', Mensaje: d.mensaje, Página: location.pathname })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw 0;
+        f.reset();
+        if (m) m.textContent = '¡Gracias! Mensaje enviado. Te respondo en cuanto pueda.';
+      } catch (_) { mailto(); }
+      finally { if (btn) btn.disabled = false; }
     });
   }
 
@@ -122,7 +140,7 @@
   const acc = [...document.querySelectorAll('[data-acc] .o-acc-i')];
   if (acc.length && !still) {
     const st = acc.map(el => ({ el, body: el.querySelector('.o-acc-b'), p: 0 }));
-    const measure = () => st.forEach(c => c.el.style.setProperty('--bh', c.body.firstElementChild.scrollHeight + 'px'));
+    const measure = () => st.forEach(c => c.el.style.setProperty('--bh', (c.body.firstElementChild.scrollHeight + 24) + 'px'));
     const ease = t => t * t * (3 - 2 * t);
     let rq = 0;
     const update = () => {
@@ -133,7 +151,7 @@
         const top = c.el.getBoundingClientRect().top;
         const raw = Math.min(1, Math.max(0, (vh * .92 - top) / (vh * .5)));
         const p = Math.max(c.p, ease(raw));
-        if (p !== c.p) { c.p = p; c.el.style.setProperty('--p', p.toFixed(3)); c.el.classList.toggle('on', p > .5); }
+        if (p !== c.p) { c.p = p; c.el.style.setProperty('--p', p.toFixed(3)); c.el.classList.toggle('on', p > .5); c.el.classList.toggle('full', p > .995); }
       });
     };
     measure(); update();
