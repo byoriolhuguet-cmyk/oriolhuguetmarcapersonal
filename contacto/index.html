@@ -139,18 +139,24 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
   .o-hero-photo{justify-self:center;max-width:440px}
 }
 
-/* ---------- pruebas ---------- */
-.o-proof{border-bottom:1px solid var(--o-line);background:linear-gradient(180deg,#fff,var(--o-bg))}
-.o-proof-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.o-proof-grid>div{padding:clamp(28px,4vw,48px) clamp(16px,2vw,28px);border-left:1px solid var(--o-line)}
-.o-proof-grid>div:first-child{border-left:0;padding-left:0}
-.o-proof dt{order:2;margin-top:10px;font-size:.95rem;line-height:1.4;color:var(--o-sub);max-width:22ch}
-.o-proof dd{margin:0;font-size:clamp(2.6rem,5vw,4.4rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--o-navy)}
-.o-proof-grid>div{display:flex;flex-direction:column}
-.o-proof-grid dd{order:1}
+/* ---------- pruebas (cifras) ---------- */
+.o-proof{position:relative;z-index:2;padding-block:clamp(16px,2vw,28px) clamp(24px,3vw,40px);background:linear-gradient(180deg,#eef1f7,var(--o-bg))}
+.o-proof-box{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px);border-radius:clamp(24px,3vw,36px);color:#fff;background:radial-gradient(60% 90% at 100% 0%,rgba(37,99,235,.45),transparent 60%),radial-gradient(50% 80% at 0% 100%,rgba(255,199,44,.12),transparent 60%),linear-gradient(150deg,#062a73,var(--o-navy) 45%,#000e2b);box-shadow:0 50px 90px -60px rgba(0,33,94,.8)}
+.o-proof-t{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.1;margin-bottom:clamp(24px,3vw,40px)}
+.o-proof-t em{font-style:normal;color:var(--o-yellow)}
+.o-proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
+.o-stat{display:flex;flex-direction:column;padding:22px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .6s ease,transform .8s var(--o-ease)}
+.o-stat:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.o-stat-org{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:600;color:#dbe3f5}
+.o-stat-org small{display:block;font-weight:400;font-size:.78rem;color:#9fb0d4}
+.o-stat-logo{width:40px;height:40px;padding:5px;border-radius:12px;background:#fff;object-fit:contain;flex:none}
+.o-stat dd{margin:clamp(22px,3vw,36px) 0 0;font-size:clamp(2.4rem,3.1vw,3.4rem);font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.o-plus{color:var(--o-yellow);margin-right:.02em}
+.o-stat dt{margin-top:12px;font-size:.95rem;line-height:1.45;color:#c4cde4}
+@media (max-width:1100px){.o-proof-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.o-proof-grid{grid-template-columns:1fr}}
 .o-names{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:22px 30px;border-top:1px solid var(--o-line);color:var(--o-sub);font-size:.95rem}
 .o-names b{color:var(--o-ink);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
-@media (max-width:860px){.o-proof-grid{grid-template-columns:1fr 1fr}.o-proof-grid>div:nth-child(3){border-left:0;padding-left:0}.o-proof-grid>div:nth-child(n+3){border-top:1px solid var(--o-line)}}
 
 /* ---------- problema (sticky) ---------- */
 .o-problem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
@@ -404,8 +410,9 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 /* ---------- cursor: punto con estela difuminada ---------- */
 .has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary,.has-cursor label{cursor:none}
 .has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
+.has-cursor .nl-pop,.has-cursor .nl-pop *{cursor:auto}.has-cursor .nl-pop :is(a,button,label){cursor:pointer}
 .o-cur,.o-cur-glow{width:560px;height:560px;margin:-280px 0 0 -280px;background:radial-gradient(circle,rgba(37,99,235,.42) 0%,rgba(79,110,255,.26) 30%,rgba(124,108,255,.12) 52%,transparent 70%);filter:blur(30px);mix-blend-mode:multiply;z-index:9998}
-.o-cur{width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--o-navy);transition:opacity .4s ease,width .35s var(--o-ease),height .35s var(--o-ease),margin .35s var(--o-ease),background .35s ease}
+.o-cur{width:12px;height:12px;margin:-6px 0 0 -6px;box-shadow:0 0 0 2px rgba(255,255,255,.75);background:var(--o-navy);transition:opacity .4s ease,width .35s var(--o-ease),height .35s var(--o-ease),margin .35s var(--o-ease),background .35s ease}
 .o-cur-glow{width:560px;height:560px;margin:-280px 0 0 -280px;background:radial-gradient(circle,rgba(37,99,235,.42) 0%,rgba(79,110,255,.26) 30%,rgba(124,108,255,.12) 52%,transparent 70%);filter:blur(30px);mix-blend-mode:multiply;z-index:9998}
 .is-cur .o-cur,.is-cur .o-cur-glow{width:560px;height:560px;margin:-280px 0 0 -280px;background:radial-gradient(circle,rgba(37,99,235,.42) 0%,rgba(79,110,255,.26) 30%,rgba(124,108,255,.12) 52%,transparent 70%);filter:blur(30px);mix-blend-mode:multiply;z-index:9998}
 .is-hover .o-cur{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(0,33,94,.16)}
@@ -474,20 +481,10 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 @media (max-width:860px){.o-pjs{grid-template-columns:1fr 1fr}.o-pj-col{display:contents}.o-pjs{row-gap:48px}}
 @media (max-width:560px){.o-pjs{grid-template-columns:1fr}}
 
-/* ---------- logos alrededor de la foto del hero ---------- */
-.o-hls{position:absolute;z-index:2;top:-24%;display:grid;gap:14px;pointer-events:none}
-.o-hls--l{left:-2%}
-.o-hls--r{right:-2%;top:-18%}
-.o-hl{display:grid;place-items:center;width:clamp(68px,6.4vw,96px);height:clamp(68px,6.4vw,96px);padding:12px;border-radius:22px;background:rgba(255,255,255,.86);border:1px solid var(--o-line);box-shadow:0 24px 40px -28px rgba(0,33,94,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:o-float 7s ease-in-out infinite;animation-delay:calc(var(--k) * -2.3s)}
-.o-hls--l .o-hl:nth-child(2){margin-left:34%}
-.o-hls--r .o-hl:nth-child(2){margin-left:-34%}
-.o-hl-img{width:100%;height:100%;object-fit:contain;transition:opacity .6s ease,transform .6s var(--o-ease)}
-.o-hl-img.out{opacity:0;transform:scale(.85)}
-.o-hl .o-hl-img--mono{display:grid;place-items:center;border-radius:12px;background:#eef1f7;color:var(--o-navy);font-weight:800;font-size:.8rem}
-@keyframes o-float{50%{transform:translateY(-8px)}}
-.js .o-hl{opacity:0;transition:opacity 1.2s ease}
-.js .o-hero.ready .o-hl{opacity:1;transition-delay:calc(.5s + var(--k) * .25s)}
-@media (max-width:960px){.o-hero-photo{margin-top:24px}.o-hls{top:4%!important;gap:10px}.o-hl{width:54px;height:54px;padding:7px;border-radius:15px}.o-hls--l{left:0}.o-hls--r{right:0}}
+/* ---------- selección de texto ---------- */
+::selection{background:var(--o-yellow);color:var(--o-dark);text-shadow:none}
+.o-work ::selection,.o-end ::selection,.o-nl ::selection,.o-foot ::selection,.o-proof-box ::selection,.o-acc ::selection,.nl-pop ::selection{background:var(--o-yellow);color:var(--o-dark)}
+.o-hero-name ::selection,.o-h2 ::selection{background:var(--o-navy);color:var(--o-yellow)}
 
 /* ---------- movimiento ---------- */
 .js [data-rv]{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.3s var(--o-ease);transition-delay:var(--d,0ms)}
@@ -503,7 +500,6 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
   .o-mq-track{flex-wrap:wrap;justify-content:center;padding:0 var(--o-pad)}
   .js .o-acc-i:not(.on) article{background:linear-gradient(160deg,#001033,#000a22);color:#fff}
   .js .o-acc-i:not(.on) .o-acc-b{grid-template-rows:1fr;opacity:1}
-  .js .o-hl{opacity:1}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.oriolhuguet.com/"},{"@type":"ListItem","position":2,"name":"Contacto","item":"https://www.oriolhuguet.com/contacto/"}]},{"@type":"ContactPage","@id":"https://www.oriolhuguet.com/contacto/#page","url":"https://www.oriolhuguet.com/contacto/","inLanguage":"es","about":{"@id":"https://www.oriolhuguet.com/#oriol"}}]}</script>

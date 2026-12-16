@@ -101,7 +101,7 @@
       mx = e.clientX; my = e.clientY; root.classList.add('is-cur');
       const t = e.target instanceof Element ? e.target : null;
       root.classList.toggle('is-hover', !!(t && t.closest('a,button,summary,label,[tabindex]')));
-      root.classList.toggle('on-dark', !!(t && t.closest('.o-work,.o-end,.o-nl,.o-foot,.o-card--a,.o-card--d,.o-quote,.o-problem-end')));
+      root.classList.toggle('on-dark', !!(t && t.closest('.o-work,.o-end,.o-nl,.o-foot,.o-quote,.o-problem-end,.o-proof-box,.o-acc-i.on,.nl-pop-card,.o-pj-media')));
       if (!run) run = requestAnimationFrame(loop);
     }, { passive: true });
     document.addEventListener('mouseleave', () => root.classList.remove('is-cur'));
@@ -130,22 +130,4 @@
     }
   }
 
-  // Hero: logos que van apareciendo a los lados de la foto
-  const hero = document.querySelector('.o-hero');
-  if (hero) {
-    requestAnimationFrame(() => hero.classList.add('ready'));
-    if (!still) {
-      const slots = [...hero.querySelectorAll('.o-hl[data-srcs]')].map(el => ({ el, srcs: el.dataset.srcs.split('|'), i: 0 }))
-        .filter(s => s.srcs.length > 1);
-      let turn = 0;
-      if (slots.length) setInterval(() => {
-        if (document.hidden) return;
-        const s = slots[turn++ % slots.length], img = s.el.querySelector('img');
-        if (!img) return;
-        s.i = (s.i + 1) % s.srcs.length;
-        img.classList.add('out');
-        setTimeout(() => { img.src = s.srcs[s.i]; img.onload = () => img.classList.remove('out'); }, 600);
-      }, 1400);
-    }
-  }
 })();

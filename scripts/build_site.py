@@ -337,23 +337,15 @@ def edu_html():
                    for i, (t, inst, y, org) in enumerate(EDU))
 
 
-HERO_WORK = ["Play Balor", "Recomed", "Spread It", "CE Laietà", "Terrassa FC", "AR Stars Academy", "OneFootball", "Cobaltax", "Jabac i Terrassa"]
-HERO_EDU = ["Universitat de Barcelona", "Founderz", "Universidad Europea", "Johan Cruyff Institute", "Euncet Business School"]
-
-
-def hero_logos():
-    """Logos a los lados de la foto: a la izquierda, dónde he trabajado; a la derecha, dónde he estudiado."""
-    def side(names, cls, label):
-        slots = "".join(f'<span class="o-hl" style="--k:{k}" data-srcs="{"|".join(ORGS[n][0] for n in names[k::3])}">{logo(names[k], "o-hl-img")}</span>' for k in range(3))
-        return f'<span class="o-hls {cls}" role="img" aria-label="{label}">{slots}</span>'
-    return side(HERO_WORK, "o-hls--l", "Logos de entidades con las que he trabajado") + side(HERO_EDU, "o-hls--r", "Logos de universidades donde he estudiado")
-
-
 def home():
-    proof = [("200", "+", "asistentes en mi masterclass de Founderz"), ("100", "+", "clientes captados como director de marketing digital"),
-             ("100000", "+", "visualizaciones con contenido para el Terrassa FC"), ("15", "+", "proyectos gestionados a la vez")]
-    proof_html = "".join(f'<div data-rv style="--d:{i * 90}ms"><dt>{t}</dt><dd class="o-num" data-to="{n}" data-pre="{p}">{p}{int(n):,}</dd></div>'.replace(",", ".")
-                         for i, (n, p, t) in enumerate(proof))
+    proof = [("200", "asistentes en mi masterclass «La IA en la gestión deportiva»", "Founderz", "2026"),
+             ("100", "clientes captados como director de marketing digital", "AR Stars Academy", "2024 – 2026"),
+             ("100000", "visualizaciones con contenido para las redes del club", "Terrassa FC", "2024 – 2025"),
+             ("15", "proyectos gestionados a la vez como director de cuentas", "Spread It", "2025 – 2026")]
+    proof_html = "".join(
+        f'<div class="o-stat" data-rv style="--d:{i * 90}ms"><span class="o-stat-org">{logo(o, "o-stat-logo")}<span>{o}<small>{y}</small></span></span>'
+        f'<dd><span class="o-plus">+</span><span class="o-num" data-to="{n}">{int(n):,}</span></dd><dt>{t}</dt></div>'.replace(f"{int(n):,}", f"{int(n):,}".replace(",", "."))
+        for i, (n, t, o, y) in enumerate(proof))
     problems = ["Equipos pequeños que hacen de todo.", "Tareas repetitivas que se comen la semana.",
                 "Socios y escuelas que llenar cada temporada.", "Contenido constante con pocos recursos."]
     prob_html = "".join(f'<li><small>0{i + 1}</small><span>{t}</span></li>' for i, t in enumerate(problems))
@@ -379,12 +371,15 @@ def home():
         <p class="o-hero-role" data-rv style="--d:320ms"><b>Head of Marketing en Play Balor</b> · Formador y ponente de IA aplicada al deporte</p>
       </div>
     </div>
-    <figure class="o-hero-photo">{hero_logos()}<img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
+    <figure class="o-hero-photo"><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
   </div>
 </section>
 
-<section class="o-proof" aria-label="Pruebas"><div class="o-wrap">
-  <dl class="o-proof-grid">{proof_html}</dl>
+<section class="o-proof" aria-labelledby="proof-t"><div class="o-wrap">
+  <div class="o-proof-box">
+    <h2 class="o-proof-t" id="proof-t" data-rv>Lo que he hecho, <em>en cifras</em></h2>
+    <dl class="o-proof-grid">{proof_html}</dl>
+  </div>
 </div></section>
 
 {marquee()}
