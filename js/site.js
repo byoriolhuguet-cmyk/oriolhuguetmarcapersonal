@@ -97,14 +97,14 @@
       run = Math.abs(mx - gx) + Math.abs(my - gy) > .3 ? requestAnimationFrame(loop) : 0;
     };
     addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType === 'touch') return;
       mx = e.clientX; my = e.clientY; root.classList.add('is-cur');
       const t = e.target instanceof Element ? e.target : null;
       root.classList.toggle('is-hover', !!(t && t.closest('a,button,summary,label,[tabindex]')));
       root.classList.toggle('on-dark', !!(t && t.closest('.o-work,.o-end,.o-nl,.o-foot,.o-quote,.o-problem-end,.o-proof-box,.o-acc-i.on,.nl-pop-card,.o-pj-media')));
       if (!run) run = requestAnimationFrame(loop);
     }, { passive: true });
-    document.addEventListener('mouseleave', () => root.classList.remove('is-cur'));
+    addEventListener('mouseout', e => { if (!e.relatedTarget) root.classList.remove('is-cur'); });
   }
 
   // Botones: el texto rueda hacia arriba al pasar el ratón (relleno curvo en CSS)
@@ -118,16 +118,28 @@
     t.replaceWith(r, ' ');
   });
 
-  // Tarjetas de servicios: se despliegan una a una al llegar a la pantalla
-  const acc = document.querySelectorAll('[data-acc] .o-acc-i');
-  if (acc.length) {
-    if (still || !('IntersectionObserver' in window)) acc.forEach(a => a.classList.add('on'));
-    else {
-      const ia = new IntersectionObserver(es => es.forEach(x => {
-        if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.add('on'); ia.unobserve(x.target); }
-      }), { rootMargin: '0px 0px -35% 0px' });
-      acc.forEach(a => ia.observe(a));
-    }
-  }
+  // Tarjetas de servicios: se despliegan poco a poco siguiendo el scroll y se quedan abiertas
+  const acc = [...document.querySelectorAll('[data-acc] .o-acc-i')];
+  if (acc.length && !still) {
+    const st = acc.map(el => ({ el, body: el.querySelector('.o-acc-b'), p: 0 }));
+    const measure = () => st.forEach(c => c.el.style.setProperty('--bh', c.body.firstElementChild.scrollHeight + 'px'));
+    const ease = t => t * t * (3 - 2 * t);
+    let rq = 0;
+    const update = () => {
+      rq = 0;
+      const vh = innerHeight;
+      st.forEach(c => {
+        if (c.p >= 1) return;
+        const top = c.el.getBoundingClientRect().top;
+        const raw = Math.min(1, Math.max(0, (vh * .92 - top) / (vh * .5)));
+        const p = Math.max(c.p, ease(raw));
+        if (p !== c.p) { c.p = p; c.el.style.setProperty('--p', p.toFixed(3)); c.el.classList.toggle('on', p > .5); }
+      });
+    };
+    measure(); update();
+    addEventListener('load', () => { measure(); update(); });
+    addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', () => { measure(); update(); });
+  } else acc.forEach(a => a.classList.add('on'));
 
 })();

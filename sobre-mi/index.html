@@ -409,14 +409,15 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 
 /* ---------- cursor: punto con estela difuminada ---------- */
 .has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary,.has-cursor label{cursor:none}
-.has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
+.has-cursor input,.has-cursor textarea,.has-cursor select,.has-cursor iframe{cursor:auto}
 .has-cursor .nl-pop,.has-cursor .nl-pop *{cursor:auto}.has-cursor .nl-pop :is(a,button,label){cursor:pointer}
-.o-cur,.o-cur-glow{width:560px;height:560px;margin:-280px 0 0 -280px;background:radial-gradient(circle,rgba(37,99,235,.42) 0%,rgba(79,110,255,.26) 30%,rgba(124,108,255,.12) 52%,transparent 70%);filter:blur(30px);mix-blend-mode:multiply;z-index:9998}
-.o-cur{width:12px;height:12px;margin:-6px 0 0 -6px;box-shadow:0 0 0 2px rgba(255,255,255,.75);background:var(--o-navy);transition:opacity .4s ease,width .35s var(--o-ease),height .35s var(--o-ease),margin .35s var(--o-ease),background .35s ease}
-.o-cur-glow{width:560px;height:560px;margin:-280px 0 0 -280px;background:radial-gradient(circle,rgba(37,99,235,.42) 0%,rgba(79,110,255,.26) 30%,rgba(124,108,255,.12) 52%,transparent 70%);filter:blur(30px);mix-blend-mode:multiply;z-index:9998}
-.is-cur .o-cur,.is-cur .o-cur-glow{width:560px;height:560px;margin:-280px 0 0 -280px;background:radial-gradient(circle,rgba(37,99,235,.42) 0%,rgba(79,110,255,.26) 30%,rgba(124,108,255,.12) 52%,transparent 70%);filter:blur(30px);mix-blend-mode:multiply;z-index:9998}
-.is-hover .o-cur{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(0,33,94,.16)}
-.on-dark .o-cur{background:#fff}
+.o-cur,.o-cur-glow{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
+.o-cur{z-index:10001;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--o-navy);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,14,43,.25);transition:opacity .3s ease,width .35s var(--o-ease),height .35s var(--o-ease),margin .35s var(--o-ease),background .35s ease}
+.o-cur-glow{z-index:10000;width:560px;height:560px;margin:-280px 0 0 -280px;background:radial-gradient(circle,rgba(37,99,235,.42) 0%,rgba(79,110,255,.26) 30%,rgba(124,108,255,.12) 52%,transparent 70%);filter:blur(30px);mix-blend-mode:multiply;transition:opacity .6s ease}
+.is-cur .o-cur,.is-cur .o-cur-glow{opacity:1}
+.is-hover .o-cur{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(0,33,94,.18)}
+.on-dark .o-cur{background:#fff;box-shadow:0 0 0 2px var(--o-navy-2),0 0 0 3px rgba(255,255,255,.3)}
+.on-dark.is-hover .o-cur{background:rgba(255,255,255,.22)}
 .on-dark .o-cur-glow{mix-blend-mode:screen;background:radial-gradient(circle,rgba(37,99,235,.35),rgba(124,108,255,.12) 45%,transparent 70%)}
 
 /* ---------- estudios ---------- */
@@ -452,19 +453,20 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 
 /* ---------- tarjetas que se despliegan al bajar ---------- */
 .o-acc{list-style:none;padding:0;display:grid;gap:12px}
-.o-acc article{position:relative;overflow:hidden;padding:clamp(24px,3vw,40px) clamp(24px,3.4vw,48px);border-radius:22px;color:#fff;background:radial-gradient(120% 140% at 100% 100%,rgba(70,110,200,.55) 0%,rgba(10,40,110,.25) 35%,transparent 60%),linear-gradient(160deg,#001033,#000a22);transition:background-color .8s ease,color .8s ease,padding .8s var(--o-ease)}
+.o-acc-i{--p:1}
+.js .o-acc-i{--p:0}
+.o-acc article{position:relative;isolation:isolate;overflow:hidden;padding:calc(20px + var(--p) * 14px) clamp(24px,3.4vw,48px);border-radius:22px;background:linear-gradient(160deg,#e3e6ee,#d9dde7);color:color-mix(in srgb,#fff calc(var(--p) * 100%),rgba(11,20,48,.42))}
+.o-acc article::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--p);background:radial-gradient(120% 140% at 100% 100%,rgba(70,110,200,.55) 0%,rgba(10,40,110,.25) 35%,transparent 60%),linear-gradient(160deg,#001033,#000a22)}
 .o-acc header{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
 .o-acc h3{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.035em;line-height:1.08}
 .o-acc-n{font-size:.92rem;font-weight:500;opacity:.55}
-.o-acc-b{display:grid;grid-template-rows:1fr;transition:grid-template-rows .9s var(--o-ease),opacity .7s ease}
-.o-acc-b>div{overflow:hidden}
+.o-acc-b{max-height:calc(var(--p) * var(--bh,420px));opacity:calc(var(--p) * 1.4 - .4);overflow:hidden}
+.o-acc-b>div{transform:translateY(calc((1 - var(--p)) * 14px))}
 .o-acc p{margin-top:16px;max-width:52ch;color:#c4cde4;font-size:1.05rem}
-.o-acc-go{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:#fff;font-weight:600;text-decoration:none}
+.o-acc-go{display:inline-flex;align-items:center;gap:12px;margin-top:22px;margin-bottom:4px;color:#fff;font-weight:600;text-decoration:none}
 .o-go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--o-dark);transition:transform .5s var(--o-ease)}
 .o-go svg{width:12px;height:12px}
 .o-acc-go:hover .o-go{transform:rotate(45deg) scale(1.08)}
-.js .o-acc-i:not(.on) article{background:linear-gradient(160deg,#e3e6ee,#d9dde7);color:rgba(11,20,48,.45);padding-block:clamp(20px,2.4vw,30px)}
-.js .o-acc-i:not(.on) .o-acc-b{grid-template-rows:0fr;opacity:0}
 
 /* ---------- proyectos en columnas escalonadas ---------- */
 .o-pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px);align-items:start}
@@ -498,8 +500,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
   .o-mq-row{flex-wrap:wrap;-webkit-mask:none;mask:none}
   .o-mq-track[aria-hidden]{display:none}
   .o-mq-track{flex-wrap:wrap;justify-content:center;padding:0 var(--o-pad)}
-  .js .o-acc-i:not(.on) article{background:linear-gradient(160deg,#001033,#000a22);color:#fff}
-  .js .o-acc-i:not(.on) .o-acc-b{grid-template-rows:1fr;opacity:1}
+  .js .o-acc-i{--p:1}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.oriolhuguet.com/"},{"@type":"ListItem","position":2,"name":"Sobre mí","item":"https://www.oriolhuguet.com/sobre-mi/"}]},{"@type":"AboutPage","@id":"https://www.oriolhuguet.com/sobre-mi/#page","url":"https://www.oriolhuguet.com/sobre-mi/","mainEntity":{"@id":"https://www.oriolhuguet.com/#oriol"},"inLanguage":"es"}]}</script>
