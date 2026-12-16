@@ -51,7 +51,8 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 
 /* ---------- tipografía ---------- */
 .o-eyebrow{display:inline-flex;align-items:center;gap:.6em;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--o-navy-2)}
-.o-eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--o-yellow);box-shadow:0 0 0 3px rgba(255,199,44,.25)}
+.o-eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.5}
+.o-eyebrow--light{color:#aab6d3}
 .o-h2{font-size:clamp(2.3rem,5.6vw,5rem);font-weight:800;line-height:.98;letter-spacing:-.045em;text-wrap:balance}
 .o-h2 em{font-style:normal;color:var(--o-navy-2)}
 .o-lead{font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.5;color:var(--o-sub);max-width:46ch;text-wrap:pretty}
@@ -74,6 +75,9 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-btn .o-arrow{transition:transform .35s var(--o-ease)}
 .o-btn:hover .o-arrow{transform:translate(2px,-2px)}
 .o-btns{display:flex;flex-wrap:wrap;gap:12px}
+.o-btn--soft{background:rgba(0,33,94,.06);color:var(--o-navy);border-color:transparent}
+.o-btn--soft:hover{background:rgba(0,33,94,.11)}
+.o-ico{width:18px;height:18px;flex:none}
 .o-link{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--o-ease);padding-bottom:2px}
 .o-link:hover,.o-link:focus-visible{background-size:100% 1.5px}
 .o-more{display:inline-flex;align-items:center;gap:.5em;font-weight:600;text-decoration:none}
@@ -81,7 +85,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-more:hover::after{transform:translateX(4px)}
 
 /* ---------- cabecera ---------- */
-.o-h{position:fixed;inset:0 0 auto;z-index:50;padding:14px var(--o-pad);transition:transform .45s var(--o-ease)}
+.o-h{position:fixed;inset:0 0 auto;z-index:50;padding:14px var(--o-pad);transition:transform .7s var(--o-ease)}
 .o-h-in{max-width:var(--o-max);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .o-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--o-ink)}
 .o-brand b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--o-navy);color:var(--o-yellow);font-size:.86rem;font-weight:900;letter-spacing:-.02em}
@@ -92,6 +96,12 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-h-cta{min-height:44px;padding:0 20px;font-size:.95rem}
 .o-mm{display:none}
 .o-h.is-hidden{transform:translateY(-110%)}
+/* variante sólida para páginas con portada oscura (blog, newsletter, reservas) */
+.o-h--solid .o-h-in{padding:7px 7px 7px 10px;border-radius:999px;background:rgba(255,255,255,.95);border:1px solid var(--o-line);box-shadow:0 24px 48px -28px rgba(0,8,30,.6);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
+.o-h--solid .o-menu{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.o-h .o-brand{color:var(--o-ink);font-family:var(--o-font)}
+.o-h .o-brand b,.o-foot .o-brand b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--o-navy);color:var(--o-yellow);font-size:.86rem;font-weight:900}
+.o-h .o-menu a,.o-h .o-mm nav a{font-family:var(--o-font)}
 @media (max-width:960px){
   .o-menu,.o-h-cta{display:none}
   .o-mm{display:block;position:relative}
@@ -110,7 +120,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 }
 
 /* ---------- hero ---------- */
-.o-hero{min-height:100svh;display:flex;align-items:flex-end;padding:112px var(--o-pad) 0;overflow:hidden}
+.o-hero{min-height:100svh;display:flex;align-items:flex-end;padding:112px var(--o-pad) 0;overflow:hidden;background:radial-gradient(60% 70% at 85% 40%,rgba(10,58,140,.10),transparent 70%),linear-gradient(180deg,var(--o-bg),#eef1f7)}
 .o-hero-in{max-width:var(--o-max);width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,64px);align-items:end}
 .o-hero-main{padding-bottom:clamp(40px,6vw,80px)}
 .o-hero-name{margin-top:18px;font-size:clamp(4.2rem,11.2vw,11.4rem);font-weight:900;font-stretch:88%;line-height:.84;letter-spacing:-.065em}
@@ -123,17 +133,15 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-hero-photo{position:relative;width:100%;max-width:620px;justify-self:end;aspect-ratio:1240/1181}
 .o-hero-photo::before{content:"";position:absolute;inset:12% 4% 0;border-radius:999px 999px 0 0;background:radial-gradient(70% 60% at 50% 30%,#123f93 0%,var(--o-navy) 60%,var(--o-dark) 100%)}
 .o-hero-photo img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;will-change:transform}
-.o-hero-photo figcaption{position:absolute;left:-4%;top:30%;padding:10px 16px;border-radius:999px;background:var(--o-yellow);color:var(--o-dark);font-size:.82rem;font-weight:700;box-shadow:0 20px 40px -20px rgba(0,14,43,.5);transform:rotate(-4deg)}
 @media (max-width:960px){
   .o-hero{min-height:0;padding-top:100px}
   .o-hero-in{grid-template-columns:1fr;gap:8px}
   .o-hero-main{padding-bottom:12px}
   .o-hero-photo{justify-self:center;max-width:440px}
-  .o-hero-photo figcaption{left:2%;top:auto;bottom:16%}
 }
 
 /* ---------- pruebas ---------- */
-.o-proof{border-block:1px solid var(--o-line);background:var(--o-paper)}
+.o-proof{border-bottom:1px solid var(--o-line);background:linear-gradient(180deg,#fff,var(--o-bg))}
 .o-proof-grid{display:grid;grid-template-columns:repeat(4,1fr)}
 .o-proof-grid>div{padding:clamp(28px,4vw,48px) clamp(16px,2vw,28px);border-left:1px solid var(--o-line)}
 .o-proof-grid>div:first-child{border-left:0;padding-left:0}
@@ -149,42 +157,42 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-problem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 .o-problem-head{position:sticky;top:120px;align-self:start;display:grid;gap:20px}
 .o-problem-list{list-style:none;padding:0;display:grid}
-.o-problem-list li{min-height:30vh;display:flex;align-items:center;font-size:clamp(1.8rem,3.4vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;border-top:1px solid var(--o-line);transition:color .6s var(--o-ease)}
+.o-problem-list li{min-height:30vh;display:flex;align-items:center;font-size:clamp(1.8rem,3.4vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;border-top:1px solid var(--o-line);transition:color 1.2s ease}
 .o-problem-list li span{display:block}
 .o-problem-list li small{display:block;margin-right:20px;font-size:.9rem;font-weight:600;letter-spacing:0;color:var(--o-navy-2)}
-.js .o-problem-list li{color:rgba(11,20,48,.2)}
+.js .o-problem-list li{color:rgba(11,20,48,.32)}
 .js .o-problem-list li.on{color:var(--o-ink)}
-.o-problem-end{margin-top:40px;padding:28px 30px;border-radius:var(--o-r);background:var(--o-navy);color:#fff;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5}
+.o-problem-end{margin-top:40px;padding:28px 30px;border-radius:var(--o-r);background:linear-gradient(135deg,var(--o-navy),#0d2f75);color:#fff;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5}
 @media (max-width:860px){.o-problem-grid{grid-template-columns:1fr}.o-problem-head{position:static}.o-problem-list li{min-height:0;padding-block:28px}}
 
 /* ---------- capítulos apilados (servicios) ---------- */
 .o-stack{list-style:none;padding:0;display:grid;gap:18px}
 .o-stack>li{position:sticky;top:calc(100px + var(--i,0) * 22px)}
-.o-card{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;min-height:clamp(320px,42vh,440px);padding:clamp(28px,4.5vw,64px);border-radius:var(--o-r);overflow:hidden;box-shadow:0 -1px 0 rgba(255,255,255,.04),0 40px 80px -60px rgba(0,14,43,.6)}
+.o-card{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;min-height:clamp(320px,42vh,440px);padding:clamp(28px,4.5vw,64px);border-radius:var(--o-r);overflow:hidden;box-shadow:0 30px 60px -50px rgba(0,14,43,.45)}
 .o-card h3{font-size:clamp(1.9rem,3.6vw,3.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.02}
 .o-card p{margin-top:18px;max-width:48ch;font-size:1.08rem;line-height:1.55}
 .o-card .o-more{margin-top:28px}
-.o-card-n{justify-self:end;font-size:clamp(4rem,9vw,8rem);font-weight:200;letter-spacing:-.06em;line-height:.8;opacity:.9}
-.o-card--a{background:var(--o-navy);color:#fff}
-.o-card--a::after{content:"";position:absolute;right:-10%;bottom:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(66,120,230,.45),transparent 65%)}
+.o-card-n{justify-self:end;font-size:clamp(4rem,9vw,8rem);font-weight:200;letter-spacing:-.06em;line-height:.8;opacity:.35}
+.o-card--a{background:linear-gradient(140deg,#0a2a6e 0%,var(--o-navy) 55%,#001a4a 100%);color:#fff}
+.o-card--a::after{content:"";position:absolute;right:-10%;bottom:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(66,120,230,.22),transparent 65%)}
 .o-card--a p{color:#c9d3ec}
-.o-card--b{background:var(--o-yellow);color:var(--o-dark)}
-.o-card--c{background:var(--o-paper);color:var(--o-ink);border:1px solid var(--o-line)}
-.o-card--d{background:var(--o-dark);color:#fff}
+.o-card--b{background:linear-gradient(140deg,#e7ecf6 0%,#f4f6fb 60%,#fff 100%);color:var(--o-ink);border:1px solid var(--o-line)}
+.o-card--c{background:linear-gradient(140deg,#fff 0%,var(--o-bg) 100%);color:var(--o-ink);border:1px solid var(--o-line)}
+.o-card--d{background:linear-gradient(140deg,#0b1a3f 0%,var(--o-dark) 100%);color:#fff}
 .o-card--d p{color:#b9c3dc}
 .o-card--c p,.o-card--b p{color:inherit;opacity:.82}
 @media (max-width:760px){.o-stack>li{position:static}.o-card{grid-template-columns:1fr;min-height:0}.o-card-n{order:-1;justify-self:start;font-size:3.6rem}}
 
 /* ---------- trayectoria ---------- */
 .o-path{list-style:none;padding:0;border-top:1px solid var(--o-line)}
-.o-path li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.2fr) 170px;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--o-line);transition:background .4s var(--o-ease)}
+.o-path li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.2fr) 170px;align-items:center;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--o-line);transition:background .4s var(--o-ease)}
 .o-path .n{font-size:.9rem;font-weight:600;color:var(--o-navy-2)}
 .o-path h3{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
 .o-path p{color:var(--o-sub)}
 .o-path p b{display:block;color:var(--o-ink);font-weight:600;margin-bottom:4px}
 .o-path time{justify-self:end;font-size:.92rem;color:var(--o-sub);white-space:nowrap}
 .o-path li.is-now time{color:var(--o-navy);font-weight:700}
-@media (max-width:860px){.o-path li{grid-template-columns:44px minmax(0,1fr);gap:6px 14px}.o-path p,.o-path time{grid-column:2;justify-self:start}}
+@media (max-width:860px){.o-path li{grid-template-columns:48px minmax(0,1fr);gap:6px 14px;align-items:start}.o-path li .o-logo{grid-row:span 3}.o-path p,.o-path time{grid-column:2;justify-self:start}}
 
 /* ---------- proyectos ---------- */
 .o-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -221,7 +229,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 @media (max-width:860px){.o-faq-grid{grid-template-columns:1fr}}
 
 /* ---------- cierre oscuro ---------- */
-.o-end{position:relative;overflow:hidden;background:var(--o-dark);color:#fff;text-align:center;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0}
+.o-end{position:relative;overflow:hidden;background:linear-gradient(180deg,#05173f,var(--o-dark));color:#fff;text-align:center;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0}
 .o-end::before{content:"";position:absolute;left:50%;bottom:-60%;width:120%;aspect-ratio:2;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(32,86,190,.5),transparent)}
 .o-end .o-wrap{position:relative;display:grid;justify-items:center;gap:22px}
 .o-end h2{font-size:clamp(3.2rem,10vw,9rem);font-weight:800;letter-spacing:-.06em;line-height:.9}
@@ -289,7 +297,7 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-steps h3{font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
 .o-steps p{margin-top:8px;color:var(--o-sub)}
 .o-steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.o-quote{padding:clamp(28px,4vw,48px);border-radius:var(--o-r);background:var(--o-navy);color:#fff}
+.o-quote{padding:clamp(28px,4vw,48px);border-radius:var(--o-r);background:linear-gradient(140deg,#0a2a6e,var(--o-navy));color:#fff}
 .o-quote b{display:block;font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--o-yellow)}
 .o-quote p{margin-top:16px;font-size:1.12rem;color:#d3dbef;max-width:40ch}
 @media (max-width:960px){.o-grid4,.o-steps{grid-template-columns:1fr 1fr}}
@@ -312,18 +320,87 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-form-msg{font-size:.92rem;color:var(--o-sub)}
 @media (max-width:640px){.o-form{grid-template-columns:1fr}}
 
+/* ---------- secciones con degradado ---------- */
+.o-sec--soft{background:linear-gradient(180deg,var(--o-bg) 0%,#fff 22%,#fff 78%,var(--o-bg) 100%)}
+
+/* ---------- logotipos ---------- */
+.o-logo{width:56px;height:56px;object-fit:contain;flex:none}
+.o-logo--mono{display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#e9eef8,#f7f8fb);border:1px solid var(--o-line);color:var(--o-navy);font-size:.82rem;font-weight:800;letter-spacing:.02em}
+.o-logo--blank{visibility:hidden}
+.o-path .o-logo{width:52px;height:52px;padding:6px;border-radius:14px;background:#fff;border:1px solid var(--o-line)}
+.o-path .o-logo--mono{padding:0}
+.o-li-logo{grid-template-columns:48px minmax(0,1fr) auto!important;align-items:center}
+.o-li-logo .o-logo{width:48px;height:48px;padding:5px;border-radius:12px;background:#fff;border:1px solid var(--o-line)}
+.o-li-logo .o-logo--mono,.o-tile .o-logo--mono{padding:0}
+.o-tile .o-logo{width:52px;height:52px;margin-bottom:18px;padding:6px;border-radius:14px;background:#fff;border:1px solid var(--o-line)}
+
+/* ---------- carrusel de logos ---------- */
+.o-mq{padding-block:clamp(56px,7vw,96px);overflow:hidden;background:linear-gradient(180deg,var(--o-bg),#fff 50%,var(--o-bg))}
+.o-mq-t{font-size:clamp(1rem,1.4vw,1.15rem);font-weight:600;color:var(--o-sub);letter-spacing:-.01em;margin-bottom:clamp(24px,3vw,36px)}
+.o-mq-row{display:flex;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);width:100%}
+.o-mq-row+.o-mq-row{margin-top:14px}
+.o-mq-track{list-style:none;margin:0;padding:0 7px;display:flex;gap:14px;flex:none;animation:o-mq 60s linear infinite}
+.o-mq-row--rev .o-mq-track{animation-direction:reverse;animation-duration:70s}
+.o-mq-row:hover .o-mq-track{animation-play-state:paused}
+.o-mq li{display:flex;align-items:center;gap:12px;height:72px;padding:0 22px 0 14px;border-radius:18px;background:#fff;border:1px solid var(--o-line);white-space:nowrap;font-weight:600;letter-spacing:-.01em}
+.o-mq .o-logo{width:44px;height:44px}
+.o-mq .o-logo--mono{border-radius:12px;font-size:.75rem}
+@keyframes o-mq{to{transform:translateX(-100%)}}
+
+/* ---------- proyectos seleccionados ---------- */
+.o-work{position:relative;margin-inline:clamp(0px,1.4vw,20px);padding-block:clamp(88px,11vw,160px) clamp(72px,9vw,130px);border-radius:clamp(28px,4vw,56px);background:radial-gradient(70% 50% at 20% 0%,rgba(20,64,150,.35),transparent 70%),linear-gradient(180deg,#020b22,#000);color:#fff;overflow:hidden}
+.o-work-head{display:grid;gap:18px;margin-bottom:clamp(40px,6vw,80px)}
+.o-work .o-h2{color:#fff;font-weight:600;letter-spacing:-.04em}
+.o-pjs{list-style:none;margin:0;display:flex;gap:clamp(16px,2.2vw,32px);padding:clamp(40px,5vw,72px) max(var(--o-pad),calc((100vw - var(--o-max)) / 2)) 24px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(var(--o-pad),calc((100vw - var(--o-max)) / 2));scrollbar-width:none;align-items:flex-start}
+.o-pjs::-webkit-scrollbar{display:none}
+.o-pj{flex:none;width:clamp(270px,30vw,430px);scroll-snap-align:start}
+.o-pj:nth-child(3n+2){margin-top:-48px}
+.o-pj:nth-child(3n+3){margin-top:28px}
+.o-pj-media{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#0b1530;display:grid;place-items:center;transition:transform 1s var(--o-ease)}
+.o-pj:hover .o-pj-media{transform:translateY(-4px)}
+.o-pj-media>img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--o-ease)}
+.o-pj:hover .o-pj-media>img{transform:scale(1.03)}
+.o-pj-tag{position:absolute;left:16px;top:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--o-dark);font-size:.88rem;font-weight:600}
+.o-pj-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#2563eb}
+.o-pj h3{margin-top:20px;font-size:clamp(1.25rem,1.8vw,1.6rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.o-pj p{margin-top:8px;color:#a9b4cf;font-size:.98rem;max-width:36ch}
+.o-pj--founderz .o-pj-media{background:linear-gradient(160deg,#6a5cf0,#4535c4 55%,#2b1f8a);align-content:center;justify-items:center;gap:10px}
+.o-pj--ron .o-pj-media{background:linear-gradient(170deg,#0b2b70,#00205b 60%,#00143a)}
+.o-pj--tfc .o-pj-media{background:radial-gradient(70% 60% at 50% 40%,#3a3f4c,#14161c)}
+.o-pj-media .o-pj-logo{width:auto;height:auto;max-width:55%;object-fit:contain}
+.o-pj-media .o-pj-logo--ron{max-width:72%}
+.o-pj-media .o-pj-logo--crest{max-width:38%}
+.o-pj-big{font-size:clamp(4.4rem,8vw,7rem);font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:18px}
+.o-pj-sub{font-size:1rem;color:#d8d3ff}
+@media (max-width:760px){.o-pj{width:78vw}.o-pj:nth-child(n){margin-top:0}}
+
+/* ---------- estudios ---------- */
+.o-edu{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.o-edu li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px 18px;padding:26px;border-radius:var(--o-r);background:linear-gradient(160deg,#fff,#f8f9fc);border:1px solid var(--o-line)}
+.o-edu .o-logo{grid-row:span 2;width:60px;height:60px;padding:6px;border-radius:14px;background:#fff;border:1px solid var(--o-line)}
+.o-edu .o-logo--mono{padding:0}
+.o-edu h3{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.o-edu p{margin-top:4px;color:var(--o-sub);font-size:.95rem}
+.o-edu time{grid-column:2;align-self:end;margin-top:10px;font-size:.88rem;font-weight:600;color:var(--o-navy-2)}
+.o-edu-note{margin-top:22px;color:var(--o-sub)}
+@media (max-width:960px){.o-edu{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.o-edu{grid-template-columns:1fr}}
+
 /* ---------- movimiento ---------- */
-.js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .6s var(--o-ease),transform .6s var(--o-ease);transition-delay:var(--d,0ms)}
+.js [data-rv]{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.3s var(--o-ease);transition-delay:var(--d,0ms)}
 .js [data-rv].in{opacity:1;transform:none}
-.js .o-hero [data-rv]{transition-duration:.9s}
+.js .o-hero [data-rv]{transition-duration:1.2s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js [data-rv]{opacity:1;transform:none}
   .o-stack>li{position:static}
   html{scroll-behavior:auto}
+  .o-mq-row{flex-wrap:wrap;-webkit-mask:none;mask:none}
+  .o-mq-track[aria-hidden]{display:none}
+  .o-mq-track{flex-wrap:wrap;justify-content:center;padding:0 var(--o-pad)}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"WebSite","@id":"https://www.oriolhuguet.com/#web","url":"https://www.oriolhuguet.com/","name":"Oriol Huguet","inLanguage":"es","publisher":{"@id":"https://www.oriolhuguet.com/#oriol"}},{"@type":"ProfilePage","@id":"https://www.oriolhuguet.com/#page","url":"https://www.oriolhuguet.com/","mainEntity":{"@id":"https://www.oriolhuguet.com/#oriol"},"inLanguage":"es"},{"@type":"FAQPage","@id":"https://www.oriolhuguet.com/#faq","mainEntity":[{"@type":"Question","name":"¿Para quién es?","acceptedAnswer":{"@type":"Answer","text":"Para clubes, federaciones, marcas deportivas, escuelas de negocio y organizadores de eventos. Sobre todo para equipos pequeños."}},{"@type":"Question","name":"¿Qué formatos haces?","acceptedAnswer":{"@type":"Answer","text":"Charla, masterclass, taller práctico y formación para equipo."}},{"@type":"Question","name":"¿Cuánto dura?","acceptedAnswer":{"@type":"Answer","text":"Una charla, entre 45 y 90 minutos. Un taller o una formación, de media jornada a varias sesiones. Lo ajustamos a tu evento."}},{"@type":"Question","name":"¿Presencial u online?","acceptedAnswer":{"@type":"Answer","text":"Las dos. Presencial en Barcelona y donde haga falta; online para cualquier sitio."}},{"@type":"Question","name":"¿Qué necesita el club antes de empezar?","acceptedAnswer":{"@type":"Answer","text":"Saber qué tareas os quitan más tiempo y tener a mano las herramientas que ya usáis. Nada más."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"WebSite","@id":"https://www.oriolhuguet.com/#web","url":"https://www.oriolhuguet.com/","name":"Oriol Huguet","inLanguage":"es","publisher":{"@id":"https://www.oriolhuguet.com/#oriol"}},{"@type":"ProfilePage","@id":"https://www.oriolhuguet.com/#page","url":"https://www.oriolhuguet.com/","mainEntity":{"@id":"https://www.oriolhuguet.com/#oriol"},"inLanguage":"es"},{"@type":"FAQPage","@id":"https://www.oriolhuguet.com/#faq","mainEntity":[{"@type":"Question","name":"¿Qué es la IA aplicada al deporte?","acceptedAnswer":{"@type":"Answer","text":"Es usar herramientas de inteligencia artificial en el trabajo diario de clubes, federaciones y marcas deportivas: captar socios, crear contenido, hacer seguimiento comercial, ordenar datos y quitar tareas repetitivas. No va de robots, va de que un equipo pequeño llegue a más."}},{"@type":"Question","name":"¿Cómo puede un club deportivo empezar a usar la IA?","acceptedAnswer":{"@type":"Answer","text":"Por una tarea concreta que hoy os quite horas: responder a familias, preparar publicaciones, perseguir pagos o actualizar una hoja de socios. Se prueba con esa tarea, se mide el tiempo ahorrado y se pasa a la siguiente. Lo explico paso a paso en la guía de IA para clubes del blog."}},{"@type":"Question","name":"¿La IA sirve para clubes pequeños o de fútbol base?","acceptedAnswer":{"@type":"Answer","text":"Sí, y es donde más se nota. Un club con dos o tres personas en la oficina gana más tiempo que uno con un departamento entero. Casi todo se puede hacer con herramientas gratuitas o de bajo coste."}},{"@type":"Question","name":"¿Cómo ayuda la IA a captar socios y alumnos para una escuela deportiva?","acceptedAnswer":{"@type":"Answer","text":"Ayuda a preparar mensajes y campañas por público, a responder rápido a quien pregunta, a no olvidar ningún seguimiento y a avisar antes de que una familia se dé de baja. La parte humana sigue siendo del club; la IA quita el trabajo repetitivo."}},{"@type":"Question","name":"¿Qué herramientas de IA recomiendas para un club?","acceptedAnswer":{"@type":"Answer","text":"Depende de lo que ya uséis. Suelo trabajar con Claude para redactar y analizar, con HubSpot como CRM y con herramientas de automatización como Make o n8n. Si algo no necesita IA, te lo digo."}},{"@type":"Question","name":"¿Das charlas y formaciones de IA para clubes, federaciones y escuelas de negocio?","acceptedAnswer":{"@type":"Answer","text":"Sí. Hago charlas, masterclass, talleres prácticos y formaciones para equipos. He sido profesor invitado en Founderz con la masterclass «La IA en la gestión deportiva» y he dado una charla presencial en el CE Laietà."}},{"@type":"Question","name":"¿Cuánto dura una charla o formación?","acceptedAnswer":{"@type":"Answer","text":"Una charla, entre 45 y 90 minutos. Un taller o una formación, de media jornada a varias sesiones. Lo ajustamos a tu evento."}},{"@type":"Question","name":"¿Trabajas en presencial u online?","acceptedAnswer":{"@type":"Answer","text":"Las dos. Presencial en Barcelona y Cataluña, y donde haga falta; online para cualquier sitio."}},{"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"Depende del formato y del alcance. Cuéntame qué necesitas y te paso una propuesta cerrada, sin compromiso."}},{"@type":"Question","name":"¿Quién es Oriol Huguet?","acceptedAnswer":{"@type":"Answer","text":"Soy de Barcelona, Head of Marketing en Play Balor y formador y ponente de IA aplicada al deporte. Antes fui entrenador de fútbol formativo con licencia UEFA C, creé contenido para el Terrassa FC y dirigí cuentas de marcas en agencia."}}]}]}</script>
 <link rel="stylesheet" href="/css/newsletter.css" media="print" onload="this.media='all'">
 </head>
 <body class="o">
@@ -344,18 +421,22 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
       <h1 class="o-hero-name" id="hero-t" data-rv style="--d:80ms"><span>Oriol</span><span>Huguet</span></h1>
       <div class="o-hero-copy">
         <p data-rv style="--d:160ms">Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con inteligencia artificial, sin necesidad de equipos enormes.</p>
-        <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="/charlas/#reserva">Reserva una charla <span class="o-arrow" aria-hidden="true">↗</span></a><a class="o-btn o-btn--ghost" href="/contacto/?tipo=club">Hablemos de tu club</a></div>
+        <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="/charlas/#reserva">Reserva una charla <span class="o-arrow" aria-hidden="true">↗</span></a><a class="o-btn o-btn--ghost" href="/contacto/?tipo=club">Hablemos de tu club</a><a class="o-btn o-btn--soft" href="/cv/oriol-huguet-cv.pdf" download="Oriol-Huguet-CV.pdf"><svg class="o-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-4-4m4 4 4-4M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar CV</a></div>
         <p class="o-hero-role" data-rv style="--d:320ms"><b>Head of Marketing en Play Balor</b> · Formador y ponente de IA aplicada al deporte</p>
       </div>
     </div>
-    <figure class="o-hero-photo"><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"><figcaption aria-hidden="true">Ponente de IA en el deporte</figcaption></figure>
+    <figure class="o-hero-photo"><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
   </div>
 </section>
 
 <section class="o-proof" aria-label="Pruebas"><div class="o-wrap">
-  <dl class="o-proof-grid"><div data-rv style="--d:0ms"><dt>asistentes en mi masterclass de Founderz</dt><dd class="o-num" data-to="200" data-pre="+">+200</dd></div><div data-rv style="--d:90ms"><dt>clientes captados para la IBN Battuta Cup</dt><dd class="o-num" data-to="100" data-pre="+">+100</dd></div><div data-rv style="--d:180ms"><dt>visualizaciones con contenido para el Terrassa FC</dt><dd class="o-num" data-to="100000" data-pre="+">+100.000</dd></div><div data-rv style="--d:270ms"><dt>proyectos gestionados a la vez</dt><dd class="o-num" data-to="15" data-pre="+">+15</dd></div></dl>
-  <p class="o-names"><span>He trabajado o hablado en</span><b>Founderz</b><b>CE Laietà</b><b>Play Balor</b><b>Recomed</b><b>Terrassa FC</b></p>
+  <dl class="o-proof-grid"><div data-rv style="--d:0ms"><dt>asistentes en mi masterclass de Founderz</dt><dd class="o-num" data-to="200" data-pre="+">+200</dd></div><div data-rv style="--d:90ms"><dt>clientes captados como director de marketing digital</dt><dd class="o-num" data-to="100" data-pre="+">+100</dd></div><div data-rv style="--d:180ms"><dt>visualizaciones con contenido para el Terrassa FC</dt><dd class="o-num" data-to="100000" data-pre="+">+100.000</dd></div><div data-rv style="--d:270ms"><dt>proyectos gestionados a la vez</dt><dd class="o-num" data-to="15" data-pre="+">+15</dd></div></dl>
 </div></section>
+
+<section class="o-mq" aria-labelledby="mq-t">
+  <div class="o-wrap"><h2 class="o-mq-t" id="mq-t">Empresas, clubes y marcas con las que he trabajado</h2></div>
+  <div class="o-mq-row"><ul class="o-mq-track"><li><span class="o-logo o-logo--mono" aria-hidden="true">PB</span><span>Play Balor</span></li><li><span class="o-logo o-logo--mono" aria-hidden="true">R</span><span>Recomed</span></li><li><img class="o-logo" src="/assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async"><span>Founderz</span></li><li><img class="o-logo" src="/assets/img/logos/spreadit.webp" width="183" height="200" alt="" loading="lazy" decoding="async"><span>Spread It</span></li><li><img class="o-logo" src="/assets/img/logos/ar-stars-academy.webp" width="199" height="200" alt="" loading="lazy" decoding="async"><span>AR Stars Academy</span></li><li><img class="o-logo" src="/assets/img/logos/cobaltax.webp" width="443" height="200" alt="" loading="lazy" decoding="async"><span>Cobaltax</span></li><li><img class="o-logo" src="/assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="" loading="lazy" decoding="async"><span>Terrassa FC</span></li><li><img class="o-logo" src="/assets/img/logos/onefootball.webp" width="229" height="200" alt="" loading="lazy" decoding="async"><span>OneFootball</span></li></ul><ul class="o-mq-track" aria-hidden="true"><li><span class="o-logo o-logo--mono" aria-hidden="true">PB</span><span>Play Balor</span></li><li><span class="o-logo o-logo--mono" aria-hidden="true">R</span><span>Recomed</span></li><li><img class="o-logo" src="/assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async"><span>Founderz</span></li><li><img class="o-logo" src="/assets/img/logos/spreadit.webp" width="183" height="200" alt="" loading="lazy" decoding="async"><span>Spread It</span></li><li><img class="o-logo" src="/assets/img/logos/ar-stars-academy.webp" width="199" height="200" alt="" loading="lazy" decoding="async"><span>AR Stars Academy</span></li><li><img class="o-logo" src="/assets/img/logos/cobaltax.webp" width="443" height="200" alt="" loading="lazy" decoding="async"><span>Cobaltax</span></li><li><img class="o-logo" src="/assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="" loading="lazy" decoding="async"><span>Terrassa FC</span></li><li><img class="o-logo" src="/assets/img/logos/onefootball.webp" width="229" height="200" alt="" loading="lazy" decoding="async"><span>OneFootball</span></li></ul></div><div class="o-mq-row o-mq-row--rev"><ul class="o-mq-track"><li><span class="o-logo o-logo--mono" aria-hidden="true">CL</span><span>CE Laietà</span></li><li><img class="o-logo" src="/assets/img/proyectos/sp-fortylove-logo.webp" width="231" height="231" alt="" loading="lazy" decoding="async"><span>Forty Love Coffee</span></li><li><img class="o-logo" src="/assets/img/proyectos/ron-cihuatan-logo.webp" width="383" height="246" alt="" loading="lazy" decoding="async"><span>Ron Cihuatán</span></li><li><span class="o-logo o-logo--mono" aria-hidden="true">CE</span><span>Café El Salvador</span></li><li><img class="o-logo" src="/assets/img/logos/lleida.webp" width="169" height="200" alt="" loading="lazy" decoding="async"><span>Lleida Esportiu</span></li><li><span class="o-logo o-logo--mono" aria-hidden="true">JT</span><span>Jabac i Terrassa</span></li><li><img class="o-logo" src="/assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="" loading="lazy" decoding="async"><span>Terrassa FC</span></li><li><img class="o-logo" src="/assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async"><span>Founderz</span></li></ul><ul class="o-mq-track" aria-hidden="true"><li><span class="o-logo o-logo--mono" aria-hidden="true">CL</span><span>CE Laietà</span></li><li><img class="o-logo" src="/assets/img/proyectos/sp-fortylove-logo.webp" width="231" height="231" alt="" loading="lazy" decoding="async"><span>Forty Love Coffee</span></li><li><img class="o-logo" src="/assets/img/proyectos/ron-cihuatan-logo.webp" width="383" height="246" alt="" loading="lazy" decoding="async"><span>Ron Cihuatán</span></li><li><span class="o-logo o-logo--mono" aria-hidden="true">CE</span><span>Café El Salvador</span></li><li><img class="o-logo" src="/assets/img/logos/lleida.webp" width="169" height="200" alt="" loading="lazy" decoding="async"><span>Lleida Esportiu</span></li><li><span class="o-logo o-logo--mono" aria-hidden="true">JT</span><span>Jabac i Terrassa</span></li><li><img class="o-logo" src="/assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="" loading="lazy" decoding="async"><span>Terrassa FC</span></li><li><img class="o-logo" src="/assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async"><span>Founderz</span></li></ul></div>
+</section>
 
 <section class="o-sec" aria-labelledby="prob-t"><div class="o-wrap o-problem-grid">
   <div class="o-problem-head">
@@ -379,30 +460,47 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 </article></li></ol>
 </div></section>
 
-<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="path-t"><div class="o-wrap">
+<section class="o-work" aria-labelledby="proj-t"><div class="o-wrap">
+  <div class="o-work-head"><span class="o-eyebrow o-eyebrow--light">Proyectos</span><h2 class="o-h2" id="proj-t" data-rv>Proyectos seleccionados</h2></div>
+</div>
+<ol class="o-pjs" data-rv tabindex="0" aria-label="Proyectos, desplazable en horizontal"><li class="o-pj o-pj--photo" style="--i:0">
+  <div class="o-pj-media"><span class="o-pj-tag">Spread It</span><img src="/assets/img/proyectos/forty-love.webp" width="450" height="420" alt="Pelota de tenis con el logo de Forty Love Coffee sobre granos de café" loading="lazy" decoding="async"></div>
+  <h3>Forty Love Coffee</h3><p>Café de especialidad con alma de tenis. Llevé la cuenta como director de account managers.</p>
+</li><li class="o-pj o-pj--founderz" style="--i:1">
+  <div class="o-pj-media"><span class="o-pj-tag">Founderz</span><img class="o-pj-logo" src="/assets/img/proyectos/founderz-logo.svg" width="125" height="24" alt="Founderz" loading="lazy"><b class="o-pj-big">+200</b><span class="o-pj-sub">asistentes</span></div>
+  <h3>La IA en la gestión deportiva</h3><p>Masterclass como profesor invitado, ante más de 200 asistentes.</p>
+</li><li class="o-pj o-pj--ron" style="--i:2">
+  <div class="o-pj-media"><span class="o-pj-tag">Spread It</span><img class="o-pj-logo o-pj-logo--ron" src="/assets/img/proyectos/ron-cihuatan-logo.webp" width="383" height="246" alt="Ron Cihuatán" loading="lazy"></div>
+  <h3>Ron Cihuatán</h3><p>Ron de El Salvador. Marca y presencia digital, gestionado desde la dirección de cuentas.</p>
+</li><li class="o-pj o-pj--photo" style="--i:3">
+  <div class="o-pj-media"><span class="o-pj-tag">OneFootball</span><img src="/assets/img/proyectos/onefootball.webp" width="1200" height="640" alt="Logotipo de OneFootball" loading="lazy" decoding="async"></div>
+  <h3>100 artículos de fútbol</h3><p>Redactor para la app y la web, con más de 50.000 visitas.</p>
+</li><li class="o-pj o-pj--tfc" style="--i:4">
+  <div class="o-pj-media"><span class="o-pj-tag">Terrassa FC</span><img class="o-pj-logo o-pj-logo--crest" src="/assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="Escudo del Terrassa FC" loading="lazy"></div>
+  <h3>+100.000 visualizaciones</h3><p>Contenido en vídeo para las redes del club.</p>
+</li></ol>
+</section>
+
+<section class="o-sec o-sec--soft" aria-labelledby="path-t"><div class="o-wrap">
   <div class="o-sec-head"><span class="o-eyebrow">Trayectoria</span><h2 class="o-h2" id="path-t" data-rv>Del banquillo <em>a la IA</em></h2></div>
-  <ol class="o-path"><li class="is-now" data-rv><span class="n">01</span><h3>Play Balor</h3><p><b>Head of Marketing</b>Estrategia de marca, contenido, comunidad y procesos con IA desde cero.</p><time>Dic 2026 – hoy</time></li><li class="is-now" data-rv><span class="n">02</span><h3>Recomed</h3><p><b>Business Development Specialist</b>Relación con clubes y automatizaciones con IA, con Claude y HubSpot.</p><time>Dic 2026 – hoy</time></li><li class="is-now" data-rv><span class="n">03</span><h3>Founderz y CE Laietà</h3><p><b>Profesor invitado y ponente</b>Masterclass «La IA en la gestión deportiva» ante más de 200 asistentes. Charla presencial en el CE Laietà.</p><time>2026</time></li><li data-rv><span class="n">04</span><h3>Terrassa FC</h3><p><b>Social media y creador de contenido</b>Contenido para redes que superó las 100.000 visualizaciones.</p><time>2024 – 2025</time></li><li data-rv><span class="n">05</span><h3>OneFootball</h3><p><b>Redactor</b>100 artículos y más de 50.000 visitas.</p><time>2019 – 2022</time></li></ol>
+  <ol class="o-path"><li class="is-now" data-rv><span class="o-logo o-logo--mono" aria-hidden="true">PB</span><h3>Play Balor</h3><p><b>Head of Marketing</b>Estrategia de marca, contenido, comunidad y procesos con IA desde cero.</p><time>Dic 2026 – hoy</time></li><li class="is-now" data-rv><span class="o-logo o-logo--mono" aria-hidden="true">R</span><h3>Recomed</h3><p><b>Business Development Specialist</b>Relación con clubes y automatizaciones con IA, con Claude y HubSpot.</p><time>Dic 2026 – hoy</time></li><li class="is-now" data-rv><img class="o-logo" src="/assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async"><h3>Founderz</h3><p><b>Profesor invitado de IA</b>Masterclass «La IA en la gestión deportiva» ante más de 200 asistentes.</p><time>2026</time></li><li data-rv><img class="o-logo" src="/assets/img/logos/spreadit.webp" width="183" height="200" alt="" loading="lazy" decoding="async"><h3>Spread It</h3><p><b>Director de Account Managers</b>Más de 15 proyectos a la vez, con marcas como Forty Love, Ron Cihuatán y Café El Salvador.</p><time>2025 – nov 2026</time></li><li data-rv><img class="o-logo" src="/assets/img/logos/ar-stars-academy.webp" width="199" height="200" alt="" loading="lazy" decoding="async"><h3>AR Stars Academy</h3><p><b>Director de Marketing Digital</b>Estrategia de marketing digital y más de 100 clientes captados.</p><time>2024 – jul 2026</time></li><li data-rv><img class="o-logo" src="/assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="" loading="lazy" decoding="async"><h3>Terrassa FC</h3><p><b>Social media y creador de contenido</b>Contenido para redes que superó las 100.000 visualizaciones.</p><time>2024 – 2025</time></li><li data-rv><img class="o-logo" src="/assets/img/logos/onefootball.webp" width="229" height="200" alt="" loading="lazy" decoding="async"><h3>OneFootball</h3><p><b>Redactor</b>100 artículos y más de 50.000 visitas.</p><time>2019 – 2022</time></li></ol>
   <p style="margin-top:32px"><a class="o-more" href="/sobre-mi/">Mi historia completa</a></p>
 </div></section>
 
-<section class="o-sec" aria-labelledby="proj-t"><div class="o-wrap">
-  <div class="o-sec-head"><span class="o-eyebrow">Proyectos</span><h2 class="o-h2" id="proj-t" data-rv>Proyectos</h2></div>
-  <div class="o-projects">
-    <article class="o-project o-project--dark" data-rv><span class="tag">Recomed</span><div><h3>Automatización comercial con Claude y HubSpot</h3><p>Seguimiento de clubes y tareas comerciales automatizadas.</p></div></article>
-    <article class="o-project" data-rv style="--d:90ms"><span class="tag">Play Balor</span><div><h3>Lanzamiento de Balor</h3><p>Marca, contenido y comunidad desde cero como Head of Marketing.</p></div></article>
-    <article class="o-project" data-rv><span class="tag">Founderz</span><div><span class="o-project-big" style="color:var(--o-navy)">+200</span><h3 style="margin-top:14px">Masterclass «La IA en la gestión deportiva»</h3><p>Como profesor invitado, ante más de 200 asistentes.</p></div></article>
-    <article class="o-project o-project--dark" data-rv style="--d:90ms"><span class="tag">CE Laietà</span><div><h3>Charla en el CE Laietà</h3><p>IA aplicada al día a día de un club. Presencial, diciembre de 2026.</p></div></article>
-  </div>
+<section class="o-sec" aria-labelledby="edu-t"><div class="o-wrap">
+  <div class="o-sec-head" style="grid-template-columns:1fr auto;align-items:end"><div style="display:grid;gap:18px"><span class="o-eyebrow">Formación</span><h2 class="o-h2" id="edu-t" data-rv>Estudios</h2></div><a class="o-more" href="/cv/oriol-huguet-cv.pdf" download="Oriol-Huguet-CV.pdf">Descargar CV</a></div>
+  <ol class="o-edu"><li data-rv style="--d:0ms"><img class="o-logo" src="/assets/img/logos/ub.webp" width="127" height="200" alt="" loading="lazy" decoding="async"><div><h3>MBA in Sports Management</h3><p>Universitat de Barcelona</p></div><time>En curso</time></li><li data-rv style="--d:60ms"><img class="o-logo" src="/assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async"><div><h3>Máster en IA aplicada al deporte</h3><p>Founderz</p></div><time>2026</time></li><li data-rv style="--d:120ms"><img class="o-logo" src="/assets/img/logos/universidad-europea.webp" width="428" height="120" alt="" loading="lazy" decoding="async"><div><h3>Estrategias eficaces en el marketing deportivo</h3><p>Universidad Europea</p></div><time>2026</time></li><li data-rv style="--d:180ms"><img class="o-logo" src="/assets/img/logos/cruyff-institute.webp" width="218" height="200" alt="" loading="lazy" decoding="async"><div><h3>Curso en patrocinio deportivo</h3><p>UAB · Johan Cruyff Institute</p></div><time>2026</time></li><li data-rv style="--d:240ms"><img class="o-logo" src="/assets/img/logos/euncet.webp" width="488" height="200" alt="" loading="lazy" decoding="async"><div><h3>Grado en Marketing y Comunicación Digital</h3><p>Euncet Business School</p></div><time>2022 – 2026</time></li><li data-rv style="--d:300ms"><span class="o-logo o-logo--mono" aria-hidden="true">RFEF</span><div><h3>Licencia UEFA C</h3><p>Real Federación Española de Fútbol</p></div><time>Entrenador</time></li></ol>
+  <p class="o-edu-note">Idiomas: castellano y catalán nativos, inglés C1 y francés básico.</p>
 </div></section>
 
-<section class="o-sec" style="padding-top:0" aria-labelledby="blog-t"><div class="o-wrap">
+<section class="o-sec o-sec--soft" style="padding-top:clamp(64px,8vw,120px)" aria-labelledby="blog-t"><div class="o-wrap">
   <div class="o-sec-head" style="grid-template-columns:1fr auto;align-items:end"><div style="display:grid;gap:18px"><span class="o-eyebrow">Blog</span><h2 class="o-h2" id="blog-t" data-rv>Artículos recientes</h2></div><a class="o-more" href="/blog/">Todos los artículos</a></div>
   <div class="o-posts"><!-- blog:start --><a class="o-post" href="/blog/ia-marketing-deportivo-guia-clubes/" data-rv style="--d:0ms"><span>IA en deporte</span><h3>Inteligencia artificial en el marketing deportivo para clubes</h3><p>Dónde aporta la IA al marketing de un club, cómo empezar en 90 días sin romper nada y qué tareas conviene dejar siempre en manos humanas.</p><small>14 de octubre de 2026 · 6 min</small></a><a class="o-post" href="/blog/ia-contenido-redes-sociales-club-futbol/" data-rv style="--d:90ms"><span>Clubes</span><h3>IA para redes sociales de un club: flujo para el día de partido</h3><p>Un flujo de trabajo real para el contenido de un día de partido con IA, desde la planificación hasta la revisión final, sin perder la voz del club.</p><small>10 de octubre de 2026 · 6 min</small></a><a class="o-post" href="/blog/digital-retail-deporte-clubes-venta-online/" data-rv style="--d:180ms"><span>Captación de socios</span><h3>Digital retail en el deporte: guía para clubes y marcas</h3><p>Tienda del estadio, web, marketplaces y día de partido. Cómo conectar todos los puntos de venta de un club o marca deportiva y qué medir.</p><small>6 de octubre de 2026 · 6 min</small></a><!-- blog:end --></div>
 </div></section>
 
-<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="faq-t"><div class="o-wrap o-faq-grid">
-  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Preguntas frecuentes</span><h2 class="o-h2" id="faq-t" data-rv>Antes de hablar</h2></div>
-  <div class="o-faq"><details><summary>¿Para quién es?</summary><p>Para clubes, federaciones, marcas deportivas, escuelas de negocio y organizadores de eventos. Sobre todo para equipos pequeños.</p></details><details><summary>¿Qué formatos haces?</summary><p>Charla, masterclass, taller práctico y formación para equipo.</p></details><details><summary>¿Cuánto dura?</summary><p>Una charla, entre 45 y 90 minutos. Un taller o una formación, de media jornada a varias sesiones. Lo ajustamos a tu evento.</p></details><details><summary>¿Presencial u online?</summary><p>Las dos. Presencial en Barcelona y donde haga falta; online para cualquier sitio.</p></details><details><summary>¿Qué necesita el club antes de empezar?</summary><p>Saber qué tareas os quitan más tiempo y tener a mano las herramientas que ya usáis. Nada más.</p></details></div>
+<section class="o-sec" aria-labelledby="faq-t"><div class="o-wrap o-faq-grid">
+  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Preguntas frecuentes</span><h2 class="o-h2" id="faq-t" data-rv>Preguntas sobre IA en el deporte</h2><p class="o-lead">Lo que más me preguntan clubes, marcas y escuelas antes de empezar.</p></div>
+  <div class="o-faq"><details><summary>¿Qué es la IA aplicada al deporte?</summary><p>Es usar herramientas de inteligencia artificial en el trabajo diario de clubes, federaciones y marcas deportivas: captar socios, crear contenido, hacer seguimiento comercial, ordenar datos y quitar tareas repetitivas. No va de robots, va de que un equipo pequeño llegue a más.</p></details><details><summary>¿Cómo puede un club deportivo empezar a usar la IA?</summary><p>Por una tarea concreta que hoy os quite horas: responder a familias, preparar publicaciones, perseguir pagos o actualizar una hoja de socios. Se prueba con esa tarea, se mide el tiempo ahorrado y se pasa a la siguiente. Lo explico paso a paso en la guía de IA para clubes del blog.</p></details><details><summary>¿La IA sirve para clubes pequeños o de fútbol base?</summary><p>Sí, y es donde más se nota. Un club con dos o tres personas en la oficina gana más tiempo que uno con un departamento entero. Casi todo se puede hacer con herramientas gratuitas o de bajo coste.</p></details><details><summary>¿Cómo ayuda la IA a captar socios y alumnos para una escuela deportiva?</summary><p>Ayuda a preparar mensajes y campañas por público, a responder rápido a quien pregunta, a no olvidar ningún seguimiento y a avisar antes de que una familia se dé de baja. La parte humana sigue siendo del club; la IA quita el trabajo repetitivo.</p></details><details><summary>¿Qué herramientas de IA recomiendas para un club?</summary><p>Depende de lo que ya uséis. Suelo trabajar con Claude para redactar y analizar, con HubSpot como CRM y con herramientas de automatización como Make o n8n. Si algo no necesita IA, te lo digo.</p></details><details><summary>¿Das charlas y formaciones de IA para clubes, federaciones y escuelas de negocio?</summary><p>Sí. Hago charlas, masterclass, talleres prácticos y formaciones para equipos. He sido profesor invitado en Founderz con la masterclass «La IA en la gestión deportiva» y he dado una charla presencial en el CE Laietà.</p></details><details><summary>¿Cuánto dura una charla o formación?</summary><p>Una charla, entre 45 y 90 minutos. Un taller o una formación, de media jornada a varias sesiones. Lo ajustamos a tu evento.</p></details><details><summary>¿Trabajas en presencial u online?</summary><p>Las dos. Presencial en Barcelona y Cataluña, y donde haga falta; online para cualquier sitio.</p></details><details><summary>¿Cuánto cuesta?</summary><p>Depende del formato y del alcance. Cuéntame qué necesitas y te paso una propuesta cerrada, sin compromiso.</p></details><details><summary>¿Quién es Oriol Huguet?</summary><p>Soy de Barcelona, Head of Marketing en Play Balor y formador y ponente de IA aplicada al deporte. Antes fui entrenador de fútbol formativo con licencia UEFA C, creé contenido para el Terrassa FC y dirigí cuentas de marcas en agencia.</p></details></div>
 </div></section>
 
 <section class="o-end o-sec" aria-labelledby="end-t"><div class="o-wrap">

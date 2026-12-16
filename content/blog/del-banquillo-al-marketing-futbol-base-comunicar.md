@@ -52,7 +52,7 @@ Mi camino no ha sido lineal, pero tiene un hilo conductor: el deporte y la comun
 
 1. **Diario UF y OneFootball (2019–2022).** Escribí como redactor web. Ahí aprendí a escribir rápido, con titulares claros y pensando en lo que busca el lector. Es la base de lo que hoy explico sobre [SEO para clubes y marcas deportivas](/blog/seo-clubes-marcas-deportivas-google/).
 2. **Terrassa FC (2024–2025).** Prácticas como creador de contenido y redes sociales en un club con mucha historia.
-3. **AR Stars Academy (2024–2026).** Director de Marketing Digital. Dirigí la estrategia de marketing digital de la IBN Battuta Cup, un torneo internacional que se jugará en Tánger en 2027.
+3. **AR Stars Academy (2024–2026).** Director de Marketing Digital. Dirigí la estrategia de marketing digital de un torneo internacional de fútbol base.
 4. **Cobaltax (2025–2026).** Prácticas en marketing digital y e-commerce, centradas en transformación digital.
 5. **Spread It (desde 2025).** Empecé como Project Manager y hoy dirijo el equipo de account managers y el éxito de cliente de la agencia, con marcas como Forty Love, Ron Cihuatán y Café El Salvador.
 6. **Founderz (desde 2026).** Profesor invitado de IA, con la masterclass «La IA en la gestión deportiva».

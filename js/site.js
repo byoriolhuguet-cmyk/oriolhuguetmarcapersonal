@@ -53,7 +53,6 @@
       const y = scrollY;
       if (h && !h.querySelector('.o-mm[open]')) h.classList.toggle('is-hidden', y > 300 && y > last);
       last = y;
-      if (photo && !still && y < innerHeight * 1.2) photo.style.transform = `translate3d(0,${(y * .06).toFixed(1)}px,0)`;
     });
   }, { passive: true });
 

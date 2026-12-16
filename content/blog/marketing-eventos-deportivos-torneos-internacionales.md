@@ -8,7 +8,7 @@ date: 2026-09-08
 read: 6
 excerpt: Un torneo internacional se comunica por fases. Te explico cómo planificarlas, cómo hablar a públicos de varios países y cómo implicar a partners y comunidad local.
 ---
-El marketing de eventos deportivos tiene una particularidad que lo separa del marketing de un club: hay una fecha que no se mueve. Todo lo que hagas antes trabaja para que ese día haya equipos, público, partners contentos y contenido que dure. En este artículo explico cómo organizo una campaña de torneo internacional por fases, a partir de lo que aprendí dirigiendo marketing y comunicación en AR Stars Academy, donde lideré el marketing de la IBN Battuta Cup, un torneo que se disputará en Tánger en 2027.
+El marketing de eventos deportivos tiene una particularidad que lo separa del marketing de un club: hay una fecha que no se mueve. Todo lo que hagas antes trabaja para que ese día haya equipos, público, partners contentos y contenido que dure. En este artículo explico cómo organizo una campaña de torneo internacional por fases, a partir de lo que aprendí dirigiendo marketing y comunicación en AR Stars Academy, donde lideré el marketing de un torneo internacional de fútbol base.
 
 ## Empieza por el calendario inverso
 
