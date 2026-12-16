@@ -32,16 +32,17 @@ DL_SVG = '<svg class="o-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10
 # Logotipos: nombre -> (ruta, ancho, alto). Sin logo -> monograma con las iniciales.
 L = "/assets/img/logos/"
 ORGS = {
-    "Play Balor": None, "Recomed": None, "CE Laietà": None, "Jabac i Terrassa": None,
+    "Play Balor": (L + "play-balor.webp", 200, 200), "Recomed": (L + "recomed.webp", 379, 160),
+    "CE Laietà": (L + "ce-laieta.webp", 386, 200), "Jabac i Terrassa": (L + "jabac.webp", 200, 200),
     "Founderz": (L + "founderz.webp", 643, 120), "Spread It": (L + "spreadit.webp", 183, 200),
     "AR Stars Academy": (L + "ar-stars-academy.webp", 199, 200), "Cobaltax": (L + "cobaltax.webp", 443, 200),
     "Terrassa FC": (L + "terrassa-fc.webp", 174, 200), "Lleida Esportiu": (L + "lleida.webp", 169, 200),
     "OneFootball": (L + "onefootball.webp", 229, 200), "Universitat de Barcelona": (L + "ub.webp", 127, 200),
     "Johan Cruyff Institute": (L + "cruyff-institute.webp", 218, 200), "Universidad Europea": (L + "universidad-europea.webp", 428, 120),
     "Euncet Business School": (L + "euncet.webp", 488, 200),
-    "Forty Love Coffee": ("/assets/img/proyectos/sp-fortylove-logo.webp", 231, 231),
+    "Forty Love Coffee": (L + "forty-love.webp", 200, 200),
     "Ron Cihuatán": ("/assets/img/proyectos/ron-cihuatan-logo.webp", 383, 246),
-    "RFEF": None, "Café El Salvador": None,
+    "RFEF": None, "Café El Salvador": (L + "cafe-el-salvador.webp", 247, 181),
 }
 
 
@@ -264,20 +265,37 @@ MARQUEE = [
     ["Play Balor", "Recomed", "Founderz", "Spread It", "AR Stars Academy", "Cobaltax", "Terrassa FC", "OneFootball"],
     ["CE Laietà", "Forty Love Coffee", "Ron Cihuatán", "Café El Salvador", "Lleida Esportiu", "Jabac i Terrassa", "Terrassa FC", "Founderz"],
 ]
+WORDMARK = {"Founderz", "Cobaltax", "Recomed", "CE Laietà", "Café El Salvador", "Ron Cihuatán", "Euncet Business School", "Universidad Europea"}
+AVATAR = '<img class="o-pj-av" src="/assets/img/oriol-avatar.webp" width="96" height="96" alt="" loading="lazy">'
 PROJECTS = [
-    # (marca, etiqueta, título, texto, tipo de tarjeta, contenido visual)
-    ("Forty Love Coffee", "Spread It", "Forty Love Coffee", "Café de especialidad con alma de tenis. Llevé la cuenta como director de account managers.", "photo", '<img src="/assets/img/proyectos/forty-love.webp" width="450" height="420" alt="Pelota de tenis con el logo de Forty Love Coffee sobre granos de café" loading="lazy" decoding="async">'),
-    ("Founderz", "Founderz", "La IA en la gestión deportiva", "Masterclass como profesor invitado, ante más de 200 asistentes.", "founderz", '<img class="o-pj-logo" src="/assets/img/proyectos/founderz-logo.svg" width="125" height="24" alt="Founderz" loading="lazy"><b class="o-pj-big">+200</b><span class="o-pj-sub">asistentes</span>'),
-    ("Ron Cihuatán", "Spread It", "Ron Cihuatán", "Ron de El Salvador. Marca y presencia digital, gestionado desde la dirección de cuentas.", "ron", '<img class="o-pj-logo o-pj-logo--ron" src="/assets/img/proyectos/ron-cihuatan-logo.webp" width="383" height="246" alt="Ron Cihuatán" loading="lazy">'),
-    ("OneFootball", "OneFootball", "100 artículos de fútbol", "Redactor para la app y la web, con más de 50.000 visitas.", "photo", '<img src="/assets/img/proyectos/onefootball.webp" width="1200" height="640" alt="Logotipo de OneFootball" loading="lazy" decoding="async">'),
-    ("Terrassa FC", "Terrassa FC", "+100.000 visualizaciones", "Contenido en vídeo para las redes del club.", "tfc", f'<img class="o-pj-logo o-pj-logo--crest" src="{L}terrassa-fc.webp" width="174" height="200" alt="Escudo del Terrassa FC" loading="lazy">'),
+    # (etiqueta, título, texto, tipo de tarjeta, contenido visual)
+    ("Play Balor", "Balor, la app", "Head of Marketing: marca, contenido y comunidad desde cero.", "balor",
+     '<span class="o-pj-glow" aria-hidden="true"></span><img class="o-pj-icon" src="/assets/img/logos/play-balor.webp" width="200" height="200" alt="" loading="lazy">'
+     '<span class="o-phone"><img src="/assets/img/proyectos/play-balor-app.webp" width="786" height="1742" alt="Pantalla de inicio de la app de Balor" loading="lazy" decoding="async"></span>'),
+    ("Founderz", "La IA en la gestión deportiva", "Masterclass como profesor invitado, ante más de 200 asistentes.", "founderz",
+     '<span class="o-slide"><span class="o-slide-k">Masterclass</span><b class="o-slide-t">La IA en la gestión deportiva</b>'
+     f'<span class="o-slide-who">{AVATAR}<span>Oriol Huguet<small>Profesor invitado</small></span></span></span>'
+     '<span class="o-slide-stat"><b>+200</b>asistentes</span>'
+     '<span class="o-slide-foot"><img src="/assets/img/proyectos/founderz-logo.svg" width="125" height="24" alt="Founderz" loading="lazy"><span class="o-chip-n">2026</span></span>'),
+    ("CE Laietà", "Charla en el CE Laietà", "IA aplicada al día a día de un club. Presencial, 15 de diciembre de 2026.", "laieta",
+     '<span class="o-ticket"><img class="o-ticket-logo" src="/assets/img/logos/ce-laieta.webp" width="386" height="200" alt="CE Laietà" loading="lazy">'
+     '<span class="o-ticket-k">Charla presencial</span><b class="o-ticket-t">IA aplicada al día a día de un club</b>'
+     f'<span class="o-ticket-cut" aria-hidden="true"></span><span class="o-ticket-row"><span><small>Fecha</small>15 dic 2026</span><span><small>Lugar</small>Barcelona</span>{AVATAR}</span></span>'),
+    ("Spread It", "Forty Love Coffee", "Café de especialidad con alma de tenis. Llevé la cuenta como director de account managers.", "photo",
+     '<img src="/assets/img/proyectos/forty-love.webp" width="450" height="420" alt="Pelota de tenis con el logo de Forty Love Coffee sobre granos de café" loading="lazy" decoding="async">'),
+    ("Spread It", "Ron Cihuatán", "Ron de El Salvador. Marca y presencia digital, gestionado desde la dirección de cuentas.", "ron",
+     '<img class="o-pj-logo o-pj-logo--ron" src="/assets/img/proyectos/ron-cihuatan-logo.webp" width="383" height="246" alt="Ron Cihuatán" loading="lazy">'),
+    ("OneFootball", "100 artículos de fútbol", "Redactor para la app y la web, con más de 50.000 visitas.", "photo",
+     '<img src="/assets/img/proyectos/onefootball.webp" width="1200" height="640" alt="Logotipo de OneFootball" loading="lazy" decoding="async">'),
+    ("Terrassa FC", "+100.000 visualizaciones", "Contenido en vídeo para las redes del club.", "tfc",
+     f'<img class="o-pj-logo o-pj-logo--crest" src="{L}terrassa-fc.webp" width="174" height="200" alt="Escudo del Terrassa FC" loading="lazy">'),
 ]
 
 
 def marquee():
     rows = ""
     for k, names in enumerate(MARQUEE):
-        items = "".join(f'<li>{logo(n)}<span>{n}</span></li>' for n in names)
+        items = "".join(f'<li{" class=is-word" if n in WORDMARK else ""}>{logo(n)}<span>{n}</span></li>' for n in names)
         rows += f'<div class="o-mq-row{" o-mq-row--rev" if k else ""}"><ul class="o-mq-track">{items}</ul><ul class="o-mq-track" aria-hidden="true">{items}</ul></div>'
     return f'''<section class="o-mq" aria-labelledby="mq-t">
   <div class="o-wrap"><h2 class="o-mq-t" id="mq-t">Empresas, clubes y marcas con las que he trabajado</h2></div>
@@ -289,7 +307,7 @@ def projects_html():
     cards = "".join(f'''<li class="o-pj o-pj--{t}" style="--i:{i}">
   <div class="o-pj-media"><span class="o-pj-tag">{tag}</span>{vis}</div>
   <h3>{title}</h3><p>{txt}</p>
-</li>''' for i, (_, tag, title, txt, t, vis) in enumerate(PROJECTS))
+</li>''' for i, (tag, title, txt, t, vis) in enumerate(PROJECTS))
     return f'''<section class="o-work" aria-labelledby="proj-t"><div class="o-wrap">
   <div class="o-work-head"><span class="o-eyebrow o-eyebrow--light">Proyectos</span><h2 class="o-h2" id="proj-t" data-rv>Proyectos seleccionados</h2></div>
 </div>

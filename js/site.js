@@ -81,4 +81,29 @@
       if (m) m.textContent = 'Se ha abierto tu correo con el mensaje preparado. Solo falta darle a enviar.';
     });
   }
+
+  // Cursor: un punto que sigue al ratón y una estela difuminada que llega con retraso
+  if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const root = document.documentElement;
+    const dot = document.createElement('div'), glow = document.createElement('div');
+    dot.className = 'o-cur'; glow.className = 'o-cur-glow';
+    dot.setAttribute('aria-hidden', 'true'); glow.setAttribute('aria-hidden', 'true');
+    document.body.append(glow, dot); root.classList.add('has-cursor');
+    let mx = -200, my = -200, gx = mx, gy = my, run = 0;
+    const loop = () => {
+      gx += (mx - gx) * .12; gy += (my - gy) * .12;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
+      run = Math.abs(mx - gx) + Math.abs(my - gy) > .3 ? requestAnimationFrame(loop) : 0;
+    };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY; root.classList.add('is-cur');
+      const t = e.target instanceof Element ? e.target : null;
+      root.classList.toggle('is-hover', !!(t && t.closest('a,button,summary,label,[tabindex]')));
+      root.classList.toggle('on-dark', !!(t && t.closest('.o-work,.o-end,.o-nl,.o-foot,.o-card--a,.o-card--d,.o-quote,.o-problem-end')));
+      if (!run) run = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => root.classList.remove('is-cur'));
+  }
 })();
