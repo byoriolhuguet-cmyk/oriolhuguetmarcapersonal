@@ -24,6 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 <style>@font-face{font-family:"Archivo";src:url(/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:optional}
 @font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"Archivo Fallback";src:local("Arial");size-adjust:104%;ascent-override:88%;descent-override:22%}
@@ -190,7 +191,7 @@ body{background:#f5f5f7}
 .cta .btn--ink{background:#fff;color:var(--ink);border-color:#fff}
 .prose h2{font-weight:700;font-stretch:100%}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","jobTitle":"Especialista en IA, Marketing Deportivo, Digital Retail y E-commerce","sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-retail/"]},{"@type":"WebPage","@id":"https://www.oriolhuguet.com/privacidad/","url":"https://www.oriolhuguet.com/privacidad/","name":"Política de privacidad","inLanguage":"es"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"WebPage","@id":"https://www.oriolhuguet.com/privacidad/","url":"https://www.oriolhuguet.com/privacidad/","name":"Política de privacidad","inLanguage":"es"}]}</script>
 <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:optional}
 .nl-split{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;background:var(--ink);color:var(--paper)}
@@ -270,13 +271,16 @@ body{background:#f5f5f7}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<div class="progress" aria-hidden="true"></div>
-<header class="nav"><div class="island">
-  <a class="brand" href="/"><b>OH</b><span>Oriol Huguet</span></a>
-  <nav aria-label="Principal"><ul class="menu"><li><a href="/">Inicio</a></li><li><a href="/#servicios">Servicios</a></li><li><a href="/cv/">CV</a></li><li><a href="/blog/">Blog</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav>
-  <a class="cta-pill" href="/reservar/"><span>Reservar<span class="cta-x"> llamada</span></span></a>
+<a class="o-skip" href="#main">Saltar al contenido</a>
+<header class="o-h o-h--solid"><div class="o-h-in">
+  <a class="o-brand" href="/" aria-label="Oriol Huguet, inicio"><b>OH</b><span>Oriol Huguet</span></a>
+  <nav class="o-menu" aria-label="Principal"><a href="/charlas/">Charlas</a><a href="/servicios/">Servicios</a><a href="/sobre-mi/">Sobre mí</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></nav>
+  <a class="o-btn o-btn--navy o-h-cta" href="/charlas/#reserva">Reserva una charla</a>
+  <details class="o-mm"><summary aria-label="Abrir menú"><span></span></summary>
+    <nav aria-label="Principal (móvil)"><a href="/charlas/">Charlas</a><a href="/servicios/">Servicios</a><a href="/sobre-mi/">Sobre mí</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a><a class="o-btn o-btn--navy" href="/charlas/#reserva">Reserva una charla</a></nav>
+  </details>
 </div></header>
+<div class="progress" aria-hidden="true"></div>
 <main id="main">
 <header class="bhero">
   <ol class="crumbs"><li><a href="/">Inicio</a></li><li>Privacidad</li></ol>

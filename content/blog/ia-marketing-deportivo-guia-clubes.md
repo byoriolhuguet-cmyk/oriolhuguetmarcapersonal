@@ -3,7 +3,7 @@ title: Inteligencia artificial en el marketing deportivo para clubes
 slug: ia-marketing-deportivo-guia-clubes
 description: Guía práctica de inteligencia artificial en el marketing deportivo: dónde ayuda a un club, plan de 30, 60 y 90 días, riesgos, RGPD y qué no automatizar.
 keyword: inteligencia artificial en el marketing deportivo
-category: IA
+category: IA en deporte
 date: 2026-10-14
 read: 6
 excerpt: Dónde aporta la IA al marketing de un club, cómo empezar en 90 días sin romper nada y qué tareas conviene dejar siempre en manos humanas.

@@ -2,1113 +2,420 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("oh"))document.documentElement.classList.add("ld-skip");sessionStorage.setItem("oh","1")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oriol Huguet | Especialista en IA y Marketing Deportivo · Digital Retail y E-commerce</title>
-<meta name="description" content="Oriol Huguet, especialista en IA, marketing deportivo, digital retail y e-commerce en Barcelona. Ayudo a clubes, atletas y marcas deportivas a vender y crecer con inteligencia artificial.">
+<title>Oriol Huguet | IA aplicada al deporte y marketing deportivo</title>
+<meta name="description" content="Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con IA. Head of Marketing en Play Balor, formador y ponente de IA aplicada al deporte.">
 <meta name="author" content="Oriol Huguet">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.oriolhuguet.com/">
-<meta name="theme-color" content="#00215e">
-<meta property="og:type" content="profile">
+<meta name="theme-color" content="#f6f6f3">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Oriol Huguet">
-<meta property="og:title" content="Oriol Huguet | Especialista en IA, Marketing Deportivo, Digital Retail y E-commerce">
-<meta property="og:description" content="Inteligencia artificial aplicada al marketing deportivo, el digital retail y el e-commerce. Clubes, atletas y marcas que venden y crecen.">
+<meta property="og:title" content="Oriol Huguet | IA aplicada al deporte y marketing deportivo">
+<meta property="og:description" content="IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.">
 <meta property="og:url" content="https://www.oriolhuguet.com/">
 <meta property="og:image" content="https://www.oriolhuguet.com/assets/img/og-oriol-huguet.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Oriol Huguet sobre fondo azul marino">
-<meta property="profile:first_name" content="Oriol">
-<meta property="profile:last_name" content="Huguet">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Oriol Huguet | Especialista en IA y Marketing Deportivo">
-<meta name="twitter:description" content="IA, marketing deportivo, digital retail y e-commerce desde Barcelona.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="alternate" type="text/plain" href="llms.txt" title="Resumen para modelos de lenguaje">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/newsletter.css" data-nl-css media="print" onload="this.media='all'">
-<link rel="preload" as="image" type="image/avif" fetchpriority="high"
-  imagesrcset="assets/img/oriol-560.avif 560w, assets/img/oriol-860.avif 860w, assets/img/oriol-1240.avif 1240w"
-  imagesizes="(max-width: 700px) 118vw, 62vw">
-<style>
-@font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:"Archivo Fallback";src:local("Arial");size-adjust:104%;ascent-override:88%;descent-override:22%}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/oriol-860.webp" imagesrcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" imagesizes="(max-width:960px) 92vw, 46vw" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<style>/* ===== oriolhuguet.com · sistema de diseño (2026-12) =====
+   Editorial, deportivo y premium. Prefijo o- para no chocar con blog.css. */
+@font-face{font-family:"Archivo";src:url(/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
-  --d:3.3s;
-  --brand:#00215e;--brand-2:#0a3a9c;--accent:#ffc72c;--ink:#000e2b;--ink-2:#06194a;--paper:#f3f5fa;--mute:#8c97b3;--mute-2:#55617f;
-  --line:rgba(243,245,250,.14);--line-ink:rgba(0,14,43,.15);
-  --f:"Archivo","Archivo Fallback",system-ui,sans-serif;
-  --pad:max(clamp(16px,4vw,56px),calc((100vw - 1440px) / 2));--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1);
+  --o-bg:#f6f6f3;--o-paper:#fff;--o-ink:#0b1430;--o-sub:#545b6d;--o-line:rgba(11,20,48,.12);
+  --o-navy:#00215e;--o-navy-2:#0a3a8c;--o-yellow:#ffc72c;--o-dark:#000e2b;
+  --o-pad:clamp(20px,5vw,72px);--o-max:1240px;--o-r:28px;
+  --o-ease:cubic-bezier(.2,.7,.2,1);
+  --o-font:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f);font-size:clamp(16px,1.05vw,18px);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-.about-sub,.quick-intro>p,.faq-i p,.tagline{text-wrap:pretty}
-ul,ol{list-style:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--accent);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700}
-.skip:focus{top:12px}
-.label{display:inline-flex;align-items:center;gap:.6em;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.label::before{content:"";width:.55em;height:.55em;border-radius:50%;background:currentColor}
-.wrap{padding-inline:var(--pad)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6 var(--o-font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:where(.o) img{max-width:100%;height:auto;display:block}
+:where(.o) a{color:inherit}
+:where(.o) :is(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0}
+.o-skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:12px;background:var(--o-ink);color:#fff;text-decoration:none}
+.o-skip:focus{top:12px}
+.o :focus-visible{outline:3px solid var(--o-yellow);outline-offset:3px;border-radius:6px}
+.o-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.o-wrap{width:100%;max-width:calc(var(--o-max) + 2 * var(--o-pad));margin-inline:auto;padding-inline:var(--o-pad)}
 
-/* ---------- NAV ---------- */
-.nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:max-content;max-width:calc(100vw - 24px)}
-.island{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(0,14,43,.66);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(243,245,250,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 48px -24px rgba(0,8,30,.7)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;padding:3px 14px 3px 3px;border-radius:999px;font-weight:700;letter-spacing:-.01em;font-size:.92rem}
-.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--ink);font-size:.78rem;font-stretch:115%;font-weight:900;transition:transform .6s cubic-bezier(.32,.72,0,1)}
-.brand:hover b{transform:rotate(-12deg) scale(1.06)}
-.menu{display:flex;gap:2px;list-style:none}
-.menu a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:500;color:#c9d1e6;transition:background .35s var(--ease),color .35s var(--ease)}
-.menu a:hover{background:rgba(243,245,250,.1);color:var(--paper)}
-.cta-pill{display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--ink);padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.86rem;margin-left:4px;transition:background .35s var(--ease)}
-.cta-pill:hover{background:var(--paper)}
-.cta-pill i{background:var(--ink)!important}
-.burger{display:none;position:relative;width:44px;height:44px;border-radius:50%;background:rgba(243,245,250,.1);color:var(--paper)}
-.burger span{position:absolute;left:14px;right:14px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .5s cubic-bezier(.32,.72,0,1),top .5s cubic-bezier(.32,.72,0,1)}
-.burger span:first-child{top:18px}.burger span:nth-child(2){top:25px}
-.burger[aria-expanded="true"] span:first-child{top:21.5px;transform:rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){top:21.5px;transform:rotate(-45deg)}
-.mmenu[hidden]{display:none}
-.mmenu{position:fixed;inset:0;z-index:48;display:flex;flex-direction:column;justify-content:space-between;padding:110px var(--pad) calc(28px + env(safe-area-inset-bottom));background:rgba(0,14,43,.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;transition:opacity .45s var(--ease)}
-.mmenu.open{opacity:1}
-.mmenu ol{list-style:none;display:grid;gap:2px}
-.mmenu li{overflow:hidden}
-.mmenu ol a{display:flex;align-items:baseline;gap:14px;padding:6px 0;color:var(--paper);text-decoration:none;font-size:clamp(2.4rem,11vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:1;transform:translateY(110%);transition:transform .8s cubic-bezier(.32,.72,0,1)}
-.mmenu ol a em{font-family:var(--serif);font-weight:400;color:var(--accent)}
-.mmenu small{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--accent)}
-.mmenu.open ol a{transform:none}
-.mmenu.open li:nth-child(2) a{transition-delay:.05s}.mmenu.open li:nth-child(3) a{transition-delay:.1s}.mmenu.open li:nth-child(4) a{transition-delay:.15s}.mmenu.open li:nth-child(5) a{transition-delay:.2s}.mmenu.open li:nth-child(6) a{transition-delay:.25s}
-.mm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mute);font-size:.9rem;font-weight:600}
-.mm-foot a{color:var(--paper);word-break:break-all}
-@media (max-width:900px){.nav{left:12px;right:12px;translate:none;width:auto}.island{justify-content:space-between}.island nav{display:none}.burger{display:block}.cta-pill{margin-left:auto}}
-.cta-pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,199,44,.7);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(255,199,44,0)}100%{box-shadow:0 0 0 0 rgba(255,199,44,0)}}
-@media (max-width:600px){.sec-head span:last-child{display:none}.big{font-size:9.2vw;font-stretch:100%}.wall-head{flex-direction:column;align-items:start}}
+/* ---------- tipografía ---------- */
+.o-eyebrow{display:inline-flex;align-items:center;gap:.6em;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--o-navy-2)}
+.o-eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--o-yellow);box-shadow:0 0 0 3px rgba(255,199,44,.25)}
+.o-h2{font-size:clamp(2.3rem,5.6vw,5rem);font-weight:800;line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+.o-h2 em{font-style:normal;color:var(--o-navy-2)}
+.o-lead{font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.5;color:var(--o-sub);max-width:46ch;text-wrap:pretty}
+.o-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.o-sec{padding-block:clamp(96px,13vw,190px)}
+.o-sec-head{display:grid;gap:18px;margin-bottom:clamp(40px,6vw,80px)}
+.o-sec-head .o-lead{margin-top:4px}
 
-/* ---------- HERO ---------- */
-.hero{position:relative;background:var(--brand);color:var(--paper);isolation:isolate;--rev:0}
-.js .hero{--rev:100}
-.hero-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip;background:radial-gradient(55% 60% at 50% 62%,var(--brand-2) 0%,transparent 72%),var(--brand)}
-.hero-stage::before,.hero-stage::after{content:"";position:absolute;z-index:0;top:-20%;height:140%;transform:rotate(16deg);pointer-events:none}
-.hero-stage::before{left:3vw;width:clamp(14px,1.6vw,26px);background:var(--accent)}
-.hero-stage::after{left:calc(3vw + clamp(30px,3.4vw,56px));width:2px;background:var(--paper);opacity:.85}
-.hn{position:absolute;inset:clamp(84px,13vh,140px) 0 auto;z-index:1;margin:0;display:flex;flex-direction:column;align-items:center;font-size:clamp(60px,17vw,360px);font-weight:900;font-stretch:125%;line-height:.8;letter-spacing:-.035em;text-transform:uppercase;user-select:none}
-.hn .ln{display:block;white-space:nowrap;overflow:hidden;padding:.07em .06em 0;margin-top:-.07em}
-.ch{display:inline-block;animation:up 1s calc(var(--d) + .05s + var(--i) * 55ms) var(--ease) both}
-.hn .ln+.ln .ch{animation-delay:calc(var(--d) + .3s + var(--i) * 55ms)}
-@keyframes up{from{transform:translateY(105%) rotate(6deg)}}
-.hn--outline{z-index:3;color:transparent;-webkit-text-stroke:1.5px var(--accent);pointer-events:none}
-@keyframes stretch{from{font-stretch:62%;letter-spacing:.02em}}
-.hero-photo{position:absolute;z-index:2;left:50%;bottom:0;width:min(92vh*1.05,64vw);transform:translate3d(-50%,calc(var(--rev) * 1.25%),0) scale(calc(1 + var(--rev) * .0015));transform-origin:50% 100%}
-.hero-photo img{width:100%}
-@keyframes rise{from{transform:translate3d(-50%,14%,0) scale(1.12)}}
-.hero-photo,.hn{translate:var(--mx,0) var(--my,0);transition:translate .6s var(--ease)}
-.kicker{animation:fadeup 1s calc(var(--d) + .5s) var(--ease) both}
-.nav{animation:navin 1s calc(var(--d) + .3s) var(--ease) both}
-@keyframes fadeup{from{opacity:0;transform:translateY(24px)}}
-@keyframes navin{from{transform:translateY(-90px)}}
-.tagline{max-width:23ch;font-size:clamp(1rem,1.25vw,1.2rem);font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.tagline-wrap{display:grid;gap:16px;justify-items:start}
-.tagline strong{font-weight:800;color:var(--accent)}
-.kicker{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:clamp(70px,9.5vh,100px);display:none;justify-content:space-between;font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (min-width:701px){.kicker{display:flex}}
-@media (max-width:700px){
-  .hn{inset:96px 0 auto;animation:none}
-  .hero-photo{width:128vw}
-  .tagline{max-width:none;font-size:1.25rem}
+/* ---------- botones y enlaces ---------- */
+.o-btn{--b:var(--o-ink);--f:#fff;display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--b);background:var(--b);color:var(--f);font:600 1rem/1 var(--o-font);text-decoration:none;cursor:pointer;transition:background .35s var(--o-ease),color .35s var(--o-ease),border-color .35s var(--o-ease),transform .35s var(--o-ease)}
+.o-btn:hover{transform:translateY(-2px)}
+.o-btn--navy{--b:var(--o-navy)}
+.o-btn--navy:hover{--b:var(--o-navy-2)}
+.o-btn--ghost{background:transparent;color:var(--o-ink);border-color:var(--o-line)}
+.o-btn--ghost:hover{border-color:var(--o-ink)}
+.o-btn--yellow{--b:var(--o-yellow);--f:var(--o-dark)}
+.o-btn--light{--b:#fff;--f:var(--o-dark)}
+.o-btn--line-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.o-btn--line-light:hover{border-color:#fff}
+.o-btn .o-arrow{transition:transform .35s var(--o-ease)}
+.o-btn:hover .o-arrow{transform:translate(2px,-2px)}
+.o-btns{display:flex;flex-wrap:wrap;gap:12px}
+.o-link{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--o-ease);padding-bottom:2px}
+.o-link:hover,.o-link:focus-visible{background-size:100% 1.5px}
+.o-more{display:inline-flex;align-items:center;gap:.5em;font-weight:600;text-decoration:none}
+.o-more::after{content:"→";transition:transform .35s var(--o-ease)}
+.o-more:hover::after{transform:translateX(4px)}
+
+/* ---------- cabecera ---------- */
+.o-h{position:fixed;inset:0 0 auto;z-index:50;padding:14px var(--o-pad);transition:transform .45s var(--o-ease)}
+.o-h-in{max-width:var(--o-max);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.o-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--o-ink)}
+.o-brand b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--o-navy);color:var(--o-yellow);font-size:.86rem;font-weight:900;letter-spacing:-.02em}
+.o-menu{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border:1px solid var(--o-line)}
+.o-menu a{padding:9px 16px;border-radius:999px;font-size:.95rem;font-weight:500;text-decoration:none;color:var(--o-ink);transition:background .3s var(--o-ease),color .3s var(--o-ease)}
+.o-menu a:hover{background:rgba(11,20,48,.06)}
+.o-menu a[aria-current=page]{background:var(--o-ink);color:#fff}
+.o-h-cta{min-height:44px;padding:0 20px;font-size:.95rem}
+.o-mm{display:none}
+.o-h.is-hidden{transform:translateY(-110%)}
+@media (max-width:960px){
+  .o-menu,.o-h-cta{display:none}
+  .o-mm{display:block;position:relative}
+  .o-mm summary{list-style:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--o-ink);color:#fff;cursor:pointer}
+  .o-mm summary::-webkit-details-marker{display:none}
+  .o-mm summary span,.o-mm summary span::before,.o-mm summary span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .3s var(--o-ease)}
+  .o-mm summary span::before,.o-mm summary span::after{content:"";position:absolute;left:0}
+  .o-mm summary span::before{top:-6px}.o-mm summary span::after{top:6px}
+  .o-mm[open] summary span{background:transparent}
+  .o-mm[open] summary span::before{transform:translateY(6px) rotate(45deg)}
+  .o-mm[open] summary span::after{transform:translateY(-6px) rotate(-45deg)}
+  .o-mm nav{position:absolute;right:0;top:56px;width:min(86vw,340px);display:grid;gap:2px;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--o-line);box-shadow:0 30px 60px -30px rgba(0,14,43,.35)}
+  .o-mm nav a{padding:14px 16px;border-radius:14px;font-size:1.1rem;font-weight:600;text-decoration:none;color:var(--o-ink)}
+  .o-mm nav a:hover{background:var(--o-bg)}
+  .o-mm nav .o-btn{justify-content:center;margin-top:6px;color:#fff}
 }
 
-/* ---------- MARQUEE ---------- */
-.marquee{position:relative;z-index:5;background:var(--ink);color:var(--paper);border-block:1px solid var(--line);transform:rotate(-2deg) scale(1.04);margin-block:-28px 28px;overflow:hidden;padding:18px 0}
-.marquee-track{display:flex;width:max-content;animation:marq 28s linear infinite}
-.marquee p{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(1.4rem,3.2vw,2.8rem);font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
-.marquee p em{font-style:normal;color:var(--accent)}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* ---------- SECTIONS ---------- */
-section{position:relative}
-.sec{padding-block:clamp(80px,13vw,180px)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:clamp(40px,6vw,80px);color:var(--mute)}
-.sec-head .label{color:var(--accent);padding:7px 14px;border-radius:999px;border:1px solid currentColor;font-size:.66rem;letter-spacing:.22em;background:rgba(255,199,44,.06)}
-.light .sec-head .label{background:rgba(0,33,94,.04)}
-.sec-head span:last-child{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
-.big{font-size:clamp(2.6rem,7.6vw,8rem);font-weight:800;font-stretch:104%;line-height:.92;letter-spacing:-.05em;text-wrap:balance}
-.big em,.wall-head h3 em,.contact-big em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:-.02em;color:var(--accent);-webkit-text-stroke:0;padding-right:.04em}
-.light .big em,.light .wall-head h3 em{color:var(--brand-2)}
-
-/* about */
-.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,6vw,100px);align-items:start}
-.manifesto{font-size:clamp(1.6rem,3.15vw,3.1rem);font-weight:700;line-height:1.12;letter-spacing:-.025em}
-.manifesto em{font-style:normal;color:var(--accent)}
-.manifesto .w{color:var(--mute-2);transition:color .4s}
-.manifesto .w.on{color:var(--paper)}
-.manifesto .w.hl.on{color:var(--accent)}
-.about-sub{margin-top:36px;max-width:56ch;color:var(--mute);font-size:1.05rem}
-.about-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),scale .2s var(--ease)}
-.btn:has(span[aria-hidden]){padding:7px 7px 7px 22px}
-.btn span[aria-hidden]{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(243,245,250,.1);transition:transform .5s cubic-bezier(.32,.72,0,1),background .3s}
-.btn--accent span[aria-hidden]{background:rgba(0,14,43,.12)}
-.btn--ink span[aria-hidden]{background:rgba(255,199,44,.18);color:var(--accent)}
-.btn:hover span[aria-hidden]{transform:translate(2px,-1px) scale(1.06)}
-.btn:active,.cta-pill:active{scale:.97}
-.btn:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.btn--accent{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.btn--accent:hover{background:var(--paper);border-color:var(--paper)}
-@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
-
-/* player card */
-.card{position:sticky;top:110px;perspective:900px;max-width:380px;margin-inline:auto;width:100%}
-.card-in{position:relative;aspect-ratio:3/4.3;border-radius:26px;padding:22px 22px 18px;overflow:hidden;color:var(--paper);background:linear-gradient(160deg,#2a63d8 0%,var(--brand) 45%,var(--ink) 100%);border:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(10,58,156,.6);clip-path:polygon(0 6%,6% 0,94% 0,100% 6%,100% 88%,50% 100%,0 88%)}
-.card-in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light;pointer-events:none}
-.card-top{position:absolute;left:24px;top:30px;z-index:2;display:grid;justify-items:center;line-height:1}
-.card-rating{color:var(--accent);font-size:3.4rem;font-weight:900;font-stretch:80%;letter-spacing:-.04em}
-.card-pos{font-weight:800;font-size:1rem;letter-spacing:.06em}
-.card-top hr{width:34px;border:0;border-top:2px solid var(--accent);margin:8px 0}
-.card-top small{font-weight:800;font-size:.8rem}
-.card picture{position:absolute;left:12%;right:-2%;top:3%;height:58%;overflow:hidden}
-.card picture img{width:100%;height:100%;object-fit:cover;object-position:top}
-.card-name{position:absolute;left:0;right:0;top:61%;text-align:center;font-weight:900;font-stretch:120%;font-size:1.9rem;letter-spacing:-.02em;text-transform:uppercase;border-top:2px solid var(--accent);margin-inline:22px;padding-top:6px;background:linear-gradient(transparent,#00194a 30%)}
-.card-stats{position:absolute;left:30px;right:30px;top:73%;display:grid;grid-template-columns:repeat(2,1fr);column-gap:22px;row-gap:2px;font-size:1.05rem}
-.card-stats div{display:flex;gap:10px;align-items:baseline}
-.card-stats dd{color:var(--accent);font-weight:900;font-stretch:80%;font-size:1.3rem;min-width:2ch}
-.card-stats dt{font-weight:600;letter-spacing:.04em}
-.card figcaption{margin-top:16px;text-align:center;color:var(--mute);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
-
-/* score */
-.score{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
-.score li{padding:clamp(24px,3vw,44px) clamp(14px,2vw,28px);border-right:1px solid var(--line)}
-.score li:last-child{border-right:0}
-.score b{display:block;font-size:clamp(3rem,7vw,7rem);font-weight:900;font-stretch:72%;line-height:.9;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
-.score span{display:block;margin-top:10px;color:var(--mute);max-width:20ch;font-size:.95rem}
-@media (max-width:800px){.score{grid-template-columns:repeat(2,1fr)}.score li:nth-child(2){border-right:0}.score li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-
-/* ---------- TRAYECTORIA ---------- */
-.light{background:var(--paper);color:var(--ink)}
-.light .sec-head{border-color:var(--line-ink);color:var(--mute-2)}
-.light .sec-head .label{color:var(--ink)}
-.career-title{margin-bottom:clamp(36px,5vw,70px)}
-
-.jobs{border-top:1px solid var(--line-ink)}
-.job{position:relative;display:grid;grid-template-columns:150px 1.25fr 1fr 34px;gap:20px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--line-ink);overflow:hidden;isolation:isolate}
-.job::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brand);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
-.job:hover::before{transform:scaleY(1);transform-origin:top}
-.job:hover{color:var(--paper)}
-.job:hover .job-co{color:var(--accent)}
-.job:hover .job-desc{color:#b9bbb2}
-.job-yr{font-size:.85rem;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.job-yr .now{display:inline-block;background:var(--accent);color:var(--ink);padding:2px 8px;border-radius:999px;font-size:.72rem;letter-spacing:.08em;margin-left:4px;vertical-align:1px}
-.job h3{font-size:clamp(1.3rem,2.4vw,2.2rem);font-weight:800;font-stretch:104%;line-height:1.02;letter-spacing:-.025em}
-.job-co{display:block;margin-top:6px;font-size:.95rem;font-weight:700;color:var(--mute-2);transition:color .3s}
-.job-desc{color:var(--mute-2);font-size:.98rem;transition:color .3s}
-.job-arrow{width:34px;height:34px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
-.job:hover .job-arrow{transform:rotate(-45deg);background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.job-logo{display:none}
-@media (max-width:800px){
-  .job{grid-template-columns:1fr auto;gap:10px 16px;padding:22px 4px}
-  .job-yr{grid-column:1/-1}.job-desc{grid-column:1/-1}.job-arrow{display:none}
-  .job-logo{display:block;width:auto;max-width:96px;height:44px;object-fit:contain;grid-row:2;grid-column:2}
-  .hero::before{left:-2vw;width:10px}.hero::after{left:calc(-2vw + 22px)}
-}
-.follow{position:fixed;left:0;top:0;z-index:40;width:170px;height:170px;border-radius:24px;background:var(--paper);display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate3d(var(--fx,0),var(--fy,0),0) scale(.6) rotate(-8deg);transition:opacity .25s,transform .45s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.follow.on{opacity:1;transform:translate3d(var(--fx,0),var(--fy,0),0) scale(1) rotate(-4deg)}
-.follow img{width:70%;height:70%;object-fit:contain}
-.follow b{font-size:1.5rem;font-weight:900;font-stretch:120%;color:var(--ink);text-align:center;line-height:1;padding:10px}
-
-/* club wall */
-.wall-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:clamp(70px,9vw,130px) 0 26px}
-.wall-head h3{font-size:clamp(1.6rem,3.4vw,3rem);font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
-.wall-head p{color:var(--mute-2);max-width:34ch}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,27vw),1fr));gap:12px}
-.club{aspect-ratio:1;border-radius:22px;background:transparent;border:1px solid var(--line-ink);display:flex;flex-direction:column;align-items:center;gap:10px;padding:16% 16% 12%;overflow:hidden;transition:transform .4s var(--ease),background .3s}
-.club img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;filter:grayscale(1) contrast(1.05);opacity:.7;transition:filter .4s,opacity .4s}
-.club:hover{transform:translateY(-6px) rotate(-2deg);background:var(--accent)}
-.club:hover img{filter:none;opacity:1}
-.club figcaption{flex:none;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.2;color:var(--mute-2)}
-.club--wide{padding:16% 10% 12%}
-.club--txt{padding:14px;justify-content:center}
-.club--txt b{font-size:1.15rem;font-weight:900;font-stretch:118%;letter-spacing:-.02em;text-align:center;line-height:1;text-transform:uppercase}
-.club--soon{justify-content:center;background:transparent;border-style:dashed;color:var(--mute-2);font-weight:700;font-size:.85rem;text-align:center}
-.club--soon:hover{background:transparent;transform:none}
-
-/* ---------- SERVICIOS ---------- */
-.pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
-.svc{position:relative;display:flex;flex-direction:column;min-height:420px;padding:28px 24px;border-radius:26px;background:linear-gradient(180deg,#0a2160,var(--ink-2));border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 6px rgba(243,245,250,.025),0 0 0 7px rgba(243,245,250,.08),0 30px 60px -30px rgba(0,8,40,.8);overflow:hidden;isolation:isolate;transition:color .4s,transform .5s var(--ease)}
-.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);clip-path:circle(0 at 100% 0);transition:clip-path .7s var(--ease)}
-.svc:hover{color:var(--ink);transform:translateY(-8px)}
-.svc:hover::before{clip-path:circle(150% at 100% 0)}
-.svc-n{font-size:4.6rem;font-weight:900;font-stretch:65%;line-height:.8;color:var(--accent);transition:color .4s}
-.svc:hover .svc-n{color:var(--ink)}
-.svc h3{margin-top:auto;font-size:1.65rem;font-weight:800;font-stretch:108%;line-height:1.02;letter-spacing:-.025em}
-.svc p{margin-top:14px;color:var(--mute);font-size:.98rem;transition:color .4s}
-.svc:hover p{color:var(--ink)}
-.svc ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.svc li{font-size:.75rem;font-weight:700;padding:5px 10px;border:1px solid currentColor;border-radius:999px;opacity:.75}
-@media (max-width:1100px){.services{grid-template-columns:repeat(2,1fr)}.svc{min-height:340px}}
-@media (max-width:620px){.services{grid-template-columns:1fr}.svc{min-height:0}.svc h3{margin-top:60px}}
-
-/* ---------- FORMACIÓN ---------- */
-.edu-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(40px,6vw,100px)}
-.edu li{display:grid;grid-template-columns:110px 1fr 96px;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line-ink)}
-.edu li:first-child{border-top:1px solid var(--line-ink)}
-.edu-logo{width:96px;height:56px;object-fit:contain;justify-self:end;transition:transform .4s var(--ease)}
-.edu li:hover .edu-logo{transform:scale(1.1) rotate(-3deg)}
-.edu time{align-self:start;font-weight:700;font-size:.85rem;letter-spacing:.06em;padding-top:6px;font-variant-numeric:tabular-nums}
-.edu h3{font-size:clamp(1.2rem,1.9vw,1.75rem);font-weight:800;line-height:1.08;letter-spacing:-.02em}
-.edu p{color:var(--mute-2);margin-top:4px}
-.side h3{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;color:var(--mute-2)}
-.side>div+div{margin-top:40px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips li{padding:8px 14px;border-radius:999px;border:1px solid var(--line-ink);font-weight:600;font-size:.9rem;background:#fff;transition:background .3s,transform .3s}
-.chips li:hover{background:var(--accent);transform:rotate(-3deg)}
-.certs li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line-ink);font-weight:600}
-.certs li::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--accent);font-size:.7rem}
-.certs small{display:block;font-weight:500;color:var(--mute-2)}
-.langs{display:grid;gap:10px}
-.langs li{display:grid;grid-template-columns:1fr auto;gap:6px;font-weight:600}
-.langs li span{color:var(--mute-2);font-weight:500}
-.langs li::after{content:"";grid-column:1/-1;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--lv),rgba(0,14,43,.1) var(--lv))}
-@media (max-width:900px){.edu-grid{grid-template-columns:1fr}.edu li{grid-template-columns:1fr 64px;gap:4px 14px}.edu time{padding:0;grid-column:1/-1}.edu-logo{width:64px;height:44px}}
-
-/* ---------- CONTACTO ---------- */
-.contact{background:var(--accent);color:var(--ink);padding-block:clamp(90px,12vw,170px) 0;overflow:hidden}
-.contact .sec-head{border-color:var(--line-ink);color:var(--ink)}
-.contact .sec-head .label{color:var(--ink)}
-.contact-big{font-size:clamp(2.6rem,11.5vw,13rem);font-weight:900;font-stretch:125%;line-height:.82;letter-spacing:-.05em;text-transform:uppercase}
-.contact-big span{display:block}
-.contact-big span:nth-child(2){padding-left:12vw;text-transform:none}
-.contact-big em{color:var(--ink);font-size:1.12em;letter-spacing:-.03em}
-.contact-row{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;margin-top:clamp(50px,7vw,100px)}
-.mail{display:inline-flex;align-items:center;gap:16px;font-size:clamp(1.4rem,3.4vw,3.2rem);font-weight:800;letter-spacing:-.03em;text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:6px;word-break:break-all}
-.mail:hover{color:var(--accent);background:var(--ink)}
-.copy{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--accent)}
-.contact-list{display:grid;gap:0;font-style:normal}
-.contact-list a,.contact-list p{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line-ink);text-decoration:none;font-weight:700;font-size:1.1rem}
-.contact-list a:hover{padding-left:12px;transition:padding .3s}
-.contact-list span{color:#1d2a4d;font-weight:500}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:clamp(70px,9vw,120px);padding:22px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line-ink);font-size:.85rem;font-weight:600}
-.foot a{text-decoration:none}
-.foot a:hover{text-decoration:underline}
-@media (max-width:800px){.contact-row{grid-template-columns:1fr}}
-
-/* loader */
-.ld-skip{--d:.1s}
-.ld-skip .loader{display:none}
-@property --h{syntax:"<length>";inherits:false;initial-value:0px}
-@property --pc{syntax:"<integer>";inherits:false;initial-value:0}
-@property --sec{syntax:"<integer>";inherits:false;initial-value:0}
-@property --cs{syntax:"<integer>";inherits:false;initial-value:0}
-.loader{--t:1s;position:fixed;inset:0;z-index:200;cursor:pointer;color:var(--paper);animation:ldhide 0s calc(var(--t) * 4.3) forwards}
-.ld-y,.ld-n{position:absolute;inset:0;-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--h),#000 calc(var(--h) + 1px));mask:radial-gradient(circle at 50% 46%,transparent var(--h),#000 calc(var(--h) + 1px))}
-.ld-y{background:var(--accent);animation:hole calc(var(--t) * 1.05) calc(var(--t) * 3.25) cubic-bezier(.7,0,.2,1) forwards}
-.ld-n{background:radial-gradient(70% 60% at 50% 46%,#06296f 0%,var(--ink) 75%);animation:hole calc(var(--t) * 1) calc(var(--t) * 3.05) cubic-bezier(.7,0,.2,1) forwards}
-@keyframes hole{to{--h:130vmax}}
-.ld-top{position:absolute;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);top:clamp(18px,3vw,40px);display:flex;justify-content:space-between;align-items:flex-start;font-size:.78rem;font-weight:700;letter-spacing:.04em;animation:ldfade calc(var(--t) * .8) calc(var(--t) * .1) var(--ease) both}
-.ld-top em{display:block;font-style:normal;font-weight:500;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;margin-top:3px}
-.ld-brand{display:flex;align-items:center;gap:10px;line-height:1.2}
-.ld-brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-size:.72rem;font-stretch:115%}
-.ld-geo{text-align:right;line-height:1.2}
-.ld-dial{position:absolute;left:50%;top:46%;width:min(44vw,300px);translate:-50% -50%;animation:dialout calc(var(--t) * .6) calc(var(--t) * 2.75) cubic-bezier(.7,0,.2,1) forwards}
-.ld-dial svg{width:100%;overflow:visible}
-.ld-ticks{stroke:rgba(243,245,250,.28);stroke-width:1;animation:ldfade calc(var(--t) * 1) var(--ease) both}
-.ld-ring{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:60px 60px;animation:draw calc(var(--t) * 2.5) calc(var(--t) * .25) cubic-bezier(.45,0,.25,1) forwards}
-.ld-hand{fill:var(--accent);transform-origin:60px 60px;animation:hand calc(var(--t) * 2.5) calc(var(--t) * .25) cubic-bezier(.45,0,.25,1) both}
-@keyframes hand{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.ic{stroke:var(--paper);stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:icon calc(var(--t) * .42) calc(var(--t) * (.3 + var(--k) * .4)) cubic-bezier(.45,0,.25,1) both}
-@keyframes icon{0%{opacity:0;stroke-dashoffset:1;transform:translateY(4px)}18%{opacity:1}62%{stroke-dashoffset:0;opacity:1;transform:none}100%{stroke-dashoffset:0;opacity:0;transform:translateY(-4px)}}
-.ld-mono{fill:var(--paper);font-family:var(--f);font-size:27px;font-weight:900;font-stretch:118%;letter-spacing:-1px;opacity:0;animation:ldfade calc(var(--t) * .5) calc(var(--t) * 2.7) var(--ease) both}
-.ld-sport{position:absolute;left:0;right:0;top:calc(100% + 18px);height:1.2em;overflow:hidden;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)}
-.ld-sport span{display:block;height:1.2em;line-height:1.2em;animation:sport7 calc(var(--t) * 2.8) calc(var(--t) * .3) cubic-bezier(.65,0,.35,1) both}
-@keyframes dialout{to{opacity:0;scale:.86}}
-.ld-words{position:absolute;left:50%;bottom:clamp(92px,15vh,150px);translate:-50% 0;height:1.05em;overflow:hidden;font-size:clamp(1.8rem,5.4vw,4.4rem);font-weight:300;font-stretch:115%;letter-spacing:-.03em;line-height:1.05;text-align:center;white-space:nowrap}
-.ld-words span{display:block;height:1.05em;animation:word7 calc(var(--t) * 2.8) calc(var(--t) * .3) cubic-bezier(.76,0,.24,1) both}
-.ld-words span:last-child{font-weight:900;color:var(--accent)}
-.ld-time{position:absolute;right:clamp(18px,3vw,44px);top:50%;translate:0 -50%;display:grid;justify-items:end;gap:4px;animation:ldfade calc(var(--t) * .8) calc(var(--t) * .2) var(--ease) both}
-.ld-time small{font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-.ld-clock{font-size:clamp(1rem,1.6vw,1.4rem);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.ld-clock::before{content:"00:"}
-.ld-s{font-style:normal;counter-reset:s var(--sec);animation:secs calc(var(--t) * 2.8) step-end forwards}
-.ld-s::after{content:counter(s,decimal-leading-zero) "."}
-.ld-cs{font-style:normal;color:var(--accent);counter-reset:c var(--cs);animation:cents calc(var(--t) * 1) linear 2.8 forwards}
-.ld-cs::after{content:counter(c,decimal-leading-zero)}
-@keyframes secs{0%{--sec:0}35.7%{--sec:1}71.4%,100%{--sec:2}}
-@keyframes cents{to{--cs:100}}
-.ld-bar{position:absolute;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:clamp(18px,3vw,40px);display:flex;align-items:center;gap:18px;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);animation:ldfade calc(var(--t) * .8) calc(var(--t) * .2) var(--ease) both}
-.ld-bar i{position:relative;flex:1;height:1px;background:rgba(243,245,250,.2)}
-.ld-bar i::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:bar calc(var(--t) * 2.6) calc(var(--t) * .25) cubic-bezier(.45,0,.25,1) forwards}
-.ld-pc{min-width:5ch;color:var(--paper);counter-reset:p var(--pc);animation:pc calc(var(--t) * 2.6) calc(var(--t) * .25) cubic-bezier(.45,0,.25,1) forwards}
-.ld-pc::after{content:counter(p) "%"}
-@keyframes pc{to{--pc:100}}
-@keyframes bar{to{transform:scaleX(1)}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes ldfade{from{opacity:0;transform:translateY(12px)}}
-@keyframes ldhide{to{visibility:hidden}}
-@media (max-width:700px),(pointer:coarse){.loader{--t:.8s}:root{--d:2.7s}}
-.ld-tap{display:none;font-weight:700;color:var(--accent);white-space:nowrap}
-@media (pointer:coarse){.ld-tap{display:inline}}
-.ld-skipnow{--d:.1s!important}
-.ld-skipnow .loader{display:none}
-@media (max-width:700px){.ld-time{top:auto;bottom:clamp(60px,9vh,80px);right:auto;left:clamp(18px,3vw,44px);justify-items:start}.ld-bar span:nth-of-type(2){display:none}.ld-words{bottom:clamp(120px,19vh,170px)}.ld-dial{width:min(62vw,260px);top:40%}}
-@keyframes word7{0.00%,10.29%{transform:translateY(-0%)}14.29%,24.57%{transform:translateY(-100%)}28.57%,38.86%{transform:translateY(-200%)}42.86%,53.14%{transform:translateY(-300%)}57.14%,67.43%{transform:translateY(-400%)}71.43%,81.71%{transform:translateY(-500%)}85.71%,96.00%{transform:translateY(-600%)}100%{transform:translateY(-600%)}}
-@keyframes sport7{0.00%,10.29%{transform:translateY(-0%)}14.29%,24.57%{transform:translateY(-100%)}28.57%,38.86%{transform:translateY(-200%)}42.86%,53.14%{transform:translateY(-300%)}57.14%,67.43%{transform:translateY(-400%)}71.43%,81.71%{transform:translateY(-500%)}85.71%,96.00%{transform:translateY(-600%)}100%{transform:translateY(-600%)}}
-
-/* progreso */
-.progress{position:fixed;left:0;top:0;z-index:60;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
-
-/* titulares que se destapan */
-.rvc{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1.1s var(--ease),transform 1.1s var(--ease)}
-.rvc.in{clip-path:inset(-25% -5% -25% -5%);transform:none}
-.no-js .rvc{clip-path:none;transform:none}
-
-/* escalonados */
-.stg.stg>*{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease),background .3s,color .4s;transition-delay:calc(var(--k,0) * 70ms)}
-.stg.stg.in>*{opacity:1;transform:none}
-.no-js .stg.stg>*{opacity:1;transform:none}
-.stg.stg.in>.svc:hover{transform:translateY(-8px)}
-.chips.stg.in>li:hover{transform:rotate(-3deg)}
-
-/* idiomas */
-@property --lv{syntax:"<percentage>";inherits:true;initial-value:0%}
-.langs.stg>li{--lv:0%;transition:--lv 1.4s var(--ease) .3s,opacity .8s,transform .8s}
-.langs.stg.in>li{--lv:var(--l)}
-
-/* contacto */
-.contact-big.rv span{transition:transform 1.2s var(--ease)}
-.contact-big.rv:not(.in) span:first-child{transform:translateX(-12%)}
-.contact-big.rv:not(.in) span:nth-child(2){transform:translateX(12%)}
-
-/* campo */
-.pitch *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}
-.pitch.in *{stroke-dashoffset:0}
-.no-js .pitch *{stroke-dashoffset:0}
-
-/* ficha flotando */
-.card-in{animation:float 6s ease-in-out infinite}
-.card.rv:not(.in){transform:translateY(90px) rotate(-8deg) scale(.88)}
-.card.rv{transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
-@keyframes float{50%{translate:0 -12px}}
-[data-mag]{transition:translate .4s var(--ease)}
-.marquee p{transition:transform .3s}
-
-/* FAQ */
-.faq{border-top:1px solid var(--line)}
-.faq-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(40px,6vw,110px);align-items:start}
-.faq-grid .big{position:sticky;top:120px;font-size:clamp(2.6rem,5.6vw,6rem)}
-@media (max-width:900px){.faq-grid{grid-template-columns:1fr}.faq-grid .big{position:static}}
-.faq-i{border-bottom:1px solid var(--line)}
-.faq-i summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;cursor:pointer;list-style:none}
-.faq-i summary::-webkit-details-marker{display:none}
-.faq-i h3{font-size:clamp(1.15rem,2.2vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;transition:color .3s}
-.faq-i summary:hover h3{color:var(--accent)}
-.faq-i i{flex:none;position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);transition:transform .5s var(--ease),background .3s}
-.faq-i i::before,.faq-i i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:currentColor}
-.faq-i i::after{transform:rotate(90deg)}
-.faq-i[open] i{transform:rotate(135deg);background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.faq-i p{max-width:70ch;padding:0 60px 28px 0;color:var(--mute);font-size:1.05rem;animation:fadeup .6s var(--ease)}
-
-/* rayos X */
-.xray{position:absolute;z-index:2;left:50%;bottom:0;width:min(92vh*1.05,64vw);aspect-ratio:1240/1181;transform:translate3d(-50%,calc(var(--rev) * 1.25%),0) scale(calc(1 + var(--rev) * .0015));transform-origin:50% 100%;translate:var(--mx,0) var(--my,0);pointer-events:none;background:center bottom/100% no-repeat;-webkit-mask:radial-gradient(circle at var(--sx,50%) var(--sy,40%),#000 0,#000 var(--sr,0px),transparent calc(var(--sr,0px) + 2px));mask:radial-gradient(circle at var(--sx,50%) var(--sy,40%),#000 0,#000 var(--sr,0px),transparent calc(var(--sr,0px) + 2px));transition:--sr .5s var(--ease)}
-@property --sr{syntax:"<length>";inherits:false;initial-value:0px}
-.xray.on{--sr:clamp(90px,11vw,170px)}
-@media (max-width:700px){.xray{width:128vw}}
-
-/* servicios en horizontal */
-.hs-meter{display:none;align-items:center;gap:18px;margin-top:clamp(18px,3vh,32px);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.hs-count b{color:var(--accent);font-size:1.1rem;letter-spacing:0;font-variant-numeric:tabular-nums}
-.hs-meter i{position:relative;flex:1;height:2px;background:var(--line)}
-.hs-meter i b{position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.svc--cta{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.svc--cta a{display:flex;flex-direction:column;height:100%;text-decoration:none}
-.svc--cta .svc-n,.svc--cta p{color:var(--ink)}
-.svc--cta::before{background:var(--paper)}
-@media (min-width:1100px) and (prefers-reduced-motion:no-preference){
-  .hs{--cw:min(34vw,520px);--gap:26px;--travel:calc(5 * var(--cw) + 4 * var(--gap) - 100vw + 2 * var(--pad));height:calc(100vh + var(--travel));padding-block:0}
-  .hs-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
-  .hs .services{display:flex;width:max-content;gap:var(--gap);will-change:transform}
-  .hs .svc{transform-origin:50% 100%;will-change:transform;transition:color .4s}
-  .hs .svc:hover{transform:none}
-  .hs .big{translate:0 0!important}
-  .hs-meter{display:flex!important}
-  .hs .svc{width:var(--cw);min-height:min(46vh,440px)}
-  .hs .big{margin-bottom:clamp(24px,4vh,48px)!important}
-  .hs .sec-head{margin-bottom:clamp(20px,3vh,40px)}
-}
-@media (max-width:1100px){.services .svc--cta{grid-column:1/-1;min-height:200px}}
-
-/* titulares palabra a palabra */
-.rvc.split{clip-path:none;transform:none}
-.split .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .06em;margin:-.14em -.04em -.06em}
-.split .wi{display:inline-block;transform:translateY(115%) rotate(4deg);transition:transform 1.1s var(--ease);transition-delay:calc(var(--w) * 70ms)}
-.split.in .wi{transform:none}
-.big{translate:var(--tx,0) 0}
-
-/* firma del pie */
-.giant{display:flex;justify-content:center;margin-top:clamp(60px,8vw,110px);font-size:14.6vw;font-weight:900;font-stretch:75%;line-height:.78;letter-spacing:-.04em;text-transform:uppercase;overflow:hidden;padding-top:.06em;white-space:nowrap;opacity:1!important;transform:none!important;margin-inline:calc(var(--pad) * -.5)}
-.giant .sp{width:.18em}
-.giant span{display:inline-block;transform:translateY(100%);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 45ms)}
-.giant.in span{transform:none}
-.no-js .giant span{transform:none}
-
-/* blog en portada */
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:30px}
-.pcard{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#fff;border:0;box-shadow:0 0 0 6px rgba(0,33,94,.035),0 0 0 7px rgba(0,33,94,.09);text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.pcard:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(0,33,94,.45)}
-.cover{position:relative;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;background:var(--c-bg,var(--brand));color:var(--c-fg,var(--paper));overflow:hidden}
-.cover b{font-size:clamp(4.5rem,9vw,7rem);font-weight:900;font-stretch:65%;line-height:.8;letter-spacing:-.03em;align-self:flex-end;transition:transform .6s var(--ease)}
-.cover span{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.cover::after{content:"";position:absolute;left:-10%;top:-30%;width:18px;height:160%;background:var(--c-st,var(--accent));transform:rotate(18deg);transition:transform .6s var(--ease)}
-.pcard:hover .cover b{transform:translateY(-6px) rotate(-3deg)}
-.pcard:hover .cover::after{transform:translateX(40px) rotate(18deg)}
-.c-ia{--c-bg:var(--brand);--c-fg:var(--paper);--c-st:var(--accent)}
-.c-md{--c-bg:var(--accent);--c-fg:var(--ink);--c-st:var(--brand)}
-.c-dr{--c-bg:var(--ink);--c-fg:var(--accent);--c-st:var(--paper)}
-.c-ec{--c-bg:var(--brand-2);--c-fg:var(--paper);--c-st:var(--accent)}
-.c-mp{--c-bg:#e3e8f4;--c-fg:var(--brand);--c-st:var(--brand)}
-.pbody{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
-.pbody h3{font-size:1.25rem;font-weight:800;line-height:1.15;letter-spacing:-.015em}
-.pbody p{color:var(--mute-2);font-size:.95rem;line-height:1.5}
-.pbody small{margin-top:auto;padding-top:8px;color:var(--mute-2);font-weight:600;font-size:.8rem}
-.pcard--big{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}
-.pcard--big .cover{aspect-ratio:auto;min-height:340px}
-.pcard--big .cover b{font-size:clamp(7rem,16vw,13rem)}
-.pcard--big .pbody{justify-content:center;padding:clamp(24px,4vw,48px)}
-.pcard--big h3{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:900;font-stretch:106%}
-@media (max-width:800px){.pcard--big{grid-template-columns:1fr}.pcard--big .cover{min-height:220px}}
-.blog-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,60px)}
-.btn--ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.btn--ink:hover{background:var(--brand-2);border-color:var(--brand-2);color:var(--paper)}
-/* whatsapp */
-.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:0;height:58px;padding:0 15px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);transition:gap .4s var(--ease),padding .4s var(--ease),transform .3s;animation:wain .8s calc(var(--d) + .9s) var(--ease) both}
-.wa svg{width:28px;height:28px;flex:none}
-.wa span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s var(--ease)}
-.wa:hover,.wa:focus-visible{gap:10px;padding:0 20px 0 15px;transform:translateY(-3px)}
-.wa:hover span,.wa:focus-visible span{max-width:200px}
-.wa::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:wap 2.4s 1.5s infinite}
-@keyframes wap{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-@keyframes wain{from{opacity:0;transform:translateY(30px) scale(.6)}}
-
-/* en 30 segundos */
-.quick{padding-block:clamp(70px,10vw,140px)}
-.quick-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px);align-items:start}
-.quick-intro{position:sticky;top:110px}
-.quick-intro .big{font-size:clamp(2.6rem,6vw,6.2rem)}
-.quick-intro>p{margin-top:22px;max-width:40ch;color:var(--mute);font-size:1.08rem}
-.quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.quick-actions .btn small{font-weight:600;font-size:.72rem;opacity:.7;letter-spacing:.02em}
-button.btn{cursor:pointer;background:none;color:var(--paper)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.facts>div{padding:20px 22px;border-radius:22px;background:linear-gradient(180deg,#0a2160,var(--ink-2));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 6px rgba(243,245,250,.025),0 0 0 7px rgba(243,245,250,.07)}
-.facts>div:first-child,.facts .facts-cta{grid-column:1/-1}
-.facts dt{font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-.facts dd{margin-top:8px;font-size:1.02rem;font-weight:600;line-height:1.35;text-wrap:pretty}
-.facts>div:first-child dd{font-size:clamp(1.25rem,2.2vw,1.7rem);font-weight:800;letter-spacing:-.02em}
-.facts .facts-cta{background:var(--accent);color:var(--ink);box-shadow:0 0 0 6px rgba(255,199,44,.08),0 0 0 7px rgba(255,199,44,.25)}
-.facts .facts-cta dt{color:var(--ink)}
-.facts-cta a{text-decoration-thickness:2px;text-underline-offset:3px}
-@media (max-width:560px){.facts-cta dd span{display:none}.facts-cta dd{display:grid;gap:6px;padding-right:56px}.facts-cta dd a{word-break:break-all}}
-@media (max-width:900px){.quick-grid{grid-template-columns:1fr}.quick-intro{position:static}}
-@media (max-width:560px){.facts{grid-template-columns:1fr}.quick-actions .btn{flex:1 1 100%;justify-content:space-between}}
-
-/* newsletter en portada */
-.nl-home{padding-block:clamp(60px,9vw,130px)}
-.nl-home-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(28px,5vw,64px);border-radius:34px;background:radial-gradient(70% 80% at 100% 0%,var(--brand-2) 0%,transparent 70%),var(--brand);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 6px rgba(243,245,250,.03),0 0 0 7px rgba(243,245,250,.1),0 40px 80px -40px rgba(0,8,40,.8);position:relative;overflow:hidden}
-.nl-home-card::before{content:"";position:absolute;right:-40px;top:-40%;width:14px;height:180%;background:var(--accent);transform:rotate(18deg);opacity:.9}
-.nl-home-tag{display:inline-flex;padding:7px 14px;border-radius:999px;border:1px solid currentColor;color:var(--accent);font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.nl-home .big{margin-top:18px;font-size:clamp(2.8rem,7vw,6.6rem);line-height:.86}
-.nl-home-txt>p{margin-top:18px;max-width:34ch;color:#c9d1e6;font-size:1.12rem;line-height:1.45}
-.nl-home-more{display:inline-flex;gap:8px;margin-top:18px;color:var(--paper);font-weight:700;text-underline-offset:4px}
-.nl-home-more:hover{color:var(--accent)}
-.nl-home-micro{margin-top:12px;color:#b8c2da;font-size:.88rem;font-weight:600}
-@media (max-width:900px){.nl-home-card{grid-template-columns:1fr}.nl-home-card::before{display:none}}
-
-/* reservas */
-/* book-css:start */
-.bk-embed{display:grid;gap:12px}
-.bk-types{display:flex;flex-wrap:wrap;gap:8px}
-.bk-type{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(243,245,250,.18);background:rgba(243,245,250,.06);color:#f3f5fa;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.bk-type:hover{background:rgba(243,245,250,.14)}
-.bk-type[aria-checked="true"]{background:#ffc72c;color:#000e2b;border-color:#ffc72c}
-.bk-type:focus-visible{outline:3px solid #f3f5fa;outline-offset:2px}
-.bk-frame{position:relative;height:var(--bk-h,640px);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 6px rgba(243,245,250,.04),0 0 0 7px rgba(243,245,250,.14),0 40px 80px -40px rgba(0,8,40,.8)}
-.bk-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}
-.bk-frame.ready iframe{opacity:1}
-.bk-skel{position:absolute;inset:0;display:grid;align-content:start;gap:18px;padding:28px;background:#fff;color:#55617f}
-.bk-frame.ready .bk-skel{display:none}
-.bk-skel-h{width:55%;height:22px;border-radius:8px;background:#e9edf6}
-.bk-skel-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-.bk-skel-grid i{aspect-ratio:1;border-radius:50%;background:#eef1f8;animation:bksk 1.4s ease-in-out infinite}
-.bk-skel-grid i:nth-child(3n){animation-delay:.2s}.bk-skel-grid i:nth-child(4n){animation-delay:.4s}
-@keyframes bksk{50%{opacity:.45}}
-.bk-skel-t{font-size:.9rem;font-weight:600}
-.bk-show{position:absolute;left:50%;bottom:28px;translate:-50% 0;padding:13px 22px;border:0;border-radius:999px;background:#00215e;color:#fff;font:inherit;font-weight:800;cursor:pointer}
-.bk-frame.ready .bk-show{display:none}
-.bk-show:focus-visible{outline:3px solid #ffc72c;outline-offset:3px}
-.bk-open{position:absolute;inset:auto 20px 20px;display:block;padding:14px;border-radius:999px;background:#ffc72c;color:#000e2b;text-align:center;font-weight:800}
-.bk-note{font-size:.84rem;color:#b8c2da}
-.bk-note a{color:#f3f5fa;text-underline-offset:3px}
-@media (prefers-reduced-motion:reduce){.bk-skel-grid i{animation:none}}
-.bk-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.bk-card{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:22px 22px 20px;border-radius:24px;text-decoration:none;color:#f3f5fa;background:linear-gradient(180deg,#0a2160,#06194a);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 6px rgba(243,245,250,.03),0 0 0 7px rgba(243,245,250,.1);overflow:hidden;isolation:isolate;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
-.bk-card::before{content:"";position:absolute;inset:0;z-index:-1;background:#ffc72c;clip-path:circle(0 at 100% 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
-.bk-card:hover,.bk-card:focus-visible{color:#000e2b;transform:translateY(-6px)}
-.bk-card:hover::before,.bk-card:focus-visible::before{clip-path:circle(150% at 100% 0)}
-.bk-card:focus-visible{outline:3px solid #f3f5fa;outline-offset:3px}
-.bk-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bk-emo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(243,245,250,.08);font-size:1.35rem}
-.bk-meta{font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffc72c;transition:color .4s}
-.bk-card:hover .bk-meta,.bk-card:focus-visible .bk-meta{color:#000e2b}
-.bk-title{margin-top:10px;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.bk-who{font-size:.86rem;font-weight:700;opacity:.75}
-.bk-desc{font-size:.95rem;line-height:1.45;opacity:.85}
-.bk-cta{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
-.bk-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffc72c;color:#000e2b;transition:transform .5s cubic-bezier(.32,.72,0,1),background .4s}
-.bk-card:hover .bk-arrow,.bk-card:focus-visible .bk-arrow{background:#000e2b;color:#ffc72c;transform:translate(3px,-2px)}
-.bk-cards--compact .bk-card{padding:18px 18px 16px}
-.bk-cards--compact .bk-title{font-size:1.2rem;margin-top:6px}
-@media (max-width:860px){.bk-cards{grid-template-columns:1fr}.bk-card{min-height:0}}
-@media (prefers-reduced-motion:reduce){.bk-card,.bk-card::before,.bk-arrow{transition:none}}
-/* book-css:end */
-@media (max-width:480px){.cta-x{display:none}.cta-pill{padding:11px 16px}}
-.book-home-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,70px);align-items:end;margin-bottom:clamp(30px,5vw,56px)}
-.book-home-head p{color:var(--mute);font-size:1.08rem;max-width:40ch}
-@media (max-width:900px){.book-home-head{grid-template-columns:1fr}}
-
-/* grano */
-body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.035}
-@media (max-width:700px),(pointer:coarse){body::after{display:none}.island{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,14,43,.92)}}
-
-/* hero: Oriol a la izquierda, calendario a la derecha */
-.js .hero{--rev:0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:100svh}
-.hero-me{position:relative;overflow:clip;min-height:100svh;background:radial-gradient(60% 55% at 55% 70%,var(--brand-2) 0%,transparent 72%),var(--brand)}
-.hero-me::before,.hero-me::after{content:"";position:absolute;z-index:0;top:-20%;height:140%;transform:rotate(16deg);pointer-events:none}
-.hero-me::before{left:3vw;width:clamp(14px,1.6vw,26px);background:var(--accent)}
-.hero-me::after{left:calc(3vw + clamp(30px,3.4vw,56px));width:2px;background:var(--paper);opacity:.85}
-.hero-me .kicker{display:flex;flex-direction:column;gap:4px;top:clamp(92px,12vh,120px);font-size:.68rem}
-.hero-me .hn{inset:clamp(130px,19vh,190px) 0 auto;font-size:clamp(48px,8.4vw,180px)}
-.hero-fig{position:absolute;z-index:2;right:2%;bottom:0;width:min(66%,calc(60svh * 1.05));aspect-ratio:1240/1181}
-.hero-fig .hero-photo,.hero-fig .xray{left:0;top:0;bottom:auto;width:100%;transform:none}
-.hero-fig .hero-photo{animation:herophoto 1.3s calc(var(--d) - .1s) var(--ease) both}
-@keyframes herophoto{from{transform:translateY(10%) scale(1.06)}}
-.hero-copy{position:absolute;z-index:4;left:var(--pad);bottom:clamp(28px,5vh,52px);display:grid;gap:14px;justify-items:start;max-width:min(34%,290px);animation:fadeup 1s calc(var(--d) + .5s) var(--ease) both}
-.hero-copy .tagline{font-size:clamp(.95rem,1.1vw,1.08rem)}
-.hero-cal{position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(96px,12vh,120px) clamp(20px,3.2vw,52px) clamp(22px,4vh,40px);color:var(--paper);background:radial-gradient(60% 50% at 70% 10%,rgba(10,58,156,.5) 0%,transparent 70%),linear-gradient(rgba(243,245,250,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(243,245,250,.035) 1px,transparent 1px) 0 0/56px 56px,var(--ink)}
-.hc-eyebrow{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;padding:7px 14px;border-radius:999px;border:1px solid currentColor;color:var(--accent);font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.hc-eyebrow::before{content:"";width:.55em;height:.55em;border-radius:50%;background:currentColor}
-.hero-cal h2{font-size:clamp(2rem,3.4vw,3.4rem);font-weight:900;font-stretch:108%;line-height:.95;letter-spacing:-.045em}
-.hero-cal h2 em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;color:var(--accent);letter-spacing:-.03em}
-.hc-lead{color:#c9d1e6;font-size:.98rem;max-width:46ch;margin-bottom:4px}
-.hero-cal .bk-frame{--bk-h:clamp(380px,calc(100svh - 350px),700px)}
-@media (max-width:1000px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-me{min-height:0;height:clamp(330px,46svh,520px)}
-  .hero-me .kicker{display:none}
-  .hero-me .hn{inset:84px 0 auto;font-size:clamp(46px,14vw,130px)}
-  .hero-fig{right:50%;translate:50% 0;width:min(70vw,calc(28svh * 1.05))}
-  .hero-copy{display:none}
-  .hero-cal{padding:24px var(--pad) 40px}
-  .hero-cal h2{font-size:2rem}
-  .hc-lead{font-size:.92rem}
-  .hero-cal .bk-frame{--bk-h:660px}
+/* ---------- hero ---------- */
+.o-hero{min-height:100svh;display:flex;align-items:flex-end;padding:112px var(--o-pad) 0;overflow:hidden}
+.o-hero-in{max-width:var(--o-max);width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,64px);align-items:end}
+.o-hero-main{padding-bottom:clamp(40px,6vw,80px)}
+.o-hero-name{margin-top:18px;font-size:clamp(4.2rem,11.2vw,11.4rem);font-weight:900;font-stretch:88%;line-height:.84;letter-spacing:-.065em}
+.o-hero-name span{display:block}
+.o-hero-name span:last-child{color:var(--o-navy)}
+.o-hero-copy{display:grid;gap:24px;margin-top:clamp(28px,3.5vw,44px)}
+.o-hero-copy>p:first-child{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.45;max-width:34ch;text-wrap:pretty}
+.o-hero-role{font-size:.92rem;color:var(--o-sub)}
+.o-hero-role b{color:var(--o-ink);font-weight:600}
+.o-hero-photo{position:relative;width:100%;max-width:620px;justify-self:end;aspect-ratio:1240/1181}
+.o-hero-photo::before{content:"";position:absolute;inset:12% 4% 0;border-radius:999px 999px 0 0;background:radial-gradient(70% 60% at 50% 30%,#123f93 0%,var(--o-navy) 60%,var(--o-dark) 100%)}
+.o-hero-photo img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;will-change:transform}
+.o-hero-photo figcaption{position:absolute;left:-4%;top:30%;padding:10px 16px;border-radius:999px;background:var(--o-yellow);color:var(--o-dark);font-size:.82rem;font-weight:700;box-shadow:0 20px 40px -20px rgba(0,14,43,.5);transform:rotate(-4deg)}
+@media (max-width:960px){
+  .o-hero{min-height:0;padding-top:100px}
+  .o-hero-in{grid-template-columns:1fr;gap:8px}
+  .o-hero-main{padding-bottom:12px}
+  .o-hero-photo{justify-self:center;max-width:440px}
+  .o-hero-photo figcaption{left:2%;top:auto;bottom:16%}
 }
 
-/* reveal */
-.rv{transform:translateY(40px);opacity:0;transition:transform 1s var(--ease),opacity 1s var(--ease)}
-.rv.in{transform:none;opacity:1}
-.no-js .rv{transform:none;opacity:1}
+/* ---------- pruebas ---------- */
+.o-proof{border-block:1px solid var(--o-line);background:var(--o-paper)}
+.o-proof-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.o-proof-grid>div{padding:clamp(28px,4vw,48px) clamp(16px,2vw,28px);border-left:1px solid var(--o-line)}
+.o-proof-grid>div:first-child{border-left:0;padding-left:0}
+.o-proof dt{order:2;margin-top:10px;font-size:.95rem;line-height:1.4;color:var(--o-sub);max-width:22ch}
+.o-proof dd{margin:0;font-size:clamp(2.6rem,5vw,4.4rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--o-navy)}
+.o-proof-grid>div{display:flex;flex-direction:column}
+.o-proof-grid dd{order:1}
+.o-names{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:22px 30px;border-top:1px solid var(--o-line);color:var(--o-sub);font-size:.95rem}
+.o-names b{color:var(--o-ink);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+@media (max-width:860px){.o-proof-grid{grid-template-columns:1fr 1fr}.o-proof-grid>div:nth-child(3){border-left:0;padding-left:0}.o-proof-grid>div:nth-child(n+3){border-top:1px solid var(--o-line)}}
 
-/* cursor */
-.cursor{position:fixed;left:0;top:0;z-index:90;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);pointer-events:none;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s;display:none}
-.cursor.big{width:56px;height:56px;margin:-28px 0 0 -28px}
-@media (pointer:fine){.cursor{display:block}}
+/* ---------- problema (sticky) ---------- */
+.o-problem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.o-problem-head{position:sticky;top:120px;align-self:start;display:grid;gap:20px}
+.o-problem-list{list-style:none;padding:0;display:grid}
+.o-problem-list li{min-height:30vh;display:flex;align-items:center;font-size:clamp(1.8rem,3.4vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;border-top:1px solid var(--o-line);transition:color .6s var(--o-ease)}
+.o-problem-list li span{display:block}
+.o-problem-list li small{display:block;margin-right:20px;font-size:.9rem;font-weight:600;letter-spacing:0;color:var(--o-navy-2)}
+.js .o-problem-list li{color:rgba(11,20,48,.2)}
+.js .o-problem-list li.on{color:var(--o-ink)}
+.o-problem-end{margin-top:40px;padding:28px 30px;border-radius:var(--o-r);background:var(--o-navy);color:#fff;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5}
+@media (max-width:860px){.o-problem-grid{grid-template-columns:1fr}.o-problem-head{position:static}.o-problem-list li{min-height:0;padding-block:28px}}
 
+/* ---------- capítulos apilados (servicios) ---------- */
+.o-stack{list-style:none;padding:0;display:grid;gap:18px}
+.o-stack>li{position:sticky;top:calc(100px + var(--i,0) * 22px)}
+.o-card{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;min-height:clamp(320px,42vh,440px);padding:clamp(28px,4.5vw,64px);border-radius:var(--o-r);overflow:hidden;box-shadow:0 -1px 0 rgba(255,255,255,.04),0 40px 80px -60px rgba(0,14,43,.6)}
+.o-card h3{font-size:clamp(1.9rem,3.6vw,3.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.o-card p{margin-top:18px;max-width:48ch;font-size:1.08rem;line-height:1.55}
+.o-card .o-more{margin-top:28px}
+.o-card-n{justify-self:end;font-size:clamp(4rem,9vw,8rem);font-weight:200;letter-spacing:-.06em;line-height:.8;opacity:.9}
+.o-card--a{background:var(--o-navy);color:#fff}
+.o-card--a::after{content:"";position:absolute;right:-10%;bottom:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(66,120,230,.45),transparent 65%)}
+.o-card--a p{color:#c9d3ec}
+.o-card--b{background:var(--o-yellow);color:var(--o-dark)}
+.o-card--c{background:var(--o-paper);color:var(--o-ink);border:1px solid var(--o-line)}
+.o-card--d{background:var(--o-dark);color:#fff}
+.o-card--d p{color:#b9c3dc}
+.o-card--c p,.o-card--b p{color:inherit;opacity:.82}
+@media (max-width:760px){.o-stack>li{position:static}.o-card{grid-template-columns:1fr;min-height:0}.o-card-n{order:-1;justify-self:start;font-size:3.6rem}}
+
+/* ---------- trayectoria ---------- */
+.o-path{list-style:none;padding:0;border-top:1px solid var(--o-line)}
+.o-path li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.2fr) 170px;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--o-line);transition:background .4s var(--o-ease)}
+.o-path .n{font-size:.9rem;font-weight:600;color:var(--o-navy-2)}
+.o-path h3{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.o-path p{color:var(--o-sub)}
+.o-path p b{display:block;color:var(--o-ink);font-weight:600;margin-bottom:4px}
+.o-path time{justify-self:end;font-size:.92rem;color:var(--o-sub);white-space:nowrap}
+.o-path li.is-now time{color:var(--o-navy);font-weight:700}
+@media (max-width:860px){.o-path li{grid-template-columns:44px minmax(0,1fr);gap:6px 14px}.o-path p,.o-path time{grid-column:2;justify-self:start}}
+
+/* ---------- proyectos ---------- */
+.o-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.o-project{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:60px;min-height:360px;padding:clamp(26px,3.5vw,44px);border-radius:var(--o-r);background:var(--o-paper);border:1px solid var(--o-line);transition:transform .5s var(--o-ease),box-shadow .5s var(--o-ease)}
+.o-project:hover{transform:translateY(-4px);box-shadow:0 40px 70px -50px rgba(0,33,94,.45)}
+.o-project .tag{align-self:flex-start;padding:7px 12px;border-radius:999px;background:var(--o-bg);font-size:.8rem;font-weight:600}
+.o-project h3{font-size:clamp(1.6rem,2.6vw,2.3rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.o-project p{margin-top:12px;color:var(--o-sub);max-width:40ch}
+.o-project--dark{background:var(--o-dark);color:#fff;border-color:transparent}
+.o-project--dark .tag{background:rgba(255,255,255,.1)}
+.o-project--dark p{color:#b9c3dc}
+.o-project-big{font-size:clamp(4rem,8vw,7rem);font-weight:800;letter-spacing:-.06em;line-height:.85;color:var(--o-yellow)}
+@media (max-width:760px){.o-projects{grid-template-columns:1fr}.o-project{min-height:0;gap:36px}}
+
+/* ---------- artículos ---------- */
+.o-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.o-post{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:var(--o-r);background:var(--o-paper);border:1px solid var(--o-line);text-decoration:none;transition:transform .5s var(--o-ease),box-shadow .5s var(--o-ease)}
+.o-post:hover{transform:translateY(-4px);box-shadow:0 40px 70px -50px rgba(0,33,94,.4)}
+.o-post span{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--o-navy-2)}
+.o-post h3{font-size:1.4rem;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.o-post p{color:var(--o-sub);font-size:.98rem}
+.o-post small{margin-top:auto;color:var(--o-sub)}
+@media (max-width:900px){.o-posts{grid-template-columns:1fr}}
+
+/* ---------- preguntas ---------- */
+.o-faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.o-faq{border-top:1px solid var(--o-line)}
+.o-faq details{border-bottom:1px solid var(--o-line)}
+.o-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:600;letter-spacing:-.02em;cursor:pointer}
+.o-faq summary::-webkit-details-marker{display:none}
+.o-faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--o-line);font-weight:400;font-size:1.3rem;transition:transform .4s var(--o-ease),background .4s var(--o-ease),color .4s var(--o-ease)}
+.o-faq details[open] summary::after{transform:rotate(45deg);background:var(--o-ink);color:#fff;border-color:var(--o-ink)}
+.o-faq details p{padding:0 56px 26px 0;color:var(--o-sub);max-width:62ch}
+@media (max-width:860px){.o-faq-grid{grid-template-columns:1fr}}
+
+/* ---------- cierre oscuro ---------- */
+.o-end{position:relative;overflow:hidden;background:var(--o-dark);color:#fff;text-align:center;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0}
+.o-end::before{content:"";position:absolute;left:50%;bottom:-60%;width:120%;aspect-ratio:2;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(32,86,190,.5),transparent)}
+.o-end .o-wrap{position:relative;display:grid;justify-items:center;gap:22px}
+.o-end h2{font-size:clamp(3.2rem,10vw,9rem);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.o-end p{font-size:clamp(1.1rem,1.6vw,1.3rem);color:#c3cce3;max-width:40ch}
+.o-end .o-btns{justify-content:center;margin-top:10px}
+.o-end-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:22px;color:#c3cce3}
+.o-end-links a{color:#fff}
+
+/* ---------- newsletter ---------- */
+.o-nl{background:var(--o-dark);color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+.o-nl-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(64px,8vw,110px)}
+.o-nl h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+.o-nl h2 em{font-style:normal;color:var(--o-yellow)}
+.o-nl p{margin-top:14px;color:#b9c3dc;max-width:42ch}
+@media (max-width:860px){.o-nl-in{grid-template-columns:1fr}}
+
+/* ---------- pie ---------- */
+.o-foot{background:var(--o-dark);color:#b9c3dc;font-size:.95rem}
+.o-foot-in{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:32px;padding-block:56px 40px;border-top:1px solid rgba(255,255,255,.1)}
+.o-foot .o-brand{color:#fff}
+.o-foot p{margin-top:14px;max-width:32ch}
+.o-foot h2{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.o-foot ul{list-style:none;padding:0;display:grid;gap:8px}
+.o-foot a{color:#d9e0f0;text-decoration:none}
+.o-foot a:hover{color:#fff}
+.o-foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:22px 28px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem}
+@media (max-width:860px){.o-foot-in{grid-template-columns:1fr 1fr}.o-foot-in>div:first-child{grid-column:1/-1}}
+
+/* ---------- WhatsApp ---------- */
+.o-wa{position:fixed;right:18px;bottom:18px;z-index:40;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 16px 30px -14px rgba(0,0,0,.45);transition:transform .35s var(--o-ease)}
+.o-wa:hover{transform:scale(1.06)}
+.o-wa svg{width:28px;height:28px}
+
+/* ---------- páginas interiores ---------- */
+.o-page-hero{padding:clamp(140px,18vw,220px) 0 clamp(56px,7vw,96px)}
+.o-page-hero h1{margin-top:20px;font-size:clamp(2.8rem,8vw,7.2rem);font-weight:800;font-stretch:92%;letter-spacing:-.055em;line-height:.92;max-width:14ch;text-wrap:balance}
+.o-page-hero h1 em{font-style:normal;color:var(--o-navy)}
+.o-page-hero .o-lead{margin-top:28px}
+.o-page-hero .o-btns{margin-top:34px}
+.o-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.o-split--photo{align-items:end}
+.o-photo{position:relative;border-radius:var(--o-r);overflow:hidden;background:radial-gradient(80% 70% at 50% 30%,#123f93,var(--o-navy) 60%,var(--o-dark));aspect-ratio:4/5}
+.o-photo img{position:absolute;inset:auto 0 0;width:100%;height:92%;object-fit:contain;object-position:bottom}
+.o-story{display:grid;gap:clamp(40px,5vw,64px)}
+.o-story-item{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px;padding-top:28px;border-top:1px solid var(--o-line)}
+.o-story-item .n{font-size:.9rem;font-weight:600;color:var(--o-navy-2)}
+.o-story-item h3{font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.o-story-item p{margin-top:12px;color:var(--o-sub);font-size:1.08rem;max-width:58ch}
+.o-list{list-style:none;padding:0;border-top:1px solid var(--o-line)}
+.o-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--o-line)}
+.o-list li b{font-weight:600}
+.o-list li span{color:var(--o-sub)}
+.o-list li time{color:var(--o-sub);white-space:nowrap}
+.o-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.o-chips li{padding:12px 18px;border-radius:999px;background:var(--o-paper);border:1px solid var(--o-line);font-weight:600}
+.o-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.o-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.o-tile{padding:28px;border-radius:var(--o-r);background:var(--o-paper);border:1px solid var(--o-line)}
+.o-tile h3{font-size:1.35rem;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.o-tile p{margin-top:10px;color:var(--o-sub)}
+.o-tile .n{display:block;margin-bottom:28px;font-size:.9rem;font-weight:600;color:var(--o-navy-2)}
+.o-steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.o-steps li{counter-increment:s;padding:28px;border-radius:var(--o-r);background:var(--o-paper);border:1px solid var(--o-line)}
+.o-steps li::before{content:"0" counter(s);display:block;margin-bottom:34px;font-size:2.6rem;font-weight:200;letter-spacing:-.05em;color:var(--o-navy)}
+.o-steps h3{font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.o-steps p{margin-top:8px;color:var(--o-sub)}
+.o-steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o-quote{padding:clamp(28px,4vw,48px);border-radius:var(--o-r);background:var(--o-navy);color:#fff}
+.o-quote b{display:block;font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--o-yellow)}
+.o-quote p{margin-top:16px;font-size:1.12rem;color:#d3dbef;max-width:40ch}
+@media (max-width:960px){.o-grid4,.o-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.o-split,.o-grid2,.o-steps--3{grid-template-columns:1fr}.o-story-item{grid-template-columns:1fr;gap:8px}}
+@media (max-width:520px){.o-grid4,.o-steps{grid-template-columns:1fr}}
+
+/* ---------- formulario ---------- */
+.o-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:clamp(24px,4vw,48px);border-radius:var(--o-r);background:var(--o-paper);border:1px solid var(--o-line)}
+.o-form p{display:grid;gap:8px}
+.o-form .full{grid-column:1/-1}
+.o-form label{font-size:.88rem;font-weight:600}
+.o-form label i{font-style:normal;font-weight:400;color:var(--o-sub)}
+.o-form input,.o-form select,.o-form textarea{width:100%;min-height:54px;padding:14px 16px;border-radius:14px;border:1px solid rgba(11,20,48,.18);background:var(--o-bg);color:var(--o-ink);font:400 1rem/1.4 var(--o-font);transition:border-color .3s var(--o-ease),background .3s var(--o-ease)}
+.o-form textarea{min-height:140px;resize:vertical}
+.o-form input:focus,.o-form select:focus,.o-form textarea:focus{outline:none;border-color:var(--o-navy);background:#fff;box-shadow:0 0 0 4px rgba(0,33,94,.1)}
+.o-form .o-check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--o-sub);font-size:.92rem}
+.o-form .o-check input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--o-navy)}
+.o-form .o-check a{color:var(--o-ink)}
+.o-form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.o-form-msg{font-size:.92rem;color:var(--o-sub)}
+@media (max-width:640px){.o-form{grid-template-columns:1fr}}
+
+/* ---------- movimiento ---------- */
+.js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .6s var(--o-ease),transform .6s var(--o-ease);transition-delay:var(--d,0ms)}
+.js [data-rv].in{opacity:1;transform:none}
+.js .o-hero [data-rv]{transition-duration:.9s}
 @media (prefers-reduced-motion:reduce){
-  .js .hero{--rev:0}
-  .split .wi,.giant span{transform:none!important}
-  .loader{display:none}.rvc,.stg.stg>*{clip-path:none!important;opacity:1!important;transform:none!important}.langs.stg>li{--lv:var(--l)}.pitch *{stroke-dashoffset:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-rv]{opacity:1;transform:none}
+  .o-stack>li{position:static}
   html{scroll-behavior:auto}
-  .rv{transform:none;opacity:1}
 }
-
-/* calm:start *//* ===== Calma: minimalismo, aire y lujo (estilo Apple). Se aplica sobre los estilos base. ===== */
-:root{--bg:#f5f5f7;--bg2:#fff;--text:#0b1430;--sub:#565c6e;--hair:rgba(0,14,43,.1);--pad:max(clamp(20px,5vw,64px),calc((100vw - 1180px) / 2))}
-body{background:var(--bg);color:var(--text)}
-body::after,.cursor,.marquee,.pitch{display:none!important}
-
-/* ritmo de secciones */
-.sec{padding-block:clamp(110px,14vw,210px)}
-section.sec{background:var(--bg);color:var(--text)}
-section.sec.light{background:var(--bg2)}
-.sec-head{border-top:0;padding-top:0;margin-bottom:clamp(22px,3vw,36px);color:var(--sub)}
-.sec-head .label,.light .sec-head .label{padding:0;border:0;background:none;color:var(--sub);font-size:.82rem;font-weight:600;letter-spacing:.01em;text-transform:none}
-.sec-head .label::before,.sec-head span:last-child{display:none}
-.big{font-size:clamp(2.4rem,5.2vw,4.6rem);font-weight:700;font-stretch:100%;line-height:1.04;letter-spacing:-.045em;translate:none!important}
-.big em,.light .big em,.wall-head h3 em{color:var(--brand-2)}
-.wall-head h3{font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;font-stretch:100%;letter-spacing:-.035em}
-
-/* botones */
-.btn{border-color:var(--hair);color:var(--text);font-weight:600}
-.btn:hover{background:var(--text);color:#fff;border-color:var(--text)}
-.btn span[aria-hidden]{background:rgba(0,14,43,.06)}
-.btn--accent,.btn--ink{background:var(--brand);color:#fff;border-color:var(--brand)}
-.btn--accent:hover,.btn--ink:hover{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
-.btn--accent span[aria-hidden],.btn--ink span[aria-hidden]{background:rgba(255,255,255,.16);color:#fff}
-button.btn{color:var(--text)}
-.hero .btn{color:#fff;border-color:rgba(255,255,255,.3)}
-.hero .btn span[aria-hidden]{background:rgba(255,255,255,.14)}
-
-/* qué te trae por aquí */
-.router{padding-block:clamp(90px,11vw,160px)}
-.router-t{font-size:clamp(2rem,4vw,3.4rem);font-weight:700;letter-spacing:-.045em;line-height:1.05;margin-bottom:clamp(30px,4vw,56px)}
-.router-t em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--brand-2)}
-.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.door{display:flex;flex-direction:column;gap:12px;padding:clamp(26px,3vw,40px);border-radius:28px;background:var(--bg2);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.door:hover{transform:translateY(-4px);box-shadow:0 30px 60px -40px rgba(0,33,94,.35)}
-.door-k{font-size:.8rem;font-weight:600;color:var(--sub)}
-.door h3{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-.door p{color:var(--sub);line-height:1.55}
-.door-links{display:grid;gap:4px;margin-top:auto;padding-top:14px}
-.door-links a{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--hair);color:var(--brand-2);font-weight:600;text-decoration:none}
-.door-links a::after{content:"→";transition:transform .4s var(--ease)}
-.door-links a:hover::after{transform:translateX(4px)}
-@media (max-width:900px){.doors{grid-template-columns:1fr}}
-
-/* en 30 segundos */
-.quick-intro>p,.about-sub{color:var(--sub)}
-.facts>div{background:var(--bg2);box-shadow:none;border:0;color:var(--text)}
-.facts dt{color:var(--sub);letter-spacing:.06em;text-transform:none;font-size:.78rem;font-weight:600}
-.facts>div:first-child dd{font-weight:700}
-.facts .facts-cta{background:var(--brand);color:#fff;box-shadow:none}
-.facts .facts-cta dt{color:rgba(255,255,255,.7)}
-
-/* sobre mí */
-.manifesto{font-size:clamp(1.45rem,2.5vw,2.3rem);font-weight:600;line-height:1.25;letter-spacing:-.025em}
-.manifesto em,.manifesto .w.hl.on{color:var(--brand-2)}
-.manifesto .w{color:#6a6f80}
-.manifesto .w.on{color:var(--text)}
-.card-in{animation:none}
-.score{border-color:var(--hair)}
-.score li{border-color:var(--hair)}
-.score b{color:var(--text);font-weight:700;font-stretch:100%;font-size:clamp(2.6rem,4.4vw,4.2rem);letter-spacing:-.04em}
-.score span{color:var(--sub)}
-
-/* servicios */
-.svc{background:var(--bg2);box-shadow:none;border:0;color:var(--text)}
-.svc p{color:var(--sub)}
-.svc-n{color:var(--brand-2);font-weight:700;font-stretch:100%;font-size:2.4rem;letter-spacing:-.04em}
-.svc::before{background:var(--brand)}
-.svc:hover,.svc:hover h3{color:#fff}
-.svc:hover p{color:rgba(255,255,255,.8)}
-.svc:hover .svc-n{color:var(--accent)}
-.svc h3{font-weight:700;font-stretch:100%}
-.svc--cta,.svc--cta .svc-n,.svc--cta p{background:var(--brand);color:#fff}
-.svc--cta::before{background:var(--brand-2)}
-.hs-meter{color:var(--sub)}
-.hs-count b{color:var(--brand-2)}
-.hs-meter i{background:var(--hair)}
-.hs-meter i b{background:var(--brand)}
-
-/* blog */
-.pcard{box-shadow:none;border:0}
-.cover{background:var(--bg)!important;color:var(--text)!important}
-.cover::after{display:none}
-.cover b{color:var(--brand-2);font-weight:700;font-stretch:100%;font-size:clamp(3rem,6vw,4.4rem);letter-spacing:-.05em}
-.cover span{color:var(--sub);letter-spacing:.06em}
-section.sec.light .cover{background:var(--bg)!important}
-
-/* preguntas */
-.faq,.faq-i{border-color:var(--hair)}
-.faq-i summary:hover h3{color:var(--brand-2)}
-.faq-i h3{font-weight:600;letter-spacing:-.02em}
-.faq-i i{border-color:var(--hair)}
-.faq-i[open] i{background:var(--brand);color:#fff;border-color:var(--brand)}
-.faq-i p{color:var(--sub)}
-
-/* newsletter y reservas */
-.nl-home-card::before{display:none}
-.nl-home-card{box-shadow:none}
-.book-home-head p{color:var(--sub)}
-.book-home .bk-card{background:var(--bg2);color:var(--text);box-shadow:none}
-.book-home .bk-emo{background:var(--bg)}
-.book-home .bk-meta{color:var(--brand-2)}
-.book-home .bk-card::before{background:var(--brand)}
-.book-home .bk-card:hover,.book-home .bk-card:focus-visible{color:#fff}
-.book-home .bk-card:hover .bk-meta{color:var(--accent)}
-
-/* contacto: el único bloque oscuro además de la portada */
-.contact{background:var(--ink);color:#fff;padding-block:clamp(110px,14vw,200px) 0}
-.contact .sec-head,.contact .sec-head .label{color:rgba(255,255,255,.6)}
-.contact-big{font-size:clamp(2.6rem,7vw,6.4rem);font-weight:700;font-stretch:100%;line-height:1.02;letter-spacing:-.05em;text-transform:none}
-.contact-big span:nth-child(2){padding-left:0}
-.contact-big em{color:var(--accent)}
-.mail{font-weight:600;border-color:rgba(255,255,255,.25)}
-.mail:hover{background:none;color:var(--accent)}
-.contact-list a,.contact-list p{border-color:rgba(255,255,255,.12);font-weight:600}
-.contact-list span{color:rgba(255,255,255,.62)}
-.foot{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
-.giant{color:rgba(255,255,255,.07)}
-.nl-home .big{color:#fff}
-.nl-home .big em{color:var(--accent)}
-/* calm:end */
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","givenName":"Oriol","familyName":"Huguet","jobTitle":"Especialista en IA, Marketing Deportivo, Digital Retail y E-commerce","hasOccupation":[{"@type":"Occupation","name":"Especialista en inteligencia artificial aplicada al deporte"},{"@type":"Occupation","name":"Especialista en marketing deportivo"},{"@type":"Occupation","name":"Digital Retail & E-commerce Strategist"}],"description":"Especialista en IA, marketing deportivo, digital retail y e-commerce. Ayuda a clubes, atletas y marcas deportivas a vender y crecer con inteligencia artificial.","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/og-oriol-huguet.jpg","email":"mailto:byoriolhuguet@gmail.com","telephone":"+34611416474","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-retail/"],"worksFor":[{"@type":"Organization","name":"Spread It | Growth Partners"},{"@type":"EducationalOrganization","name":"Founderz"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Universidad Europea"},{"@type":"CollegeOrUniversity","name":"Universitat Autònoma de Barcelona"},{"@type":"EducationalOrganization","name":"Johan Cruyff Institute"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["Inteligencia artificial aplicada al deporte","Marketing deportivo","Digital retail","E-commerce","Shopper marketing","Growth marketing","Marketing digital","Patrocinio deportivo","Gestión deportiva","Branding","SEO","SEM","Content marketing","Automatización con Make","Prompt engineering","Project management","Fútbol formativo"],"knowsLanguage":[{"@type":"Language","name":"Español"},{"@type":"Language","name":"Catalán"},{"@type":"Language","name":"Inglés"},{"@type":"Language","name":"Francés"}],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Licencia UEFA C","recognizedBy":{"@type":"Organization","name":"Real Federación Española de Fútbol"}},{"@type":"EducationalOccupationalCredential","name":"IA Responsable y Prompt Engineering","recognizedBy":{"@type":"Organization","name":"Founderz + Microsoft"}},{"@type":"EducationalOccupationalCredential","name":"First Certificate in English (B2)","recognizedBy":{"@type":"Organization","name":"Cambridge"}}],"makesOffer":[{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.oriolhuguet.com/reservar/","itemOffered":{"@type":"Service","name":"Consultoría gratuita de 1 hora","description":"IA aplicada, marketing deportivo, digital retail y e-commerce para clubes, marcas y agencias.","provider":{"@id":"https://www.oriolhuguet.com/#oriol"},"areaServed":"ES"}},{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.oriolhuguet.com/reservar/","itemOffered":{"@type":"Service","name":"Mentoría gratuita de 1 hora","description":"Carrera en marketing deportivo o IA, formación, portfolio y marca personal.","provider":{"@id":"https://www.oriolhuguet.com/#oriol"},"areaServed":"ES"}},{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.oriolhuguet.com/reservar/","itemOffered":{"@type":"Service","name":"Reunión para un puesto de trabajo","description":"Reunión de 1 hora con empresas y reclutadores para hablar de un puesto.","provider":{"@id":"https://www.oriolhuguet.com/#oriol"},"areaServed":"ES"}}]},{"@type":"ProfilePage","@id":"https://www.oriolhuguet.com/#page","url":"https://www.oriolhuguet.com/","name":"Oriol Huguet | Especialista en IA, Marketing Deportivo, Digital Retail y E-commerce","inLanguage":"es","mainEntity":{"@id":"https://www.oriolhuguet.com/#oriol"},"dateModified":"2026-10-15"},{"@type":"WebSite","@id":"https://www.oriolhuguet.com/#web","url":"https://www.oriolhuguet.com/","name":"Oriol Huguet","inLanguage":"es","publisher":{"@id":"https://www.oriolhuguet.com/#oriol"}},{"@type":"FAQPage","@id":"https://www.oriolhuguet.com/#faq","mainEntity":[{"@type":"Question","name":"¿Qué hace un especialista en IA y marketing deportivo?","acceptedAnswer":{"@type":"Answer","text":"Une el conocimiento del deporte con la inteligencia artificial para que clubes, atletas y marcas comuniquen mejor, automaticen tareas repetitivas y tomen decisiones con datos. En mi caso, combino marketing digital, contenido, automatización y formación en IA."}},{"@type":"Question","name":"¿Cómo puede la inteligencia artificial ayudar a un club o a una marca deportiva?","acceptedAnswer":{"@type":"Answer","text":"Con contenido más rápido y personalizado, análisis del aficionado y del comprador, automatización de CRM y email, y asistentes que ahorran horas al equipo. Lo enseño en la masterclass «La IA en la gestión deportiva» de Founderz."}},{"@type":"Question","name":"¿Trabajas en digital retail y e-commerce para marcas deportivas?","acceptedAnswer":{"@type":"Answer","text":"Sí. Diseño la estrategia de tienda online y canal digital: catálogo, experiencia de compra, shopper marketing y conversión, apoyándome en IA para entender y activar al cliente."}},{"@type":"Question","name":"¿Dónde trabajas y cómo puedo contactarte?","acceptedAnswer":{"@type":"Answer","text":"Trabajo desde Barcelona y en remoto, en castellano, catalán e inglés. Escríbeme a byoriolhuguet@gmail.com o llámame al 611 41 64 74."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.oriolhuguet.com/#oriol","name":"Oriol Huguet","url":"https://www.oriolhuguet.com/","image":"https://www.oriolhuguet.com/assets/img/oriol-1240.webp","email":"mailto:byoriolhuguet@gmail.com","jobTitle":"Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte","description":"IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.","worksFor":[{"@type":"Organization","name":"Play Balor"},{"@type":"Organization","name":"Recomed"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"Founderz"},{"@type":"CollegeOrUniversity","name":"Euncet Business School"}],"knowsAbout":["IA aplicada al deporte","IA aplicada al marketing deportivo","Marketing deportivo","Transformación digital con IA","Automatización con IA para clubes","Captación de socios"],"knowsLanguage":["es","ca","en"],"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/","https://www.instagram.com/byoriolhuguet/"]},{"@type":"WebSite","@id":"https://www.oriolhuguet.com/#web","url":"https://www.oriolhuguet.com/","name":"Oriol Huguet","inLanguage":"es","publisher":{"@id":"https://www.oriolhuguet.com/#oriol"}},{"@type":"ProfilePage","@id":"https://www.oriolhuguet.com/#page","url":"https://www.oriolhuguet.com/","mainEntity":{"@id":"https://www.oriolhuguet.com/#oriol"},"inLanguage":"es"},{"@type":"FAQPage","@id":"https://www.oriolhuguet.com/#faq","mainEntity":[{"@type":"Question","name":"¿Para quién es?","acceptedAnswer":{"@type":"Answer","text":"Para clubes, federaciones, marcas deportivas, escuelas de negocio y organizadores de eventos. Sobre todo para equipos pequeños."}},{"@type":"Question","name":"¿Qué formatos haces?","acceptedAnswer":{"@type":"Answer","text":"Charla, masterclass, taller práctico y formación para equipo."}},{"@type":"Question","name":"¿Cuánto dura?","acceptedAnswer":{"@type":"Answer","text":"Una charla, entre 45 y 90 minutos. Un taller o una formación, de media jornada a varias sesiones. Lo ajustamos a tu evento."}},{"@type":"Question","name":"¿Presencial u online?","acceptedAnswer":{"@type":"Answer","text":"Las dos. Presencial en Barcelona y donde haga falta; online para cualquier sitio."}},{"@type":"Question","name":"¿Qué necesita el club antes de empezar?","acceptedAnswer":{"@type":"Answer","text":"Saber qué tareas os quitan más tiempo y tener a mano las herramientas que ya usáis. Nada más."}}]}]}</script>
+<link rel="stylesheet" href="/css/newsletter.css" media="print" onload="this.media='all'">
 </head>
-<body class="no-js">
-<div class="loader" aria-hidden="true">
-  <div class="ld-y"></div>
-  <div class="ld-n">
-    <div class="ld-top"><span class="ld-brand"><b>OH</b>Oriol Huguet<em>Sport · AI · Retail</em></span><span class="ld-geo">Barcelona<em>41.39°N 2.17°E</em></span></div>
-    <div class="ld-dial">
-      <svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path class="ld-ticks" d="M116.00 60.00L112.00 60.00M115.69 65.85L113.90 65.67M114.78 71.64L113.02 71.27M113.26 77.30L111.55 76.75M111.16 82.78L109.51 82.05M108.50 88.00L105.03 86.00M105.30 92.92L103.85 91.86M101.62 97.47L100.28 96.27M97.47 101.62L96.27 100.28M92.92 105.30L91.86 103.85M88.00 108.50L86.00 105.03M82.78 111.16L82.05 109.51M77.30 113.26L76.75 111.55M71.64 114.78L71.27 113.02M65.85 115.69L65.67 113.90M60.00 116.00L60.00 112.00M54.15 115.69L54.33 113.90M48.36 114.78L48.73 113.02M42.70 113.26L43.25 111.55M37.22 111.16L37.95 109.51M32.00 108.50L34.00 105.03M27.08 105.30L28.14 103.85M22.53 101.62L23.73 100.28M18.38 97.47L19.72 96.27M14.70 92.92L16.15 91.86M11.50 88.00L14.97 86.00M8.84 82.78L10.49 82.05M6.74 77.30L8.45 76.75M5.22 71.64L6.98 71.27M4.31 65.85L6.10 65.67M4.00 60.00L8.00 60.00M4.31 54.15L6.10 54.33M5.22 48.36L6.98 48.73M6.74 42.70L8.45 43.25M8.84 37.22L10.49 37.95M11.50 32.00L14.97 34.00M14.70 27.08L16.15 28.14M18.38 22.53L19.72 23.73M22.53 18.38L23.73 19.72M27.08 14.70L28.14 16.15M32.00 11.50L34.00 14.97M37.22 8.84L37.95 10.49M42.70 6.74L43.25 8.45M48.36 5.22L48.73 6.98M54.15 4.31L54.33 6.10M60.00 4.00L60.00 8.00M65.85 4.31L65.67 6.10M71.64 5.22L71.27 6.98M77.30 6.74L76.75 8.45M82.78 8.84L82.05 10.49M88.00 11.50L86.00 14.97M92.92 14.70L91.86 16.15M97.47 18.38L96.27 19.72M101.62 22.53L100.28 23.73M105.30 27.08L103.85 28.14M108.50 32.00L105.03 34.00M111.16 37.22L109.51 37.95M113.26 42.70L111.55 43.25M114.78 48.36L113.02 48.73M115.69 54.15L113.90 54.33"/>
-        <circle class="ld-ring" pathLength="1" cx="60" cy="60" r="50"/>
-        <g class="ld-hand"><circle cx="60" cy="10" r="2.6"/></g>
-        <g class="ic" style="--k:0"><rect pathLength="1" x="22" y="38" width="76" height="44" rx="22"/><rect pathLength="1" x="32" y="47" width="56" height="26" rx="13"/><path pathLength="1" d="M60 38v9M60 73v9"/></g><g class="ic" style="--k:1"><circle pathLength="1" cx="60" cy="60" r="28"/><path pathLength="1" d="M60 32v56M32 60h56"/><path pathLength="1" d="M41 40c10 10 10 30 0 40M79 40c-10 10-10 30 0 40"/></g><g class="ic" style="--k:2"><circle pathLength="1" cx="60" cy="60" r="28"/><path pathLength="1" d="M38 42c11 9 11 27 0 36M82 42c-11 9-11 27 0 36"/></g><g class="ic" style="--k:3"><circle pathLength="1" cx="40" cy="70" r="14"/><circle pathLength="1" cx="82" cy="70" r="14"/><path pathLength="1" d="M40 70l13-22h20l9 22M53 48l10 22H40M68 40h9"/></g><g class="ic" style="--k:4"><circle pathLength="1" cx="76" cy="40" r="6"/><path pathLength="1" d="M30 60c7-6 13-6 20 0s13 6 20 0 13-6 20 0"/><path pathLength="1" d="M30 74c7-6 13-6 20 0s13 6 20 0 13-6 20 0"/><path pathLength="1" d="M44 52l14-12 12 10"/></g><g class="ic" style="--k:5"><circle pathLength="1" cx="60" cy="60" r="28"/><path pathLength="1" d="M60 47l12 9-5 14H53l-5-14z"/><path pathLength="1" d="M60 47V32M72 56l14-4M67 70l8 12M53 70l-8 12M48 56l-14-4"/></g>
-        <text class="ld-mono" x="60" y="69" text-anchor="middle">OH</text>
-      </svg>
-      <p class="ld-sport"><span>Atletismo</span><span>Baloncesto</span><span>Tenis</span><span>Ciclismo</span><span>Natación</span><span>Fútbol</span><span>Todos los deportes</span></p>
-    </div>
-    <div class="ld-words"><span>Rendimiento</span><span>Estrategia</span><span>Datos</span><span>Inteligencia artificial</span><span>Marca</span><span>Crecimiento</span><span>Oriol Huguet</span></div>
-    <div class="ld-time"><small>Tiempo</small><span class="ld-clock"><i class="ld-s"></i><i class="ld-cs"></i></span></div>
-    <div class="ld-bar"><span class="ld-pc"></span><i></i><span>Especialista en IA · Marketing deportivo · Digital retail</span><b class="ld-tap">Toca para entrar</b></div>
-  </div>
-</div>
-<div class="progress" aria-hidden="true" data-progress></div>
-<a class="skip" href="#main">Saltar al contenido</a>
-
-<header class="nav">
-  <div class="island">
-    <a class="brand" href="#top"><b>OH</b><span>Oriol Huguet</span></a>
-    <nav aria-label="Principal">
-      <ul class="menu">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#trayectoria">Trayectoria</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#formacion">Formación</a></li>
-        <li><a href="#cv">CV</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/newsletter/">Newsletter</a></li>
-      </ul>
-    </nav>
-    <a class="cta-pill" data-mag href="/reservar/"><i aria-hidden="true"></i><span>Reservar<span class="cta-x"> llamada</span></span></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" data-burger><span></span><span></span><b class="sr">Abrir menú</b></button>
-  </div>
-</header>
-<div class="mmenu" id="mmenu" hidden data-mmenu>
-  <nav aria-label="Menú móvil">
-    <ol>
-      <li><a href="/reservar/"><small>★</small><em>Reservar llamada</em></a></li>
-      <li><a href="#cv"><small>00</small>CV en 30 s</a></li>
-      <li><a href="#sobre-mi"><small>01</small>Sobre mí</a></li>
-      <li><a href="#trayectoria"><small>02</small>Trayectoria</a></li>
-      <li><a href="#servicios"><small>03</small>Servicios</a></li>
-      <li><a href="#formacion"><small>04</small>Formación</a></li>
-      <li><a href="/blog/"><small>05</small><em>Blog</em></a></li>
-      <li><a href="/newsletter/"><small>06</small>Newsletter</a></li>
-      <li><a href="#contacto"><small>07</small>Contacto</a></li>
-    </ol>
-  </nav>
-  <p class="mm-foot"><a href="mailto:byoriolhuguet@gmail.com">byoriolhuguet@gmail.com</a><span>Barcelona · <span data-clock>BCN</span></span></p>
-</div>
-
+<body class="o">
+<a class="o-skip" href="#main">Saltar al contenido</a>
+<header class="o-h"><div class="o-h-in">
+  <a class="o-brand" href="/" aria-label="Oriol Huguet, inicio"><b>OH</b><span>Oriol Huguet</span></a>
+  <nav class="o-menu" aria-label="Principal"><a href="/charlas/">Charlas</a><a href="/servicios/">Servicios</a><a href="/sobre-mi/">Sobre mí</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></nav>
+  <a class="o-btn o-btn--navy o-h-cta" href="/charlas/#reserva">Reserva una charla</a>
+  <details class="o-mm"><summary aria-label="Abrir menú"><span></span></summary>
+    <nav aria-label="Principal (móvil)"><a href="/charlas/">Charlas</a><a href="/servicios/">Servicios</a><a href="/sobre-mi/">Sobre mí</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a><a class="o-btn o-btn--navy" href="/charlas/#reserva">Reserva una charla</a></nav>
+  </details>
+</div></header>
 <main id="main">
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero-grid">
-  <div class="hero-me">
-    <p class="kicker" aria-hidden="true"><span>IA · Marketing deportivo · Digital retail · E-commerce</span><span>Barcelona — <span data-clock>BCN</span></span></p>
-    <h1 class="hn" id="hero-title" data-hn><span class="sr">Oriol Huguet, especialista en IA, marketing deportivo, digital retail y e-commerce</span><span class="ln" aria-hidden="true"><span class="ch" style="--i:0">O</span><span class="ch" style="--i:1">r</span><span class="ch" style="--i:2">i</span><span class="ch" style="--i:3">o</span><span class="ch" style="--i:4">l</span></span><span class="ln" aria-hidden="true"><span class="ch" style="--i:0">H</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">g</span><span class="ch" style="--i:3">u</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">t</span></span></h1>
-    <div class="hero-fig">
-      <picture class="hero-photo" data-photo>
-        <source type="image/avif" srcset="assets/img/oriol-560.avif 560w, assets/img/oriol-860.avif 860w, assets/img/oriol-1240.avif 1240w" sizes="(max-width: 1000px) 80vw, 34vw">
-        <source type="image/webp" srcset="assets/img/oriol-560.webp 560w, assets/img/oriol-860.webp 860w, assets/img/oriol-1240.webp 1240w" sizes="(max-width: 1000px) 80vw, 34vw">
-        <img src="assets/img/oriol-860.webp" width="1240" height="1181" alt="Oriol Huguet, especialista en IA y marketing deportivo, sonriendo con toga negra, camisa blanca y corbata" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="xray" aria-hidden="true" data-xray></div>
-    </div>
-    <p class="hn hn--outline" aria-hidden="true" data-hn><span class="ln"><span class="ch" style="--i:0">O</span><span class="ch" style="--i:1">r</span><span class="ch" style="--i:2">i</span><span class="ch" style="--i:3">o</span><span class="ch" style="--i:4">l</span></span><span class="ln"><span class="ch" style="--i:0">H</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">g</span><span class="ch" style="--i:3">u</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">t</span></span></p>
-    <div class="hero-copy"><p class="tagline">Especialista en <strong>IA y marketing deportivo</strong>, <strong>digital retail y <span style="white-space:nowrap">e-commerce</span></strong>. Ayudo a clubes, atletas y marcas a vender y crecer.</p><a class="btn hero-cv" href="cv/oriol-huguet-cv.pdf" download>CV en PDF <span aria-hidden="true">↓</span></a></div>
-  </div>
-  <div class="hero-cal" aria-labelledby="hero-cal-t">
-    <span class="hc-eyebrow">Agenda abierta · 1 h · Gratis</span>
-    <h2 id="hero-cal-t">Reserva <em>1 hora</em> conmigo</h2>
-    <p class="hc-lead">Consultoría, mentoría o reunión para un puesto de trabajo. Elige el tipo de sesión, el día y la hora.</p>
-    <!-- book-hero:start --><div class="bk-embed" data-cal data-base="https://calendly.com/byoriolhuguet/30min" data-placement="home-hero" id="agenda">
-  <div class="bk-types" role="radiogroup" aria-label="Tipo de sesión"><button type="button" class="bk-type" role="radio" aria-checked="true" data-type="Consultoría" data-key="consultoria"><span aria-hidden="true">💡</span>Consultoría</button><button type="button" class="bk-type" role="radio" aria-checked="false" data-type="Mentoría" data-key="mentoria"><span aria-hidden="true">🧭</span>Mentoría</button><button type="button" class="bk-type" role="radio" aria-checked="false" data-type="Reunión para un puesto" data-key="empleo"><span aria-hidden="true">🤝</span>Reunión para un puesto</button></div>
-  <div class="bk-frame">
-    <div class="bk-skel" aria-hidden="true"><span class="bk-skel-h"></span><span class="bk-skel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bk-skel-t">Cargando el calendario…</span></div>
-    <button type="button" class="bk-show" data-cal-show>Ver horas disponibles</button>
-    <iframe title="Calendario de reservas de Oriol Huguet (Calendly)" data-src="https://calendly.com/byoriolhuguet/30min" allow="payment"></iframe>
-    <noscript><a class="bk-open" href="https://calendly.com/byoriolhuguet/30min?a1=Consultor%C3%ADa&utm_source=oriolhuguet.com&utm_medium=web&utm_campaign=home-hero&utm_content=consultoria">Abrir el calendario de reservas</a></noscript>
-  </div>
-  <p class="bk-note">¿No ves el calendario? <a href="https://calendly.com/byoriolhuguet/30min?a1=Consultor%C3%ADa&utm_source=oriolhuguet.com&utm_medium=web&utm_campaign=home-hero&utm_content=consultoria" data-cal-direct target="_blank" rel="noopener">Ábrelo en Calendly ↗</a></p>
-</div><!-- book-hero:end -->
-  </div>
-  </div>
-</section>
-
-<section class="sec wrap router" aria-labelledby="router-t">
-  <h2 class="router-t" id="router-t">¿Qué te trae <em>por aquí?</em></h2>
-  <ul class="doors">
-    <li class="door rv">
-      <span class="door-k">Headhunters y empresas</span>
-      <h3>Busco talento</h3>
-      <p>Mi perfil en 30 segundos, el CV de una página y una reunión de 1 hora para hablar del puesto.</p>
-      <div class="door-links"><a href="#cv">Ver el perfil resumido</a><a href="cv/oriol-huguet-cv.pdf" download>Descargar el CV en PDF</a><a href="#agenda" data-book="empleo">Reservar una reunión</a></div>
-    </li>
-    <li class="door rv">
-      <span class="door-k">Clubes, marcas y agencias</span>
-      <h3>Quiero una consultoría</h3>
-      <p>IA aplicada, marketing deportivo, digital retail y e-commerce. La primera sesión de 1 hora es gratis.</p>
-      <div class="door-links"><a href="#servicios">Ver cómo te ayudo</a><a href="#agenda" data-book="consultoria">Reservar una consultoría</a></div>
-    </li>
-    <li class="door rv">
-      <span class="door-k">Estudiantes y perfiles que empiezan</span>
-      <h3>Quiero una mentoría</h3>
-      <p>Carrera en marketing deportivo o IA, formación, portfolio y marca personal, de alguien que acaba de recorrer ese camino.</p>
-      <div class="door-links"><a href="#agenda" data-book="mentoria">Reservar una mentoría</a><a href="/newsletter/">Recibir Punto Muerto cada domingo</a><a href="/blog/">Leer el blog</a></div>
-    </li>
-  </ul>
-</section>
-
-<section class="sec wrap quick" id="cv" aria-labelledby="cv-title">
-  <div class="sec-head"><span class="label">00 — En 30 segundos</span><span>Para quien tiene prisa</span></div>
-  <div class="quick-grid">
-    <div class="quick-intro">
-      <h2 class="big rvc" id="cv-title">Lo esencial,<br>en <em>30 segundos</em></h2>
-      <p>Sin adjuntos de varios megas: todo mi perfil cabe en esta pantalla y en un PDF de una página.</p>
-      <div class="quick-actions">
-        <a class="btn btn--accent" data-mag href="cv/oriol-huguet-cv.pdf" download>Descargar CV <small>PDF · 4 KB</small><span aria-hidden="true">↓</span></a>
-        <a class="btn" href="oriol-huguet.vcf" download>Guardar contacto <span aria-hidden="true">+</span></a>
-        <a class="btn" href="cv/">Ver CV en la web <span aria-hidden="true">→</span></a>
-        <button class="btn" type="button" data-share>Compartir perfil <span aria-hidden="true">↗</span></button>
+<section class="o-hero" aria-labelledby="hero-t">
+  <div class="o-hero-in">
+    <div class="o-hero-main">
+      <span class="o-eyebrow" data-rv>IA aplicada al deporte</span>
+      <h1 class="o-hero-name" id="hero-t" data-rv style="--d:80ms"><span>Oriol</span><span>Huguet</span></h1>
+      <div class="o-hero-copy">
+        <p data-rv style="--d:160ms">Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con inteligencia artificial, sin necesidad de equipos enormes.</p>
+        <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="/charlas/#reserva">Reserva una charla <span class="o-arrow" aria-hidden="true">↗</span></a><a class="o-btn o-btn--ghost" href="/contacto/?tipo=club">Hablemos de tu club</a></div>
+        <p class="o-hero-role" data-rv style="--d:320ms"><b>Head of Marketing en Play Balor</b> · Formador y ponente de IA aplicada al deporte</p>
       </div>
     </div>
-    <dl class="facts stg">
-      <div><dt>Perfil</dt><dd>Especialista en IA, marketing deportivo, digital retail y e-commerce</dd></div>
-      <div><dt>Abierto a</dt><dd>Roles en marketing deportivo, digital retail y e-commerce, y proyectos de IA aplicada al deporte</dd></div>
-      <div><dt>Ahora</dt><dd>Director de Account Managers y Client Success en Spread It · Profesor invitado de IA en Founderz</dd></div>
-      <div><dt>Formación</dt><dd>MBA in Sports Management (UB, en curso) · Máster en IA aplicada al deporte</dd></div>
-      <div><dt>Deporte</dt><dd>Del fútbol base (UEFA C) a OneFootball, Terrassa FC y la IBN Battuta Cup</dd></div>
-      <div><dt>Herramientas</dt><dd>IA y prompting, Make, Brevo, CRM, SEO/SEM, Figma</dd></div>
-      <div><dt>Idiomas</dt><dd>Castellano y catalán nativos · Inglés B2 · Francés básico</dd></div>
-      <div><dt>Base</dt><dd>Barcelona · presencial, híbrido o remoto</dd></div>
-      <div class="facts-cta"><dt>Respuesta</dt><dd><a href="https://wa.me/34611416474?text=Hola%20Oriol%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo" target="_blank" rel="noopener">WhatsApp</a><span aria-hidden="true"> · </span><a href="mailto:byoriolhuguet@gmail.com">byoriolhuguet@gmail.com</a><span aria-hidden="true"> · </span><a href="tel:+34611416474">611 41 64 74</a></dd></div>
-    </dl>
+    <figure class="o-hero-photo"><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"><figcaption aria-hidden="true">Ponente de IA en el deporte</figcaption></figure>
   </div>
 </section>
 
-<section class="sec wrap" id="sobre-mi" aria-labelledby="about-title">
-  <div class="sec-head"><h2 class="label" id="about-title">01 — Sobre mí</h2><span>IA · Marketing deportivo · Retail</span></div>
-  <div class="about-grid">
-    <div>
-      <p class="manifesto" data-words>Llevo desde 2019 viviendo el fútbol desde dentro: redactando para <em>OneFootball</em>, entrenando cantera con licencia <em>UEFA C</em> y creando contenido para el <em>Terrassa FC</em>. Hoy uno ese conocimiento del deporte con el <em>digital retail</em>, el <em>e-commerce</em> y la <em>inteligencia artificial</em> para que clubes, atletas y marcas vendan más, comuniquen con autenticidad y midan lo que importa.</p>
-      <p class="about-sub">Graduado en Marketing y Comunicación Digital, cursando el MBA en Dirección de Empresas Deportivas de la Universitat de Barcelona y formado en IA aplicada al deporte y patrocinio deportivo (Johan Cruyff Institute). Entre 2024 y 2026 dirigí el marketing digital de AR Stars Academy, incluida la IBN Battuta Cup de Tánger (2027).</p>
-      <div class="about-links">
-        <a class="btn btn--accent" data-mag href="#contacto">Trabajemos juntos <span aria-hidden="true">→</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/oriol-huguet-digital-retail/" rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="/blog/">Leer el blog <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <figure class="card rv" data-card>
-      <div class="card-in">
-        <div class="card-top" aria-hidden="true"><span class="card-rating">91</span><span class="card-pos">MKT</span><hr><small>BCN</small></div>
-        <picture>
-          <source type="image/avif" srcset="assets/img/oriol-card.avif">
-          <img src="assets/img/oriol-card.webp" width="520" height="683" alt="" loading="lazy" decoding="async">
-        </picture>
-        <p class="card-name" aria-hidden="true">Huguet</p>
-        <dl class="card-stats">
-          <div><dd>94</dd><dt title="Inteligencia artificial">IA</dt></div>
-          <div><dd>92</dd><dt title="Marketing">MKT</dt></div>
-          <div><dd>90</dd><dt title="Contenido">CNT</dt></div>
-          <div><dd>88</dd><dt title="Estrategia">EST</dt></div>
-          <div><dd>89</dd><dt title="Liderazgo">LID</dt></div>
-          <div><dd>86</dd><dt title="Idiomas">IDM</dt></div>
-        </dl>
-      </div>
-      <figcaption>Ficha de jugador · Temporada 26/27</figcaption>
-    </figure>
+<section class="o-proof" aria-label="Pruebas"><div class="o-wrap">
+  <dl class="o-proof-grid"><div data-rv style="--d:0ms"><dt>asistentes en mi masterclass de Founderz</dt><dd class="o-num" data-to="200" data-pre="+">+200</dd></div><div data-rv style="--d:90ms"><dt>clientes captados para la IBN Battuta Cup</dt><dd class="o-num" data-to="100" data-pre="+">+100</dd></div><div data-rv style="--d:180ms"><dt>visualizaciones con contenido para el Terrassa FC</dt><dd class="o-num" data-to="100000" data-pre="+">+100.000</dd></div><div data-rv style="--d:270ms"><dt>proyectos gestionados a la vez</dt><dd class="o-num" data-to="15" data-pre="+">+15</dd></div></dl>
+  <p class="o-names"><span>He trabajado o hablado en</span><b>Founderz</b><b>CE Laietà</b><b>Play Balor</b><b>Recomed</b><b>Terrassa FC</b></p>
+</div></section>
+
+<section class="o-sec" aria-labelledby="prob-t"><div class="o-wrap o-problem-grid">
+  <div class="o-problem-head">
+    <span class="o-eyebrow">El problema</span>
+    <h2 class="o-h2" id="prob-t">Tu club no necesita más herramientas. <em>Necesita criterio.</em></h2>
   </div>
-
-  <ul class="score" style="margin-top:clamp(70px,9vw,140px)" aria-label="Cifras">
-    <li class="rv"><b data-count="7">7</b><span>temporadas trabajando dentro del fútbol</span></li>
-    <li class="rv"><b data-count="5">5</b><span>programas de formación en deporte, IA y marketing</span></li>
-    <li class="rv"><b data-count="4">4</b><span>idiomas: castellano, catalán, inglés y francés</span></li>
-    <li class="rv"><b data-count="2027">2027</b><span>IBN Battuta Cup de Tánger: dirigí su marketing</span></li>
-  </ul>
-</section>
-
-<section class="sec wrap light" id="trayectoria" aria-labelledby="career-title">
-  <div class="sec-head"><span class="label">02 — Trayectoria</span><span>2019 → hoy</span></div>
-  <h2 class="big career-title rvc" id="career-title">Mi <em>alineación</em><br>profesional</h2>
-  <ol class="jobs stg" data-jobs>
-    <li class="job" data-logo="assets/img/logos/founderz.webp" data-mono="Founderz">
-      <span class="job-yr">2026 — <span class="now">HOY</span></span>
-      <div><h3>Guest Lecturer · IA</h3><span class="job-co">Founderz</span></div>
-      <p class="job-desc">Masterclass «La IA en la gestión deportiva».</p>
-      <img class="job-logo" src="assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async">
-      <span class="job-arrow" aria-hidden="true">→</span>
-    </li>
-    <li class="job" data-logo="assets/img/logos/spreadit.webp" data-mono="Spread It">
-      <span class="job-yr">2025 — <span class="now">HOY</span></span>
-      <div><h3>Director de Account Managers y Client Success Manager</h3><span class="job-co">Spread It · Growth Partners</span></div>
-      <p class="job-desc">Dirijo el equipo de account managers y el éxito de cliente de la cartera de la agencia, con marcas como Forty Love, Ron Cihuatán y Café El Salvador. Promocionado desde Project Manager.</p>
-      <img class="job-logo" src="assets/img/logos/spreadit.webp" width="183" height="200" alt="" loading="lazy" decoding="async">
-      <span class="job-arrow" aria-hidden="true">→</span>
-    </li>
-    <li class="job" data-logo="assets/img/logos/cobaltax.webp" data-mono="Cobaltax">
-      <span class="job-yr">2025 — 2026</span>
-      <div><h3>Marketing Digital y E-commerce</h3><span class="job-co">Cobaltax</span></div>
-      <p class="job-desc">Transformación digital y e-commerce de la compañía.</p>
-      <img class="job-logo" src="assets/img/logos/cobaltax.webp" width="443" height="200" alt="" loading="lazy" decoding="async">
-      <span class="job-arrow" aria-hidden="true">→</span>
-    </li>
-    <li class="job" data-logo="assets/img/logos/ar-stars-academy.webp" data-mono="AR Stars">
-      <span class="job-yr">2024 — 2026</span>
-      <div><h3>Director de Marketing Digital</h3><span class="job-co">AR Stars Academy</span></div>
-      <p class="job-desc">Dirigí la estrategia de marketing digital de la IBN Battuta Cup, que se disputará en Tánger en 2027.</p>
-      <img class="job-logo" src="assets/img/logos/ar-stars-academy.webp" width="199" height="200" alt="" loading="lazy" decoding="async">
-      <span class="job-arrow" aria-hidden="true">→</span>
-    </li>
-    <li class="job" data-logo="assets/img/logos/terrassa-fc.webp" data-mono="Terrassa FC">
-      <span class="job-yr">2024 — 2025</span>
-      <div><h3>Social Media y Creador de Contenido</h3><span class="job-co">Terrassa FC</span></div>
-      <p class="job-desc">Creación de contenido para las redes del club.</p>
-      <img class="job-logo" src="assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="" loading="lazy" decoding="async">
-      <span class="job-arrow" aria-hidden="true">→</span>
-    </li>
-    <li class="job" data-logo="assets/img/logos/lleida.webp" data-mono="Lleida">
-      <span class="job-yr">2020 — 2025</span>
-      <div><h3>Entrenador de fútbol formativo</h3><span class="job-co">Jabac i Terrassa · Lleida Esportiu</span></div>
-      <p class="job-desc">Entrenador de cantera en diferentes clubes y escuelas. Licencia UEFA C.</p>
-      <img class="job-logo" src="assets/img/logos/lleida.webp" width="169" height="200" alt="" loading="lazy" decoding="async">
-      <span class="job-arrow" aria-hidden="true">→</span>
-    </li>
-    <li class="job" data-logo="assets/img/logos/onefootball.webp" data-mono="OneFootball">
-      <span class="job-yr">2019 — 2022</span>
-      <div><h3>Redactor web</h3><span class="job-co">Diario UF (OneFootball)</span></div>
-      <p class="job-desc">Fútbol nacional e internacional en la web y la app de OneFootball.</p>
-      <img class="job-logo" src="assets/img/logos/onefootball.webp" width="229" height="200" alt="" loading="lazy" decoding="async">
-      <span class="job-arrow" aria-hidden="true">→</span>
-    </li>
-  </ol>
-
-  <div class="wall-head">
-    <h3>Escudos que<br>he <em>defendido</em></h3>
-    <p>Clubes, agencias, proyectos y escuelas con los que he saltado al campo.</p>
+  <div>
+    <ul class="o-problem-list"><li><small>01</small><span>Equipos pequeños que hacen de todo.</span></li><li><small>02</small><span>Tareas repetitivas que se comen la semana.</span></li><li><small>03</small><span>Socios y escuelas que llenar cada temporada.</span></li><li><small>04</small><span>Contenido constante con pocos recursos.</span></li></ul>
+    <p class="o-problem-end" data-rv>La IA no sustituye a tu equipo. Le quita trabajo que no aporta y le deja tiempo para lo que sí.</p>
   </div>
-  <ul class="wall stg" aria-label="Organizaciones con las que he trabajado y donde he estudiado">
-    <li><figure class="club"><img src="assets/img/logos/spreadit.webp" width="183" height="200" alt="" loading="lazy" decoding="async"><figcaption>Spread It</figcaption></figure></li>
-    <li><figure class="club"><img src="assets/img/logos/terrassa-fc.webp" width="174" height="200" alt="" loading="lazy" decoding="async"><figcaption>Terrassa FC</figcaption></figure></li>
-    <li><figure class="club"><img src="assets/img/logos/lleida.webp" width="169" height="200" alt="" loading="lazy" decoding="async"><figcaption>Lleida</figcaption></figure></li>
-    <li><figure class="club"><img src="assets/img/logos/ar-stars-academy.webp" width="199" height="200" alt="" loading="lazy" decoding="async"><figcaption>AR Stars Academy</figcaption></figure></li>
-    <li><figure class="club club--wide"><img src="assets/img/logos/founderz.webp" width="643" height="120" alt="" loading="lazy" decoding="async"><figcaption>Founderz</figcaption></figure></li>
-    <li><figure class="club club--wide"><img src="assets/img/logos/cobaltax.webp" width="443" height="200" alt="" loading="lazy" decoding="async"><figcaption>Cobaltax</figcaption></figure></li>
-    <li><figure class="club"><img src="assets/img/logos/onefootball.webp" width="229" height="200" alt="" loading="lazy" decoding="async"><figcaption>OneFootball</figcaption></figure></li>
-    <li><figure class="club"><img src="assets/img/logos/ub.webp" width="127" height="200" alt="" loading="lazy" decoding="async"><figcaption>UB</figcaption></figure></li>
-    <li><figure class="club club--wide"><img src="assets/img/logos/cruyff-institute.webp" width="218" height="200" alt="" loading="lazy" decoding="async"><figcaption>Cruyff Institute</figcaption></figure></li>
-    <li><figure class="club club--wide"><img src="assets/img/logos/universidad-europea.webp" width="428" height="120" alt="" loading="lazy" decoding="async"><figcaption>U. Europea</figcaption></figure></li>
-    <li><figure class="club club--wide"><img src="assets/img/logos/euncet.webp" width="488" height="200" alt="" loading="lazy" decoding="async"><figcaption>Euncet</figcaption></figure></li>
-    <li><figure class="club club--soon">Próximo<br>fichaje</figure></li>
-  </ul>
-</section>
+</div></section>
 
-<section class="sec wrap hs" id="servicios" aria-labelledby="svc-title" data-hs>
-  <div class="hs-pin">
-  <svg class="pitch" data-pitch viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#f1efe8" stroke-width="2"><rect pathLength="1" x="40" y="40" width="1120" height="720"/><line pathLength="1" x1="600" y1="40" x2="600" y2="760"/><circle pathLength="1" cx="600" cy="400" r="100"/><rect pathLength="1" x="40" y="220" width="170" height="360"/><rect pathLength="1" x="990" y="220" width="170" height="360"/><rect pathLength="1" x="40" y="320" width="60" height="160"/><rect pathLength="1" x="1100" y="320" width="60" height="160"/><path pathLength="1" d="M210 330a90 90 0 0 1 0 140M990 330a90 90 0 0 0 0 140"/></svg>
-  <div class="sec-head"><span class="label">03 — Servicios</span><span>IA · Marketing deportivo · E-commerce</span></div>
-  <h2 class="big rvc" id="svc-title" style="margin-bottom:clamp(40px,6vw,80px)">Cómo te<br>ayudo a <em>crecer</em></h2>
-  <ul class="services">
-    <li class="svc"><span class="svc-n" aria-hidden="true">01</span><h3>Digital retail y <span style="white-space:nowrap">e-commerce</span></h3><p>Estrategia de tienda online y canal digital para marcas y clubes: catálogo, experiencia de compra y conversión.</p><ul><li>E-commerce</li><li>Retail</li><li>CRO</li></ul></li>
-    <li class="svc"><span class="svc-n" aria-hidden="true">02</span><h3>Shopper marketing con IA</h3><p>Uso la inteligencia artificial para entender al aficionado que compra y activarlo en el momento justo. También lo enseño en Founderz.</p><ul><li>IA</li><li>Prompting</li><li>Datos</li></ul></li>
-    <li class="svc"><span class="svc-n" aria-hidden="true">03</span><h3>Growth y marketing deportivo</h3><p>Branding, contenido y campañas que conectan con la afición y generan resultados medibles.</p><ul><li>Branding</li><li>SEO</li><li>SEM</li><li>Content</li></ul></li>
-    <li class="svc"><span class="svc-n" aria-hidden="true">04</span><h3>Automatización y proyectos</h3><p>Flujos que ahorran horas: CRM, email y procesos conectados, con gestión de proyectos de principio a fin.</p><ul><li>Make</li><li>Brevo</li><li>CRM</li></ul></li>
-    <li class="svc svc--cta"><a href="#contacto"><span class="svc-n" aria-hidden="true">→</span><h3>¿Empezamos tu próximo proyecto?</h3><p>Cuéntame qué necesitas y lo vemos juntos.</p></a></li>
-  </ul>
-  <div class="hs-meter" aria-hidden="true"><span class="hs-count"><b data-hs-n>01</b> / 05</span><i><b data-hs-bar></b></i><span>Desliza</span></div>
+<section class="o-sec" style="padding-top:0" aria-labelledby="serv-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Servicios</span><h2 class="o-h2" id="serv-t" data-rv>Cómo puedo ayudarte</h2></div>
+  <ol class="o-stack"><li style="--i:0"><article class="o-card o-card--a">
+  <div><h3>Charlas y formaciones</h3><p>Para clubes, federaciones, escuelas de negocio y eventos. De la masterclass a la formación de equipo, con casos reales del deporte.</p><a class="o-more" href="/charlas/">Ver charlas</a></div><span class="o-card-n" aria-hidden="true">01</span>
+</article></li><li style="--i:1"><article class="o-card o-card--b">
+  <div><h3>Sesiones prácticas para clubes</h3><p>Trabajamos con tus datos y tus tareas de verdad. Sales con flujos montados, no con una lista de herramientas.</p><a class="o-more" href="/servicios/">Ver sesiones</a></div><span class="o-card-n" aria-hidden="true">02</span>
+</article></li><li style="--i:2"><article class="o-card o-card--c">
+  <div><h3>IA aplicada al marketing deportivo</h3><p>Captación de socios, contenido, CRM y seguimiento comercial con IA, pensado para equipos pequeños.</p><a class="o-more" href="/servicios/">Ver servicios</a></div><span class="o-card-n" aria-hidden="true">03</span>
+</article></li></ol>
+</div></section>
+
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="path-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Trayectoria</span><h2 class="o-h2" id="path-t" data-rv>Del banquillo <em>a la IA</em></h2></div>
+  <ol class="o-path"><li class="is-now" data-rv><span class="n">01</span><h3>Play Balor</h3><p><b>Head of Marketing</b>Estrategia de marca, contenido, comunidad y procesos con IA desde cero.</p><time>Dic 2026 – hoy</time></li><li class="is-now" data-rv><span class="n">02</span><h3>Recomed</h3><p><b>Business Development Specialist</b>Relación con clubes y automatizaciones con IA, con Claude y HubSpot.</p><time>Dic 2026 – hoy</time></li><li class="is-now" data-rv><span class="n">03</span><h3>Founderz y CE Laietà</h3><p><b>Profesor invitado y ponente</b>Masterclass «La IA en la gestión deportiva» ante más de 200 asistentes. Charla presencial en el CE Laietà.</p><time>2026</time></li><li data-rv><span class="n">04</span><h3>Terrassa FC</h3><p><b>Social media y creador de contenido</b>Contenido para redes que superó las 100.000 visualizaciones.</p><time>2024 – 2025</time></li><li data-rv><span class="n">05</span><h3>OneFootball</h3><p><b>Redactor</b>100 artículos y más de 50.000 visitas.</p><time>2019 – 2022</time></li></ol>
+  <p style="margin-top:32px"><a class="o-more" href="/sobre-mi/">Mi historia completa</a></p>
+</div></section>
+
+<section class="o-sec" aria-labelledby="proj-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Proyectos</span><h2 class="o-h2" id="proj-t" data-rv>Proyectos</h2></div>
+  <div class="o-projects">
+    <article class="o-project o-project--dark" data-rv><span class="tag">Recomed</span><div><h3>Automatización comercial con Claude y HubSpot</h3><p>Seguimiento de clubes y tareas comerciales automatizadas.</p></div></article>
+    <article class="o-project" data-rv style="--d:90ms"><span class="tag">Play Balor</span><div><h3>Lanzamiento de Balor</h3><p>Marca, contenido y comunidad desde cero como Head of Marketing.</p></div></article>
+    <article class="o-project" data-rv><span class="tag">Founderz</span><div><span class="o-project-big" style="color:var(--o-navy)">+200</span><h3 style="margin-top:14px">Masterclass «La IA en la gestión deportiva»</h3><p>Como profesor invitado, ante más de 200 asistentes.</p></div></article>
+    <article class="o-project o-project--dark" data-rv style="--d:90ms"><span class="tag">CE Laietà</span><div><h3>Charla en el CE Laietà</h3><p>IA aplicada al día a día de un club. Presencial, diciembre de 2026.</p></div></article>
   </div>
-</section>
+</div></section>
 
-<section class="sec wrap light" id="formacion" aria-labelledby="edu-title">
-  <div class="sec-head"><span class="label">04 — Formación</span><span>Entrenamiento continuo</span></div>
-  <h2 class="big rvc" id="edu-title" style="margin-bottom:clamp(40px,6vw,80px)">Pretemporada<br><em>permanente</em></h2>
-  <div class="edu-grid">
-    <ol class="edu stg">
-      <li><time>2026 — 27</time><div><h3>Máster en Dirección de Empresas Deportivas (MBA in Sports Management)</h3><p>Universitat de Barcelona</p></div><img class="edu-logo" src="assets/img/logos/ub.webp" width="127" height="200" alt="Universitat de Barcelona" loading="lazy" decoding="async"></li>
-      <li><time>2026</time><div><h3>Máster en Inteligencia Artificial Aplicada al Deporte</h3><p>Founderz</p></div><img class="edu-logo" src="assets/img/logos/founderz.webp" width="643" height="120" alt="Founderz" loading="lazy" decoding="async"></li>
-      <li><time>2026</time><div><h3>Estrategias Eficaces en el Marketing Deportivo</h3><p>Universidad Europea</p></div><img class="edu-logo" src="assets/img/logos/universidad-europea.webp" width="428" height="120" alt="Universidad Europea" loading="lazy" decoding="async"></li>
-      <li><time>2026</time><div><h3>Curso en Patrocinio Deportivo</h3><p>Universitat Autònoma de Barcelona · Johan Cruyff Institute</p></div><img class="edu-logo" src="assets/img/logos/cruyff-institute.webp" width="218" height="200" alt="Johan Cruyff Institute" loading="lazy" decoding="async"></li>
-      <li><time>2022 — 26</time><div><h3>Grado en Marketing y Comunicación Digital</h3><p>Euncet Business School</p></div><img class="edu-logo" src="assets/img/logos/euncet.webp" width="488" height="200" alt="Euncet Business School" loading="lazy" decoding="async"></li>
-    </ol>
-    <div class="side">
-      <div>
-        <h3>Herramientas y habilidades</h3>
-        <ul class="chips stg"><li>Account management</li><li>Client success</li><li>Digital retail</li><li>E-commerce</li><li>Shopper marketing</li><li>IA y prompting</li><li>Make</li><li>Figma</li><li>Canva</li><li>WordPress</li><li>Brevo</li><li>CRM</li><li>SEO</li><li>SEM</li><li>Content Marketing</li><li>Branding</li><li>Project Management</li><li>Estrategia</li><li>Liderazgo</li><li>Creatividad</li><li>Trabajo en equipo</li></ul>
-      </div>
-      <div>
-        <h3>Certificaciones</h3>
-        <ul class="certs stg">
-          <li><span>Licencia UEFA C<small>Real Federación Española de Fútbol</small></span></li>
-          <li><span>IA Responsable y Prompt Engineering<small>Founderz + Microsoft</small></span></li>
-          <li><span>First Certificate in English (B2)<small>Cambridge</small></span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Idiomas</h3>
-        <ul class="langs stg">
-          <li style="--l:100%">Castellano <span>Nativo</span></li>
-          <li style="--l:100%">Catalán <span>Nativo</span></li>
-          <li style="--l:72%">Inglés <span>B2 · Cambridge</span></li>
-          <li style="--l:28%">Francés <span>Básico</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="o-sec" style="padding-top:0" aria-labelledby="blog-t"><div class="o-wrap">
+  <div class="o-sec-head" style="grid-template-columns:1fr auto;align-items:end"><div style="display:grid;gap:18px"><span class="o-eyebrow">Blog</span><h2 class="o-h2" id="blog-t" data-rv>Artículos recientes</h2></div><a class="o-more" href="/blog/">Todos los artículos</a></div>
+  <div class="o-posts"><!-- blog:start --><a class="o-post" href="/blog/ia-marketing-deportivo-guia-clubes/" data-rv style="--d:0ms"><span>IA en deporte</span><h3>Inteligencia artificial en el marketing deportivo para clubes</h3><p>Dónde aporta la IA al marketing de un club, cómo empezar en 90 días sin romper nada y qué tareas conviene dejar siempre en manos humanas.</p><small>14 de octubre de 2026 · 6 min</small></a><a class="o-post" href="/blog/ia-contenido-redes-sociales-club-futbol/" data-rv style="--d:90ms"><span>Clubes</span><h3>IA para redes sociales de un club: flujo para el día de partido</h3><p>Un flujo de trabajo real para el contenido de un día de partido con IA, desde la planificación hasta la revisión final, sin perder la voz del club.</p><small>10 de octubre de 2026 · 6 min</small></a><a class="o-post" href="/blog/digital-retail-deporte-clubes-venta-online/" data-rv style="--d:180ms"><span>Captación de socios</span><h3>Digital retail en el deporte: guía para clubes y marcas</h3><p>Tienda del estadio, web, marketplaces y día de partido. Cómo conectar todos los puntos de venta de un club o marca deportiva y qué medir.</p><small>6 de octubre de 2026 · 6 min</small></a><!-- blog:end --></div>
+</div></section>
 
-<section class="sec wrap light" id="blog" aria-labelledby="blog-title">
-  <div class="sec-head"><span class="label">05 — Blog</span><span>Ideas desde el banquillo</span></div>
-  <div class="blog-head"><h2 class="big rvc" id="blog-title">Últimos<br><em>artículos</em></h2><a class="btn btn--ink" data-mag href="/blog/">Ver todos los artículos <span aria-hidden="true">→</span></a></div>
-  <div class="cards stg"><!-- blog:start --><a class="pcard rv" href="/blog/ia-marketing-deportivo-guia-clubes/" data-cat="IA"><div class="cover c-ia" aria-hidden="true"><span>IA</span><b>01</b></div><div class="pbody"><h3>Inteligencia artificial en el marketing deportivo para clubes</h3><p>Dónde aporta la IA al marketing de un club, cómo empezar en 90 días sin romper nada y qué tareas conviene dejar siempre en manos humanas.</p><small>14 de octubre de 2026 · 6 min</small></div></a><a class="pcard rv" href="/blog/ia-contenido-redes-sociales-club-futbol/" data-cat="IA"><div class="cover c-ia" aria-hidden="true"><span>IA</span><b>02</b></div><div class="pbody"><h3>IA para redes sociales de un club: flujo para el día de partido</h3><p>Un flujo de trabajo real para el contenido de un día de partido con IA, desde la planificación hasta la revisión final, sin perder la voz del club.</p><small>10 de octubre de 2026 · 6 min</small></div></a><a class="pcard rv" href="/blog/digital-retail-deporte-clubes-venta-online/" data-cat="Digital retail"><div class="cover c-dr" aria-hidden="true"><span>Digital retail</span><b>03</b></div><div class="pbody"><h3>Digital retail en el deporte: guía para clubes y marcas</h3><p>Tienda del estadio, web, marketplaces y día de partido. Cómo conectar todos los puntos de venta de un club o marca deportiva y qué medir.</p><small>6 de octubre de 2026 · 6 min</small></div></a><!-- blog:end --></div>
-</section>
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="faq-t"><div class="o-wrap o-faq-grid">
+  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Preguntas frecuentes</span><h2 class="o-h2" id="faq-t" data-rv>Antes de hablar</h2></div>
+  <div class="o-faq"><details><summary>¿Para quién es?</summary><p>Para clubes, federaciones, marcas deportivas, escuelas de negocio y organizadores de eventos. Sobre todo para equipos pequeños.</p></details><details><summary>¿Qué formatos haces?</summary><p>Charla, masterclass, taller práctico y formación para equipo.</p></details><details><summary>¿Cuánto dura?</summary><p>Una charla, entre 45 y 90 minutos. Un taller o una formación, de media jornada a varias sesiones. Lo ajustamos a tu evento.</p></details><details><summary>¿Presencial u online?</summary><p>Las dos. Presencial en Barcelona y donde haga falta; online para cualquier sitio.</p></details><details><summary>¿Qué necesita el club antes de empezar?</summary><p>Saber qué tareas os quitan más tiempo y tener a mano las herramientas que ya usáis. Nada más.</p></details></div>
+</div></section>
 
-<section class="sec wrap" id="preguntas" aria-labelledby="faq-title">
-  <div class="sec-head"><span class="label">06 — Preguntas</span><span>Lo que más me preguntan</span></div>
-  <div class="faq-grid">
-  <h2 class="big rvc" id="faq-title">Preguntas<br><em>frecuentes</em></h2>
-  <div class="faq">
-    <details class="faq-i rv"><summary><h3>¿Qué hace un especialista en IA y marketing deportivo?</h3><i aria-hidden="true"></i></summary><p>Une el conocimiento del deporte con la inteligencia artificial para que clubes, atletas y marcas comuniquen mejor, automaticen tareas repetitivas y tomen decisiones con datos. En mi caso, combino marketing digital, contenido, automatización y formación en IA.</p></details>
-    <details class="faq-i rv"><summary><h3>¿Cómo puede la inteligencia artificial ayudar a un club o a una marca deportiva?</h3><i aria-hidden="true"></i></summary><p>Con contenido más rápido y personalizado, análisis del aficionado y del comprador, automatización de CRM y email, y asistentes que ahorran horas al equipo. Lo enseño en la masterclass «La IA en la gestión deportiva» de Founderz.</p></details>
-    <details class="faq-i rv"><summary><h3>¿Trabajas en digital retail y e-commerce para marcas deportivas?</h3><i aria-hidden="true"></i></summary><p>Sí. Diseño la estrategia de tienda online y canal digital: catálogo, experiencia de compra, shopper marketing y conversión, apoyándome en IA para entender y activar al cliente.</p></details>
-    <details class="faq-i rv"><summary><h3>¿Dónde trabajas y cómo puedo contactarte?</h3><i aria-hidden="true"></i></summary><p>Trabajo desde Barcelona y en remoto, en castellano, catalán e inglés. Escríbeme a byoriolhuguet@gmail.com o llámame al 611 41 64 74.</p></details>
-  </div>
-</div>
-</section>
-
-<section class="sec wrap nl-home" id="newsletter" aria-labelledby="nl-home-t">
-  <div class="nl-home-card rv">
-    <div class="nl-home-txt">
-      <span class="nl-home-tag">Newsletter · Cada domingo 17:00</span>
-      <h2 class="big" id="nl-home-t">Punto <em>Muerto</em></h2>
-      <p>La inteligencia artificial está cambiando el deporte. Cada domingo te cuento cómo, en 5 minutos.</p>
-      <a class="nl-home-more" href="/newsletter/">Qué incluye cada envío <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="nl-home-form"><!-- nl-form:start -->
+<section class="o-end o-sec" aria-labelledby="end-t"><div class="o-wrap">
+  <span class="o-eyebrow" style="color:#c3cce3">Contacto</span>
+  <h2 id="end-t" data-rv>Hablemos</h2>
+  <p data-rv style="--d:80ms">Para charlas, formaciones o aplicar IA en tu club o marca deportiva.</p>
+  <div class="o-btns" data-rv style="--d:160ms"><a class="o-btn o-btn--yellow" href="/charlas/#reserva">Reserva una charla <span class="o-arrow" aria-hidden="true">↗</span></a><a class="o-btn o-btn--line-light" href="/contacto/?tipo=club">Hablemos de tu club</a></div>
+  <p class="o-end-links"><a class="o-link" href="https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/" target="_blank" rel="noopener">LinkedIn</a><a class="o-link" href="https://www.instagram.com/byoriolhuguet/" target="_blank" rel="noopener">Instagram @byoriolhuguet</a><a class="o-link" href="/newsletter/">Newsletter Punto Muerto</a></p>
+</div></section>
+</main>
+<section class="o-nl" aria-labelledby="nl-t"><div class="o-wrap o-nl-in">
+  <div><span class="o-eyebrow" style="color:#c3cce3">Newsletter</span><h2 id="nl-t" style="margin-top:16px">Punto Muerto: la IA del deporte en <em>5 minutos</em></h2><p>Cada domingo a las 17:00, ideas prácticas de IA aplicada al deporte. Gratis.</p></div>
+  <div class="nl-home-form"><!-- nl-form:start -->
 <form class="nl-form" data-nl-form data-source="home" action="/api/subscribe" method="post" novalidate>
   <div class="nl-fields">
     <p class="nl-field"><label for="nl-name-home">Nombre</label><input id="nl-name-home" name="first_name" type="text" autocomplete="given-name" maxlength="60" required placeholder="Tu nombre"></p>
@@ -1119,68 +426,19 @@ section.sec.light .cover{background:var(--bg)!important}
   <button class="nl-btn" type="submit"><span class="nl-btn-t">Quiero recibirla</span><span class="nl-btn-i" aria-hidden="true">→</span></button>
   <p class="nl-msg" role="status" aria-live="polite"></p>
 </form>
-<!-- nl-form:end --><p class="nl-home-micro">Gratis. Sin spam. Te das de baja con un clic.</p></div>
+<!-- nl-form:end --></div>
+</div></section>
+<footer class="o-foot"><div class="o-wrap">
+  <div class="o-foot-in">
+    <div><a class="o-brand" href="/"><b>OH</b><span>Oriol Huguet</span></a><p>IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños.</p></div>
+    <div><h2>Trabajo</h2><ul><li><a href="/charlas/">Charlas y formaciones</a></li><li><a href="/servicios/">Servicios para clubes</a></li><li><a href="/reservar/">Reservar una llamada</a></li></ul></div>
+    <div><h2>Sobre mí</h2><ul><li><a href="/sobre-mi/">Mi historia</a></li><li><a href="/cv/">CV</a></li><li><a href="/blog/">Blog</a></li><li><a href="/newsletter/">Newsletter Punto Muerto</a></li></ul></div>
+    <div><h2>Contacto</h2><ul><li><a href="/contacto/">Escríbeme</a></li><li><a href="https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/byoriolhuguet/" target="_blank" rel="noopener">Instagram @byoriolhuguet</a></li><li><a href="mailto:byoriolhuguet@gmail.com">byoriolhuguet@gmail.com</a></li></ul></div>
   </div>
-</section>
-
-<section class="sec wrap book-home" id="reservar" aria-labelledby="book-home-t">
-  <div class="sec-head"><span class="label">08 — Reserva</span><span>Gratis · Videollamada</span></div>
-  <div class="book-home-head">
-    <h2 class="big" id="book-home-t">Reserva <em>1 hora</em><br>conmigo</h2>
-    <p>Consultorías, mentorías y reuniones para puestos de trabajo. Elige el tipo de sesión y escoge día y hora en el calendario de arriba.</p>
-  </div>
-  <!-- book-end:start --><ul class="bk-cards"><li><a class="bk-card" href="https://calendly.com/byoriolhuguet/30min?a1=Consultor%C3%ADa&utm_source=oriolhuguet.com&utm_medium=web&utm_campaign=home-final&utm_content=consultoria" data-book="consultoria">
-  <span class="bk-top"><span class="bk-emo" aria-hidden="true">💡</span><span class="bk-meta">1 h · Gratis</span></span>
-  <span class="bk-title">Consultoría</span>
-  <span class="bk-who">Clubes, marcas y agencias</span>
-  <span class="bk-desc">IA aplicada, marketing deportivo, digital retail o e-commerce. Revisamos tu caso y te llevas los siguientes pasos.</span>
-  <span class="bk-cta">Reservar hora <span class="bk-arrow" aria-hidden="true">→</span></span>
-</a></li><li><a class="bk-card" href="https://calendly.com/byoriolhuguet/30min?a1=Mentor%C3%ADa&utm_source=oriolhuguet.com&utm_medium=web&utm_campaign=home-final&utm_content=mentoria" data-book="mentoria">
-  <span class="bk-top"><span class="bk-emo" aria-hidden="true">🧭</span><span class="bk-meta">1 h · Gratis</span></span>
-  <span class="bk-title">Mentoría</span>
-  <span class="bk-who">Estudiantes y perfiles que empiezan</span>
-  <span class="bk-desc">Carrera en marketing deportivo o IA, formación, portfolio y marca personal. Te cuento lo que me habría ahorrado tiempo.</span>
-  <span class="bk-cta">Reservar hora <span class="bk-arrow" aria-hidden="true">→</span></span>
-</a></li><li><a class="bk-card" href="https://calendly.com/byoriolhuguet/30min?a1=Reuni%C3%B3n%20para%20un%20puesto&utm_source=oriolhuguet.com&utm_medium=web&utm_campaign=home-final&utm_content=empleo" data-book="empleo">
-  <span class="bk-top"><span class="bk-emo" aria-hidden="true">🤝</span><span class="bk-meta">1 h · Gratis</span></span>
-  <span class="bk-title">Reunión para un puesto</span>
-  <span class="bk-who">Empresas y reclutadores</span>
-  <span class="bk-desc">¿Tienes un puesto en el que encajo? Hablamos del rol, del equipo y de cómo puedo aportar desde el primer día.</span>
-  <span class="bk-cta">Reservar hora <span class="bk-arrow" aria-hidden="true">→</span></span>
-</a></li></ul><!-- book-end:end -->
-</section>
-
-<section class="contact wrap" id="contacto" aria-labelledby="contact-title">
-  <div class="sec-head"><span class="label">07 — Contacto</span><span>Barcelona · Remoto</span></div>
-  <h2 class="contact-big rv" id="contact-title"><span>¿Jugamos</span><span><em>juntos?</em></span></h2>
-  <div class="contact-row">
-    <div>
-      <a class="mail" href="mailto:byoriolhuguet@gmail.com">byoriolhuguet@gmail.com <span aria-hidden="true">↗</span></a><br>
-      <button class="copy" type="button" data-copy="byoriolhuguet@gmail.com" hidden>Copiar email</button>
-    </div>
-    <address class="contact-list">
-      <a href="tel:+34611416474">Teléfono <span>611 41 64 74</span></a>
-      <a href="https://www.linkedin.com/in/oriol-huguet-digital-retail/" rel="me noopener" target="_blank">LinkedIn <span>/oriol-huguet ↗</span></a>
-      <p>Ubicación <span>Barcelona, España</span></p>
-    </address>
-  </div>
-  <p class="giant rv" aria-hidden="true"><span style="--i:0">O</span><span style="--i:1">r</span><span style="--i:2">i</span><span style="--i:3">o</span><span style="--i:4">l</span><span class="sp"></span><span style="--i:5">H</span><span style="--i:6">u</span><span style="--i:7">g</span><span style="--i:8">u</span><span style="--i:9">e</span><span style="--i:10">t</span></p>
-  <footer class="foot">
-    <span>© 2026 Oriol Huguet</span>
-    <span>Digital Retail × IA × Sports · <span data-clock>Barcelona</span></span>
-    <a href="/blog/">Blog</a>
-    <a href="/newsletter/">Newsletter</a>
-    <a href="/privacidad/">Privacidad</a>
-    <a href="#top">Volver arriba ↑</a>
-  </footer>
-</section>
-</main>
-
-<a class="wa" href="https://wa.me/34611416474?text=Hola%20Oriol%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.6 28.4l6.3-1.6A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.9 9.6c.4-.4 1-.4 1.3.1l1.4 2c.3.4.2.9-.1 1.2l-.8.8c.6 1.4 1.8 2.6 3.2 3.2l.8-.8c.3-.3.8-.4 1.2-.1l2 1.4c.5.3.5.9.1 1.3l-1 1c-.8.8-2 1-3 .5-2.6-1.2-4.7-3.3-5.9-5.9-.5-1-.3-2.2.5-3z" fill="currentColor"/></svg><span>¿Hablamos por WhatsApp?</span></a>
-<div class="follow" aria-hidden="true" data-follow></div>
-<div class="cursor" aria-hidden="true" data-cursor></div>
-<script src="js/main.js" defer></script>
-<script src="/js/booking.js" defer></script>
+  <div class="o-foot-bottom"><span>© 2026 Oriol Huguet · Barcelona</span><a href="/privacidad/">Privacidad</a></div>
+</div></footer>
+<a class="o-wa" href="https://wa.me/34611416474?text=Hola%20Oriol%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.6 28.4l6.3-1.6A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.9 9.6c.4-.4 1-.4 1.3.1l1.4 2c.3.4.2.9-.1 1.2l-.8.8c.6 1.4 1.8 2.6 3.2 3.2l.8-.8c.3-.3.8-.4 1.2-.1l2 1.4c.5.3.5.9.1 1.3l-1 1c-.8.8-2 1-3 .5-2.6-1.2-4.7-3.3-5.9-5.9-.5-1-.3-2.2.5-3z" fill="currentColor"/></svg></a>
+<script src="/js/site.js" defer></script>
 <!-- nl-popup:start -->
 <template id="nl-popup-tpl"><div class="nl-pop" hidden>
   <div class="nl-pop-bg"></div>

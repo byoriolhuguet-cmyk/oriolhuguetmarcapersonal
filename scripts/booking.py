@@ -15,7 +15,7 @@ CALENDLY_URL = "https://calendly.com/byoriolhuguet/30min"
 TYPES = [
     {"key": "consultoria", "emoji": "💡", "title": "Consultoría",
      "who": "Clubes, marcas y agencias",
-     "desc": "IA aplicada, marketing deportivo, digital retail o e-commerce. Revisamos tu caso y te llevas los siguientes pasos.",
+     "desc": "IA aplicada al marketing, la captación de socios o los procesos de tu club. Revisamos tu caso y te llevas los siguientes pasos.",
      "url": None},
     {"key": "mentoria", "emoji": "🧭", "title": "Mentoría",
      "who": "Estudiantes y perfiles que empiezan",

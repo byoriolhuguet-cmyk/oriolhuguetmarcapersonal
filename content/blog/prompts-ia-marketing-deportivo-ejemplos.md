@@ -3,7 +3,7 @@ title: Prompts de IA para marketing deportivo: 12 ejemplos listos
 slug: prompts-ia-marketing-deportivo-ejemplos
 description: 12 prompts de IA para marketing deportivo listos para copiar: previas, patrocinio, newsletters, anuncios y notas de prensa, y cómo revisar el resultado.
 keyword: prompts de IA para marketing deportivo
-category: IA
+category: IA en deporte
 date: 2026-09-20
 read: 7
 excerpt: Una estructura sencilla para escribir buenos prompts y 12 ejemplos listos para copiar en el día a día de un club o una marca deportiva.

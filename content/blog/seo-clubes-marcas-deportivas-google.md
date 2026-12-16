@@ -3,7 +3,7 @@ title: SEO para clubes deportivos: cómo aparecer en Google y en la IA
 slug: seo-clubes-marcas-deportivas-google
 description: SEO para clubes deportivos y marcas: keywords locales, estructura web, Google Business Profile, contenido, datos estructurados, enlaces y visibilidad en IA.
 keyword: SEO para clubes deportivos
-category: Marketing deportivo
+category: Clubes
 date: 2026-09-04
 read: 6
 excerpt: Qué buscan los aficionados y las familias, cómo ordenar la web del club y qué hacer para aparecer en Google y en las respuestas de los asistentes de IA.

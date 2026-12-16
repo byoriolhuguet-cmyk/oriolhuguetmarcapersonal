@@ -3,7 +3,7 @@ title: Del banquillo al marketing deportivo en Barcelona: mi camino
 slug: del-banquillo-al-marketing-futbol-base-comunicar
 description: Oriol Huguet cuenta qué le enseñó entrenar fútbol base sobre comunicar y planificar, y cómo lo aplica hoy al marketing deportivo en Barcelona.
 keyword: marketing deportivo Barcelona
-category: Marca personal
+category: Marketing deportivo
 date: 2026-08-31
 read: 6
 excerpt: Cinco temporadas entrenando fútbol base me enseñaron más sobre comunicación que muchos manuales. Esto es lo que aplico hoy al marketing deportivo.

@@ -11,7 +11,7 @@ from build_blog import NAV, WA, WA_URL, SITE, person_ld
 from build_newsletter import FOOT, page_head
 
 ROOT = Path(__file__).resolve().parent.parent
-SUB = "Consultorías, mentorías y reuniones para puestos de trabajo. Gratis, por videollamada y a la hora que mejor te venga."
+SUB = "Una hora gratis por videollamada para hablar de IA en tu club, una charla o una formación. Elige día y hora en el calendario."
 
 PAGE_CSS = BOOK_CSS + '''
 .rs-hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 85% 10%,var(--brand-2) 0%,transparent 70%),linear-gradient(rgba(243,245,250,.03) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(243,245,250,.03) 1px,transparent 1px) 0 0/56px 56px,var(--brand);color:var(--paper);padding:clamp(100px,13vh,130px) var(--pad) clamp(40px,6vh,70px)}
@@ -50,7 +50,7 @@ PAGE_CSS = BOOK_CSS + '''
 .rs-alt a{color:var(--paper);text-underline-offset:4px}
 '''
 
-WHO = '''<div class="rs-who"><img src="/assets/img/oriol-avatar.webp" width="160" height="160" alt="Oriol Huguet"><span><b>Oriol Huguet</b>IA · Marketing deportivo · Digital retail · E-commerce</span></div>'''
+WHO = '''<div class="rs-who"><img src="/assets/img/oriol-avatar.webp" width="160" height="160" alt="Oriol Huguet"><span><b>Oriol Huguet</b>IA aplicada al deporte · Head of Marketing en Play Balor</span></div>'''
 
 
 def reservar_page():
@@ -58,7 +58,7 @@ def reservar_page():
     ld = [person_ld(), {"@type": "WebPage", "@id": url, "url": url, "name": "Reserva una sesión gratuita con Oriol Huguet",
                         "description": SUB, "inLanguage": "es", "about": {"@id": f"{SITE}/#oriol"}}]
     kinds = "".join(f'<li><span class="e" aria-hidden="true">{t["emoji"]}</span><span><b>{t["title"]}</b><small>{t["who"]}. {t["desc"]}</small></span></li>' for t in TYPES)
-    html = page_head("Reserva una sesión gratuita de 1 hora | Oriol Huguet", SUB, url,
+    html = page_head("Reserva una sesión sobre IA en tu club | Oriol Huguet", SUB, url,
                      f"{SITE}/assets/img/og-oriol-huguet.jpg", ld, PAGE_CSS) + f'''
 <body>
 {NAV.format(cur="")}
@@ -114,11 +114,8 @@ def inject(path, marker, content, css=False):
 
 def main():
     reservar_page()
-    inject("index.html", "book-css", BOOK_CSS, css=True)
-    inject("index.html", "book-hero", embed("home-hero"))
-    inject("index.html", "book-end", cards("home-final"))
-    inject("index.html", "calm", (ROOT / "scripts" / "calm.css").read_text(), css=True)
-    print("reservar y portada actualizados")
+    # la portada tiene su propio diseño (build_site.py); aquí solo se genera /reservar/
+    print("reservar actualizado")
 
 
 if __name__ == "__main__":

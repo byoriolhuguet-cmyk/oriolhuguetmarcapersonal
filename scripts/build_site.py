@@ -1,0 +1,567 @@
+#!/usr/bin/env python3
+"""Genera las páginas principales con el diseño nuevo (css/site.css + js/site.js).
+
+Páginas: / · /sobre-mi/ · /charlas/ · /servicios/ · /contacto/ y la cabecera de llms.txt.
+Orden de build: build_site.py → build_blog.py → build_newsletter.py → build_reservar.py
+"""
+import html
+import json
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://www.oriolhuguet.com"
+EMAIL = "byoriolhuguet@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/oriol-huguet-digital-transformation-ai-sports/"
+INSTAGRAM = "https://www.instagram.com/byoriolhuguet/"
+PROMISE = "IA aplicada al deporte para que clubes y marcas capten, vendan y operen mejor con equipos pequeños"
+WA_URL = "https://wa.me/34611416474?text=" + "Hola%20Oriol%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo"
+WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.6 28.4l6.3-1.6A12.5 12.5 0 1 0 16 3.5z" '
+          'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.9 9.6c.4-.4 1-.4 1.3.1l1.4 2c.3.4.2.9-.1 '
+          '1.2l-.8.8c.6 1.4 1.8 2.6 3.2 3.2l.8-.8c.3-.3.8-.4 1.2-.1l2 1.4c.5.3.5.9.1 1.3l-1 1c-.8.8-2 1-3 .5-2.6-1.2-4.7-3.3-5.9-5.9-.5-1-.3-2.2.5-3z" '
+          'fill="currentColor"/></svg>')
+WA = f'<a class="o-wa" href="{WA_URL}" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">{WA_SVG}</a>'
+CTA_TALK = "/charlas/#reserva"
+CTA_CLUB = "/contacto/?tipo=club"
+OG = f"{SITE}/assets/img/og-oriol-huguet.jpg"
+ARROW = '<span class="o-arrow" aria-hidden="true">↗</span>'
+MENU = [("/charlas/", "Charlas"), ("/servicios/", "Servicios"), ("/sobre-mi/", "Sobre mí"), ("/blog/", "Blog"), ("/contacto/", "Contacto")]
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def person_ld():
+    return {"@type": "Person", "@id": f"{SITE}/#oriol", "name": "Oriol Huguet", "url": f"{SITE}/",
+            "image": f"{SITE}/assets/img/oriol-1240.webp", "email": f"mailto:{EMAIL}",
+            "jobTitle": "Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte",
+            "description": PROMISE + ".",
+            "worksFor": [{"@type": "Organization", "name": "Play Balor"}, {"@type": "Organization", "name": "Recomed"}],
+            "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Universitat de Barcelona"},
+                         {"@type": "EducationalOrganization", "name": "Founderz"},
+                         {"@type": "CollegeOrUniversity", "name": "Euncet Business School"}],
+            "knowsAbout": ["IA aplicada al deporte", "IA aplicada al marketing deportivo", "Marketing deportivo",
+                           "Transformación digital con IA", "Automatización con IA para clubes", "Captación de socios"],
+            "knowsLanguage": ["es", "ca", "en"],
+            "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"},
+            "sameAs": [LINKEDIN, INSTAGRAM]}
+
+
+def service_ld(url, name, offers):
+    return {"@type": "ProfessionalService", "@id": url + "#servicio", "name": name, "url": url,
+            "provider": {"@id": f"{SITE}/#oriol"}, "areaServed": "ES", "inLanguage": "es",
+            "hasOfferCatalog": {"@type": "OfferCatalog", "name": name, "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "description": d}} for n, d in offers]}}
+
+
+def faq_ld(url, faqs):
+    return {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+
+def crumbs_ld(url, name):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": name, "item": url}]}
+
+
+def head(title, desc, path, ld, extra=""):
+    url = SITE + path
+    css = (ROOT / "css" / "site.css").read_text()
+    graph = json.dumps({"@context": "https://schema.org", "@graph": [person_ld(), *ld]}, ensure_ascii=False, separators=(",", ":"))
+    return f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="author" content="Oriol Huguet">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#f6f6f3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Oriol Huguet">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(PROMISE)}.">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{OG}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+{extra}<script>document.documentElement.classList.add('js')</script>
+<style>{css}</style>
+<script type="application/ld+json">{graph}</script>
+</head>'''
+
+
+def header(cur=""):
+    cur_attr = ' aria-current="page"'
+    links = "".join(f'<a href="{h}"{cur_attr if h == cur else ""}>{t}</a>' for h, t in MENU)
+    return f'''<a class="o-skip" href="#main">Saltar al contenido</a>
+<header class="o-h"><div class="o-h-in">
+  <a class="o-brand" href="/" aria-label="Oriol Huguet, inicio"><b>OH</b><span>Oriol Huguet</span></a>
+  <nav class="o-menu" aria-label="Principal">{links}</nav>
+  <a class="o-btn o-btn--navy o-h-cta" href="{CTA_TALK}">Reserva una charla</a>
+  <details class="o-mm"><summary aria-label="Abrir menú"><span></span></summary>
+    <nav aria-label="Principal (móvil)">{links}<a class="o-btn o-btn--navy" href="{CTA_TALK}">Reserva una charla</a></nav>
+  </details>
+</div></header>'''
+
+
+FOOTER = f'''<footer class="o-foot"><div class="o-wrap">
+  <div class="o-foot-in">
+    <div><a class="o-brand" href="/"><b>OH</b><span>Oriol Huguet</span></a><p>{PROMISE}.</p></div>
+    <div><h2>Trabajo</h2><ul><li><a href="/charlas/">Charlas y formaciones</a></li><li><a href="/servicios/">Servicios para clubes</a></li><li><a href="/reservar/">Reservar una llamada</a></li></ul></div>
+    <div><h2>Sobre mí</h2><ul><li><a href="/sobre-mi/">Mi historia</a></li><li><a href="/cv/">CV</a></li><li><a href="/blog/">Blog</a></li><li><a href="/newsletter/">Newsletter Punto Muerto</a></li></ul></div>
+    <div><h2>Contacto</h2><ul><li><a href="/contacto/">Escríbeme</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @byoriolhuguet</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+  </div>
+  <div class="o-foot-bottom"><span>© {date.today().year} Oriol Huguet · Barcelona</span><a href="/privacidad/">Privacidad</a></div>
+</div></footer>'''
+
+SCRIPTS = '<script src="/js/site.js" defer></script>'
+
+
+def end_block(title="Hablemos", text="Para charlas, formaciones o aplicar IA en tu club o marca deportiva."):
+    return f'''<section class="o-end o-sec" aria-labelledby="end-t"><div class="o-wrap">
+  <span class="o-eyebrow" style="color:#c3cce3">Contacto</span>
+  <h2 id="end-t" data-rv>{title}</h2>
+  <p data-rv style="--d:80ms">{text}</p>
+  <div class="o-btns" data-rv style="--d:160ms"><a class="o-btn o-btn--yellow" href="{CTA_TALK}">Reserva una charla {ARROW}</a><a class="o-btn o-btn--line-light" href="{CTA_CLUB}">Hablemos de tu club</a></div>
+  <p class="o-end-links"><a class="o-link" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="o-link" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @byoriolhuguet</a><a class="o-link" href="/newsletter/">Newsletter Punto Muerto</a></p>
+</div></section>'''
+
+
+def page(head_html, cur, body, nl=False):
+    nl_block = ''
+    if nl:
+        nl_block = '''<section class="o-nl" aria-labelledby="nl-t"><div class="o-wrap o-nl-in">
+  <div><span class="o-eyebrow" style="color:#c3cce3">Newsletter</span><h2 id="nl-t" style="margin-top:16px">Punto Muerto: la IA del deporte en <em>5 minutos</em></h2><p>Cada domingo a las 17:00, ideas prácticas de IA aplicada al deporte. Gratis.</p></div>
+  <div class="nl-home-form"><!-- nl-form:start --><!-- nl-form:end --></div>
+</div></section>'''
+    tail = '\n<!-- nl-popup:start --><!-- nl-popup:end -->' if nl else ''
+    css_nl = '<link rel="stylesheet" href="/css/newsletter.css" media="print" onload="this.media=\'all\'">' if nl else ''
+    return head_html.replace("</head>", css_nl + "\n</head>") + f'''
+<body class="o">
+{header(cur)}
+<main id="main">
+{body}
+</main>
+{nl_block}
+{FOOTER}
+{WA}
+{SCRIPTS}{tail}
+</body>
+</html>
+'''
+
+
+def write(path, content):
+    d = ROOT / path
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(content)
+
+
+def keep_markers(old, new, markers):
+    """Conserva el contenido que otros scripts inyectan entre marcadores."""
+    import re
+    for m in markers:
+        pat = re.compile(rf"<!-- {m}:start -->.*?<!-- {m}:end -->", re.S)
+        a = pat.search(old)
+        if a and pat.search(new):
+            new = pat.sub(lambda _: a.group(0), new, count=1)
+    return new
+
+
+# ---------------------------------------------------------------- contenido
+HOME_FAQ = [
+    ("¿Para quién es?", "Para clubes, federaciones, marcas deportivas, escuelas de negocio y organizadores de eventos. Sobre todo para equipos pequeños."),
+    ("¿Qué formatos haces?", "Charla, masterclass, taller práctico y formación para equipo."),
+    ("¿Cuánto dura?", "Una charla, entre 45 y 90 minutos. Un taller o una formación, de media jornada a varias sesiones. Lo ajustamos a tu evento."),
+    ("¿Presencial u online?", "Las dos. Presencial en Barcelona y donde haga falta; online para cualquier sitio."),
+    ("¿Qué necesita el club antes de empezar?", "Saber qué tareas os quitan más tiempo y tener a mano las herramientas que ya usáis. Nada más."),
+]
+SERV_FAQ = [
+    ("¿Necesito un equipo técnico?", "No. Está pensado para equipos pequeños sin perfil técnico."),
+    ("¿Qué herramientas usáis?", "Las que ya tengas, si sirven. Si no, propongo las más sencillas."),
+    ("¿Cuánto cuesta?", "Depende del alcance. Tras el diagnóstico te paso una propuesta cerrada."),
+]
+SERVICES = [
+    ("01", "Charlas y formaciones", "Para clubes, federaciones, escuelas de negocio y eventos. De la masterclass a la formación de equipo, con casos reales del deporte.", "/charlas/", "Ver charlas", "a"),
+    ("02", "Sesiones prácticas para clubes", "Trabajamos con tus datos y tus tareas de verdad. Sales con flujos montados, no con una lista de herramientas.", "/servicios/", "Ver sesiones", "b"),
+    ("03", "IA aplicada al marketing deportivo", "Captación de socios, contenido, CRM y seguimiento comercial con IA, pensado para equipos pequeños.", "/servicios/", "Ver servicios", "c"),
+]
+PATH = [
+    ("01", "Play Balor", "Head of Marketing", "Estrategia de marca, contenido, comunidad y procesos con IA desde cero.", "Dic 2026 – hoy", True),
+    ("02", "Recomed", "Business Development Specialist", "Relación con clubes y automatizaciones con IA, con Claude y HubSpot.", "Dic 2026 – hoy", True),
+    ("03", "Founderz y CE Laietà", "Profesor invitado y ponente", "Masterclass «La IA en la gestión deportiva» ante más de 200 asistentes. Charla presencial en el CE Laietà.", "2026", True),
+    ("04", "Terrassa FC", "Social media y creador de contenido", "Contenido para redes que superó las 100.000 visualizaciones.", "2024 – 2025", False),
+    ("05", "OneFootball", "Redactor", "100 artículos y más de 50.000 visitas.", "2019 – 2022", False),
+]
+
+
+def home():
+    proof = [("200", "+", "asistentes en mi masterclass de Founderz"), ("100", "+", "clientes captados para la IBN Battuta Cup"),
+             ("100000", "+", "visualizaciones con contenido para el Terrassa FC"), ("15", "+", "proyectos gestionados a la vez")]
+    proof_html = "".join(f'<div data-rv style="--d:{i * 90}ms"><dt>{t}</dt><dd class="o-num" data-to="{n}" data-pre="{p}">{p}{int(n):,}</dd></div>'.replace(",", ".")
+                         for i, (n, p, t) in enumerate(proof))
+    problems = ["Equipos pequeños que hacen de todo.", "Tareas repetitivas que se comen la semana.",
+                "Socios y escuelas que llenar cada temporada.", "Contenido constante con pocos recursos."]
+    prob_html = "".join(f'<li><small>0{i + 1}</small><span>{t}</span></li>' for i, t in enumerate(problems))
+    serv_html = "".join(f'''<li style="--i:{i}"><article class="o-card o-card--{c}">
+  <div><h3>{t}</h3><p>{d}</p><a class="o-more" href="{h}">{l}</a></div><span class="o-card-n" aria-hidden="true">{n}</span>
+</article></li>''' for i, (n, t, d, h, l, c) in enumerate(SERVICES))
+    now_cls = ' class="is-now"'
+    path_html = "".join(f'<li{now_cls if now else ""} data-rv><span class="n">{n}</span><h3>{o}</h3><p><b>{r}</b>{d}</p><time>{y}</time></li>'
+                        for n, o, r, d, y, now in PATH)
+    faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in HOME_FAQ)
+    ld = [{"@type": "WebSite", "@id": f"{SITE}/#web", "url": f"{SITE}/", "name": "Oriol Huguet", "inLanguage": "es", "publisher": {"@id": f"{SITE}/#oriol"}},
+          {"@type": "ProfilePage", "@id": f"{SITE}/#page", "url": f"{SITE}/", "mainEntity": {"@id": f"{SITE}/#oriol"}, "inLanguage": "es"},
+          faq_ld(f"{SITE}/", HOME_FAQ)]
+    h = head("Oriol Huguet | IA aplicada al deporte y marketing deportivo",
+             "Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con IA. Head of Marketing en Play Balor, formador y ponente de IA aplicada al deporte.",
+             "/", ld, '<link rel="preload" as="image" href="/assets/img/oriol-860.webp" imagesrcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" imagesizes="(max-width:960px) 92vw, 46vw" fetchpriority="high">\n')
+    body = f'''<section class="o-hero" aria-labelledby="hero-t">
+  <div class="o-hero-in">
+    <div class="o-hero-main">
+      <span class="o-eyebrow" data-rv>IA aplicada al deporte</span>
+      <h1 class="o-hero-name" id="hero-t" data-rv style="--d:80ms"><span>Oriol</span><span>Huguet</span></h1>
+      <div class="o-hero-copy">
+        <p data-rv style="--d:160ms">Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con inteligencia artificial, sin necesidad de equipos enormes.</p>
+        <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="{CTA_TALK}">Reserva una charla {ARROW}</a><a class="o-btn o-btn--ghost" href="{CTA_CLUB}">Hablemos de tu club</a></div>
+        <p class="o-hero-role" data-rv style="--d:320ms"><b>Head of Marketing en Play Balor</b> · Formador y ponente de IA aplicada al deporte</p>
+      </div>
+    </div>
+    <figure class="o-hero-photo"><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"><figcaption aria-hidden="true">Ponente de IA en el deporte</figcaption></figure>
+  </div>
+</section>
+
+<section class="o-proof" aria-label="Pruebas"><div class="o-wrap">
+  <dl class="o-proof-grid">{proof_html}</dl>
+  <p class="o-names"><span>He trabajado o hablado en</span><b>Founderz</b><b>CE Laietà</b><b>Play Balor</b><b>Recomed</b><b>Terrassa FC</b></p>
+</div></section>
+
+<section class="o-sec" aria-labelledby="prob-t"><div class="o-wrap o-problem-grid">
+  <div class="o-problem-head">
+    <span class="o-eyebrow">El problema</span>
+    <h2 class="o-h2" id="prob-t">Tu club no necesita más herramientas. <em>Necesita criterio.</em></h2>
+  </div>
+  <div>
+    <ul class="o-problem-list">{prob_html}</ul>
+    <p class="o-problem-end" data-rv>La IA no sustituye a tu equipo. Le quita trabajo que no aporta y le deja tiempo para lo que sí.</p>
+  </div>
+</div></section>
+
+<section class="o-sec" style="padding-top:0" aria-labelledby="serv-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Servicios</span><h2 class="o-h2" id="serv-t" data-rv>Cómo puedo ayudarte</h2></div>
+  <ol class="o-stack">{serv_html}</ol>
+</div></section>
+
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="path-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Trayectoria</span><h2 class="o-h2" id="path-t" data-rv>Del banquillo <em>a la IA</em></h2></div>
+  <ol class="o-path">{path_html}</ol>
+  <p style="margin-top:32px"><a class="o-more" href="/sobre-mi/">Mi historia completa</a></p>
+</div></section>
+
+<section class="o-sec" aria-labelledby="proj-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Proyectos</span><h2 class="o-h2" id="proj-t" data-rv>Proyectos</h2></div>
+  <div class="o-projects">
+    <article class="o-project o-project--dark" data-rv><span class="tag">Recomed</span><div><h3>Automatización comercial con Claude y HubSpot</h3><p>Seguimiento de clubes y tareas comerciales automatizadas.</p></div></article>
+    <article class="o-project" data-rv style="--d:90ms"><span class="tag">Play Balor</span><div><h3>Lanzamiento de Balor</h3><p>Marca, contenido y comunidad desde cero como Head of Marketing.</p></div></article>
+    <article class="o-project" data-rv><span class="tag">Founderz</span><div><span class="o-project-big" style="color:var(--o-navy)">+200</span><h3 style="margin-top:14px">Masterclass «La IA en la gestión deportiva»</h3><p>Como profesor invitado, ante más de 200 asistentes.</p></div></article>
+    <article class="o-project o-project--dark" data-rv style="--d:90ms"><span class="tag">CE Laietà</span><div><h3>Charla en el CE Laietà</h3><p>IA aplicada al día a día de un club. Presencial, diciembre de 2026.</p></div></article>
+  </div>
+</div></section>
+
+<section class="o-sec" style="padding-top:0" aria-labelledby="blog-t"><div class="o-wrap">
+  <div class="o-sec-head" style="grid-template-columns:1fr auto;align-items:end"><div style="display:grid;gap:18px"><span class="o-eyebrow">Blog</span><h2 class="o-h2" id="blog-t" data-rv>Artículos recientes</h2></div><a class="o-more" href="/blog/">Todos los artículos</a></div>
+  <div class="o-posts"><!-- blog:start --><!-- blog:end --></div>
+</div></section>
+
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="faq-t"><div class="o-wrap o-faq-grid">
+  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Preguntas frecuentes</span><h2 class="o-h2" id="faq-t" data-rv>Antes de hablar</h2></div>
+  <div class="o-faq">{faq_html}</div>
+</div></section>
+
+{end_block()}'''
+    out = page(h, "", body, nl=True)
+    old = (ROOT / "index.html").read_text() if (ROOT / "index.html").exists() else ""
+    (ROOT / "index.html").write_text(keep_markers(old, out, ["blog", "nl-form", "nl-popup"]))
+
+
+def about():
+    url = f"{SITE}/sobre-mi/"
+    story = [
+        ("Empecé en un banquillo", "Antes del marketing fui entrenador de fútbol formativo. Tengo la licencia UEFA C y sé lo que es preparar una sesión con poco tiempo y menos recursos."),
+        ("Escribiendo descubrí el contenido", "Publiqué 100 artículos para OneFootball, que sumaron más de 50.000 visitas. Después creé contenido para el Terrassa FC y pasamos las 100.000 visualizaciones."),
+        ("En agencia aprendí a llevar muchas cosas a la vez", "En Spread It gestioné más de 15 proyectos al mismo tiempo, con marcas como Forty Love, Ron Cihuatán y Café El Salvador. En AR Stars Academy captamos más de 100 clientes para la IBN Battuta Cup."),
+        ("Ahí entró la IA", "Por el camino vi lo mismo en todos los clubes: equipos pequeños, mucho trabajo repetitivo y poco tiempo para pensar. Hoy aplico IA a la captación, las ventas y los procesos de clubes y marcas. Y lo enseño en charlas y formaciones."),
+    ]
+    story_html = "".join(f'<div class="o-story-item" data-rv><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, (t, d) in enumerate(story))
+    now = [("Head of Marketing", "Play Balor", "Estrategia de marca, contenido, comunidad y procesos con IA desde cero.", "Dic 2026 – hoy"),
+           ("Business Development Specialist", "Recomed", "Relación con clubes y automatizaciones con IA, con Claude y HubSpot.", "Dic 2026 – hoy"),
+           ("Formador y ponente de IA aplicada al deporte", "Founderz · CE Laietà", "Profesor invitado en Founderz con la masterclass «La IA en la gestión deportiva», ante más de 200 asistentes. Charla presencial en el CE Laietà.", "2026 – hoy")]
+    before = [("Director de Account Managers y Client Success Manager", "Spread It", "2025 – nov 2026"),
+              ("Director de Marketing Digital", "AR Stars Academy", "2024 – jul 2026"),
+              ("Marketing digital y e-commerce", "Cobaltax", "2025 – abr 2026"),
+              ("Social media y creador de contenido", "Terrassa FC", "2024 – 2025"),
+              ("Entrenador de fútbol formativo", "Jabac i Terrassa y Lleida Esportiu", "2020 – 2025"),
+              ("Redactor", "OneFootball (Diario UF)", "2019 – 2022")]
+    edu = [("MBA in Sports Management", "Universitat de Barcelona", "En curso"),
+           ("Máster en IA aplicada al deporte", "Founderz", "2026"),
+           ("Grado en Marketing y Comunicación Digital", "Euncet Business School", "2022 – 2026"),
+           ("Licencia UEFA C", "RFEF", ""),
+           ("Idiomas", "Castellano y catalán nativos · inglés C1", "")]
+    now_html = "".join(f'<div class="o-tile" data-rv style="--d:{i * 90}ms"><span class="n">{y}</span><h3>{r}</h3><p><b style="color:var(--o-ink)">{o}</b><br>{d}</p></div>' for i, (r, o, d, y) in enumerate(now))
+    list_html = lambda rows: "".join(f'<li><span><b>{a}</b><br><span>{b}</span></span><time>{c}</time></li>' for a, b, c in rows)
+    h = head("Sobre Oriol Huguet: marketing deportivo e IA en deporte",
+             "Del banquillo y el contenido deportivo al marketing y la IA. Head of Marketing en Play Balor, MBA in Sports Management y licencia UEFA C.",
+             "/sobre-mi/", [crumbs_ld(url, "Sobre mí"), {"@type": "AboutPage", "@id": url + "#page", "url": url, "mainEntity": {"@id": f"{SITE}/#oriol"}, "inLanguage": "es"}])
+    body = f'''<section class="o-page-hero"><div class="o-wrap o-split o-split--photo">
+  <div>
+    <span class="o-eyebrow" data-rv>Sobre mí</span>
+    <h1 data-rv style="--d:80ms">Del banquillo a la <em>IA aplicada al deporte</em></h1>
+    <p class="o-lead" data-rv style="--d:160ms">Soy Oriol Huguet, de Barcelona. Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con inteligencia artificial, sin necesidad de equipos enormes.</p>
+    <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="{CTA_TALK}">Reserva una charla {ARROW}</a><a class="o-btn o-btn--ghost" href="/cv/">Ver CV</a></div>
+  </div>
+  <figure class="o-photo" data-rv><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w" sizes="(max-width:760px) 92vw, 44vw" width="860" height="819" alt="Oriol Huguet"></figure>
+</div></section>
+
+<section class="o-sec" style="padding-top:0" aria-labelledby="story-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Mi historia</span><h2 class="o-h2" id="story-t" data-rv>Empecé en <em>un banquillo</em></h2></div>
+  <div class="o-story">{story_html}</div>
+  <p style="margin-top:36px"><a class="o-more" href="/blog/del-banquillo-al-marketing-futbol-base-comunicar/">Lo cuento con más detalle en el blog</a></p>
+</div></section>
+
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="now-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Ahora</span><h2 class="o-h2" id="now-t" data-rv>A qué me dedico hoy</h2></div>
+  <div class="o-grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))">{now_html}</div>
+</div></section>
+
+<section class="o-sec" aria-labelledby="exp-t"><div class="o-wrap o-split">
+  <div><div class="o-sec-head"><span class="o-eyebrow">Antes</span><h2 class="o-h2" id="exp-t" data-rv>Experiencia anterior</h2></div><ul class="o-list">{list_html(before)}</ul></div>
+  <div><div class="o-sec-head"><span class="o-eyebrow">Formación</span><h2 class="o-h2" id="edu-t" data-rv>Formación y credenciales</h2></div><ul class="o-list">{list_html(edu)}</ul></div>
+</div></section>
+
+{end_block("¿Hablamos?", "Si quieres llevar la IA a tu club, a tu equipo o a tu evento, cuéntame qué necesitas.")}'''
+    write("sobre-mi", page(h, "/sobre-mi/", body).replace('style="grid-template-columns:repeat(3,minmax(0,1fr))"', 'style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"'))
+
+
+def contact_form(preset=""):
+    types = ["Club deportivo", "Federación", "Marca deportiva", "Escuela de negocio", "Evento o congreso", "Otra"]
+    needs = ["Charla o formación", "Sesión práctica para mi club", "Consultoría de IA", "Otra cosa"]
+    opt = lambda xs, sel="": "".join(f'<option{" selected" if x == sel else ""}>{x}</option>' for x in xs)
+    return f'''<form class="o-form" data-contact action="mailto:{EMAIL}" method="post" enctype="text/plain">
+  <p><label for="c-name">Nombre</label><input id="c-name" name="nombre" autocomplete="name" required maxlength="80"></p>
+  <p><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="254"></p>
+  <p><label for="c-org">Organización</label><input id="c-org" name="organizacion" autocomplete="organization" required maxlength="120" placeholder="Club, marca, escuela o evento"></p>
+  <p><label for="c-type">Tipo de organización</label><select id="c-type" name="tipo" required>{opt(types)}</select></p>
+  <p><label for="c-need">Qué necesitas</label><select id="c-need" name="necesidad" required>{opt(needs, preset)}</select></p>
+  <p><label for="c-date">Fecha aproximada <i>(opcional)</i></label><input id="c-date" name="fecha" maxlength="60" placeholder="Ejemplo: marzo de 2027"></p>
+  <p class="full"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" required maxlength="3000" placeholder="Cuéntame el contexto en dos o tres líneas"></textarea></p>
+  <p class="full"><label class="o-check" for="c-ok"><input id="c-ok" name="privacidad" type="checkbox" required><span>He leído la <a href="/privacidad/">política de privacidad</a>.</span></label></p>
+  <div class="full o-form-foot"><button class="o-btn o-btn--navy" type="submit">Enviar {ARROW}</button><p class="o-form-msg" role="status" aria-live="polite">Se abrirá tu correo con el mensaje preparado.</p></div>
+</form>'''
+
+
+def talks():
+    url = f"{SITE}/charlas/"
+    topics = [("IA aplicada a clubes deportivos", "Qué puede hacer hoy la IA en un club y por dónde empezar sin un gran presupuesto."),
+              ("Captación de socios con IA", "Cómo atraer, convertir y retener socios y familias para escuelas deportivas."),
+              ("Automatización para equipos pequeños", "Quitar tareas repetitivas para que el equipo se dedique a lo importante."),
+              ("Contenido y CRM con IA", "Producir contenido constante y hacer seguimiento comercial sin perder el tono del club."),
+              ("Transformación digital con IA en el deporte", "Qué cambia en la gestión de un club y cómo prepararse.")]
+    formats = [("Charla", "Para eventos y jornadas. Inspira y deja ideas claras."),
+               ("Masterclass", "Para escuelas de negocio y másteres. Más profundidad y casos."),
+               ("Taller práctico", "Con ordenador delante. Cada asistente sale con algo montado."),
+               ("Formación para equipo", "Para el equipo de un club o una marca, con sus propias tareas y herramientas.")]
+    topic_html = "".join(f'<li style="--i:{i}"><article class="o-card o-card--{"abcd"[i % 4] if i < 4 else "a"}"><div><h3>{t}</h3><p>{d}</p></div><span class="o-card-n" aria-hidden="true">0{i + 1}</span></article></li>' for i, (t, d) in enumerate(topics))
+    fmt_html = "".join(f'<div class="o-tile" data-rv style="--d:{i * 80}ms"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(formats))
+    h = head("Charlas y formaciones de IA en el deporte | Oriol Huguet",
+             "Ponente y formador de IA aplicada al deporte para clubes, federaciones, marcas y escuelas de negocio. Charla, masterclass, taller o formación de equipo.",
+             "/charlas/", [crumbs_ld(url, "Charlas y formaciones"), service_ld(url, "Charlas y formaciones de IA aplicada al deporte", formats)])
+    body = f'''<section class="o-page-hero"><div class="o-wrap">
+  <span class="o-eyebrow" data-rv>Ponente y formador</span>
+  <h1 data-rv style="--d:80ms">Charlas y formaciones de <em>IA aplicada al deporte</em></h1>
+  <p class="o-lead" data-rv style="--d:160ms">Para clubes, federaciones, marcas, escuelas de negocio y eventos. Casos reales del deporte, cero humo y algo que podáis usar el lunes.</p>
+  <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="#reserva">Reserva una charla {ARROW}</a><a class="o-btn o-btn--ghost" href="#temas">Ver temas</a></div>
+</div></section>
+
+<section aria-label="Pruebas"><div class="o-wrap o-grid2">
+  <div class="o-quote" data-rv><b>+200</b><p>asistentes en mi masterclass «La IA en la gestión deportiva» como profesor invitado en Founderz.</p></div>
+  <div class="o-quote" data-rv style="--d:90ms;background:var(--o-dark)"><b style="font-size:clamp(2.2rem,4.4vw,3.6rem)">CE Laietà</b><p>Charla presencial sobre IA aplicada al día a día de un club, en diciembre de 2026.</p></div>
+</div></section>
+
+<section class="o-sec" id="temas" aria-labelledby="top-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Temas</span><h2 class="o-h2" id="top-t" data-rv>Temas de charla</h2></div>
+  <ol class="o-stack">{topic_html}</ol>
+</div></section>
+
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="fmt-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Formatos</span><h2 class="o-h2" id="fmt-t" data-rv>Formatos</h2></div>
+  <div class="o-grid4">{fmt_html}</div>
+  <div class="o-sec-head" style="margin:clamp(64px,8vw,110px) 0 28px"><span class="o-eyebrow">Para quién</span><h2 class="o-h2" style="font-size:clamp(1.9rem,3.6vw,3rem)" data-rv>Para quién es</h2></div>
+  <ul class="o-chips"><li>Clubes deportivos</li><li>Federaciones</li><li>Marcas deportivas</li><li>Escuelas de negocio</li><li>Eventos y congresos</li></ul>
+</div></section>
+
+<section class="o-sec" aria-labelledby="how-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Cómo funciona</span><h2 class="o-h2" id="how-t" data-rv>Tres pasos</h2></div>
+  <ol class="o-steps o-steps--3"><li data-rv><h3>Me cuentas</h3><p>El público, la fecha y lo que queréis conseguir.</p></li><li data-rv style="--d:90ms"><h3>Te propongo</h3><p>Tema, formato y duración.</p></li><li data-rv style="--d:180ms"><h3>La adapto</h3><p>Los ejemplos, a vuestro deporte y vuestro día a día.</p></li></ol>
+  <p style="margin-top:28px"><a class="o-more" href="/blog/ia-marketing-deportivo-guia-clubes/">Lee cómo empezar con la IA en un club</a> · <a class="o-more" href="/blog/prompts-ia-marketing-deportivo-ejemplos/">12 prompts para marketing deportivo</a></p>
+</div></section>
+
+<section class="o-sec" id="reserva" style="background:var(--o-paper)" aria-labelledby="res-t"><div class="o-wrap o-split">
+  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Reserva</span><h2 class="o-h2" id="res-t">Reserva una charla o sesión práctica</h2><p class="o-lead">Cuéntame qué tienes en mente y te respondo con una propuesta.</p><p><a class="o-more" href="/reservar/">¿Prefieres una llamada? Reserva 1 hora conmigo</a></p><p><a class="o-more" href="/servicios/">Ver servicios para clubes y marcas</a></p></div>
+  {contact_form("Charla o formación")}
+</div></section>'''
+    write("charlas", page(h, "/charlas/", body))
+
+
+def services():
+    url = f"{SITE}/servicios/"
+    items = [("Auditoría de procesos y oportunidades de IA", "Revisamos cómo trabaja hoy tu club o tu marca y detectamos dónde la IA ahorra más tiempo. Sales con una lista priorizada de qué hacer primero."),
+             ("Sistema de captación de socios y escuelas deportivas", "Un recorrido completo para atraer, convertir y retener socios y familias: mensajes, formularios, seguimiento y recordatorios."),
+             ("Automatización de contenido, CRM y seguimiento comercial", "Flujos con IA para producir contenido, ordenar contactos y no dejar ningún patrocinador ni cliente sin respuesta. Trabajo con herramientas como Claude y HubSpot."),
+             ("Formación interna del equipo", "Para que tu equipo use la IA por su cuenta, con sus tareas y sus herramientas, cuando yo ya no esté.")]
+    items_html = "".join(f'<li style="--i:{i}"><article class="o-card o-card--{"acbd"[i]}"><div><h3>{t}</h3><p>{d}</p></div><span class="o-card-n" aria-hidden="true">0{i + 1}</span></article></li>' for i, (t, d) in enumerate(items))
+    faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in SERV_FAQ)
+    h = head("IA para clubes deportivos: captación y automatización",
+             "Auditoría de IA, captación de socios, automatización de contenido y CRM, y formación de equipo para clubes y marcas deportivas con equipos pequeños.",
+             "/servicios/", [crumbs_ld(url, "Servicios"), service_ld(url, "IA para clubes y marcas deportivas", items), faq_ld(url, SERV_FAQ)])
+    body = f'''<section class="o-page-hero"><div class="o-wrap">
+  <span class="o-eyebrow" data-rv>Para clubes y marcas deportivas</span>
+  <h1 data-rv style="--d:80ms">IA para clubes y <em>marcas deportivas</em></h1>
+  <p class="o-lead" data-rv style="--d:160ms">Menos tareas repetitivas, más socios y un seguimiento comercial que no depende de la memoria de nadie. Con el equipo que ya tienes.</p>
+  <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="#contacto">Hablemos de tu club {ARROW}</a><a class="o-btn o-btn--ghost" href="/reservar/">Reserva un diagnóstico de 1 hora</a></div>
+</div></section>
+
+<section class="o-sec" style="padding-top:0" aria-labelledby="srv-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Servicios</span><h2 class="o-h2" id="srv-t" data-rv>Qué hacemos</h2></div>
+  <ol class="o-stack">{items_html}</ol>
+</div></section>
+
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="proc-t"><div class="o-wrap">
+  <div class="o-sec-head"><span class="o-eyebrow">Proceso</span><h2 class="o-h2" id="proc-t" data-rv>Cómo trabajamos</h2></div>
+  <ol class="o-steps"><li data-rv><h3>Diagnóstico</h3><p>Una conversación para entender tu club y qué te frena.</p></li><li data-rv style="--d:80ms"><h3>Propuesta</h3><p>Qué haríamos, en qué orden y con qué herramientas.</p></li><li data-rv style="--d:160ms"><h3>Puesta en marcha</h3><p>Montamos los flujos con tu equipo.</p></li><li data-rv style="--d:240ms"><h3>Formación y traspaso</h3><p>Tu equipo se queda con todo funcionando.</p></li></ol>
+</div></section>
+
+<section class="o-sec" aria-labelledby="why-t"><div class="o-wrap o-split">
+  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Por qué conmigo</span><h2 class="o-h2" id="why-t" data-rv>Vengo del <em>deporte</em></h2></div>
+  <ul class="o-list">
+    <li><span><b>He entrenado, he creado contenido para un club y he llevado marketing de marcas deportivas.</b></span></li>
+    <li><span><b>Hoy aplico IA cada día</b> como Head of Marketing en Play Balor y en desarrollo de negocio en Recomed.</span></li>
+    <li><span><b>Sin humo:</b> si algo no necesita IA, te lo digo.</span></li>
+  </ul>
+</div></section>
+
+<section class="o-sec" style="background:var(--o-paper)" aria-labelledby="sfaq-t"><div class="o-wrap o-faq-grid">
+  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Preguntas frecuentes</span><h2 class="o-h2" id="sfaq-t" data-rv>Dudas habituales</h2><p><a class="o-more" href="/blog/automatizar-marketing-club-make-crm-email/">Cómo automatizar el marketing de un club</a></p><p><a class="o-more" href="/blog/seo-clubes-marcas-deportivas-google/">SEO para clubes deportivos</a></p></div>
+  <div class="o-faq">{faq_html}</div>
+</div></section>
+
+<section class="o-sec" id="contacto" aria-labelledby="sc-t"><div class="o-wrap o-split">
+  <div class="o-sec-head" style="align-content:start"><span class="o-eyebrow">Contacto</span><h2 class="o-h2" id="sc-t">Hablemos de tu club</h2><p class="o-lead">Cuéntame dónde está hoy tu club, qué quieres conseguir y qué te lo impide.</p><p><a class="o-more" href="/charlas/">Ver charlas y formaciones</a></p></div>
+  {contact_form("Sesión práctica para mi club")}
+</div></section>'''
+    write("servicios", page(h, "/servicios/", body))
+
+
+def contact():
+    url = f"{SITE}/contacto/"
+    h = head("Contacto: charlas y proyectos de IA en deporte | Oriol Huguet",
+             "Escríbeme para charlas, formaciones o aplicar IA en tu club o marca deportiva. Respuesta en menos de 48 horas laborables.",
+             "/contacto/", [crumbs_ld(url, "Contacto"), {"@type": "ContactPage", "@id": url + "#page", "url": url, "inLanguage": "es", "about": {"@id": f"{SITE}/#oriol"}}])
+    body = f'''<section class="o-page-hero" style="padding-bottom:clamp(40px,5vw,64px)"><div class="o-wrap">
+  <span class="o-eyebrow" data-rv>Contacto</span>
+  <h1 data-rv style="--d:80ms">Hablemos</h1>
+  <p class="o-lead" data-rv style="--d:160ms">Para charlas, formaciones o aplicar IA en tu club o marca deportiva. Te respondo en un máximo de 48 horas laborables.</p>
+</div></section>
+<section class="o-sec" style="padding-top:0" aria-label="Formulario de contacto"><div class="o-wrap o-split">
+  {contact_form()}
+  <div class="o-sec-head" style="align-content:start">
+    <ul class="o-list">
+      <li><span><b>Email</b><br><a class="o-link" href="mailto:{EMAIL}">{EMAIL}</a></span></li>
+      <li><span><b>LinkedIn</b><br><a class="o-link" href="{LINKEDIN}" target="_blank" rel="noopener">Oriol Huguet</a></span></li>
+      <li><span><b>Instagram</b><br><a class="o-link" href="{INSTAGRAM}" target="_blank" rel="noopener">@byoriolhuguet</a></span></li>
+      <li><span><b>¿Prefieres hablar ya?</b><br><a class="o-link" href="/reservar/">Reserva 1 hora conmigo</a></span></li>
+    </ul>
+  </div>
+</div></section>'''
+    write("contacto", page(h, "/contacto/", body))
+
+
+LLMS_HEAD = f'''# Oriol Huguet
+
+> {PROMISE}. Head of Marketing en Play Balor, Business Development Specialist en Recomed, formador y ponente de IA aplicada al deporte. Barcelona.
+
+## Quién es
+- Oriol Huguet, de Barcelona. Ayuda a clubes y marcas deportivas a captar, vender y operar mejor con inteligencia artificial, sin necesidad de equipos enormes.
+- Ahora: Head of Marketing en Play Balor (desde diciembre de 2026) y Business Development Specialist en Recomed (desde diciembre de 2026). Formador y ponente de IA aplicada al deporte.
+- Profesor invitado en Founderz: masterclass «La IA en la gestión deportiva» ante más de 200 asistentes. Charla presencial en el CE Laietà (diciembre de 2026).
+- Idiomas: castellano y catalán nativos, inglés C1. Licencia UEFA C.
+
+## Para clubes, federaciones y organizadores
+- Charlas y formaciones: {SITE}/charlas/
+- Servicios para clubes y marcas: {SITE}/servicios/
+- Contacto: {SITE}/contacto/ · {EMAIL}
+- Reunión de 1 hora (gratis): {SITE}/reservar/
+
+## Temas de charla
+- IA aplicada a clubes deportivos
+- Captación de socios con IA
+- Automatización para equipos pequeños
+- Contenido y CRM con IA
+- Transformación digital con IA en el deporte
+
+## Servicios
+- Auditoría de procesos y oportunidades de IA
+- Sistema de captación de socios y escuelas deportivas
+- Automatización de contenido, CRM y seguimiento comercial (Claude, HubSpot)
+- Formación interna del equipo
+
+## Experiencia
+- Dic 2026–hoy · Head of Marketing · Play Balor
+- Dic 2026–hoy · Business Development Specialist · Recomed
+- 2026 · Profesor invitado (IA) · Founderz
+- 2025–nov 2026 · Director de Account Managers y Client Success Manager · Spread It (más de 15 proyectos a la vez: Forty Love, Ron Cihuatán, Café El Salvador)
+- 2024–jul 2026 · Director de Marketing Digital · AR Stars Academy (más de 100 clientes captados para la IBN Battuta Cup)
+- 2025–abr 2026 · Marketing digital y e-commerce · Cobaltax
+- 2024–2025 · Social media y creador de contenido · Terrassa FC (más de 100.000 visualizaciones)
+- 2020–2025 · Entrenador de fútbol formativo · Jabac i Terrassa, Lleida Esportiu
+- 2019–2022 · Redactor · OneFootball (Diario UF): 100 artículos, más de 50.000 visitas
+
+## Formación
+- MBA in Sports Management · Universitat de Barcelona (en curso)
+- Máster en IA aplicada al deporte · Founderz (2026)
+- Grado en Marketing y Comunicación Digital · Euncet Business School (2022–2026)
+
+## Más
+- Sobre mí: {SITE}/sobre-mi/
+- CV: {SITE}/cv/ (PDF: {SITE}/cv/oriol-huguet-cv.pdf)
+- Newsletter Punto Muerto (IA aplicada al deporte, cada domingo): {SITE}/newsletter/
+- LinkedIn: {LINKEDIN}
+- Instagram: {INSTAGRAM}
+'''
+
+
+def main():
+    home()
+    about()
+    talks()
+    services()
+    contact()
+    llms = ROOT / "llms.txt"
+    rest = llms.read_text().split("\n## Blog\n", 1)
+    llms.write_text(LLMS_HEAD + ("\n## Blog\n" + rest[1] if len(rest) == 2 else ""))
+    print("inicio, sobre mí, charlas, servicios, contacto y llms.txt generados")
+
+
+if __name__ == "__main__":
+    main()

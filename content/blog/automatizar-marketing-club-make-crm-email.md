@@ -3,7 +3,7 @@ title: Automatizar el marketing de un club con Make, CRM y email
 slug: automatizar-marketing-club-make-crm-email
 description: Cómo automatizar el marketing de un club con Make, un CRM y Brevo: qué automatizar primero, flujos paso a paso y cómo mantenerlos sin perder el control.
 keyword: automatizar el marketing de un club
-category: Marketing deportivo
+category: Automatización
 date: 2026-09-24
 read: 6
 excerpt: Renovaciones, recordatorios de partido, carritos abandonados e informes para patrocinadores. Cinco flujos para automatizar el marketing de un club sin perder el control.

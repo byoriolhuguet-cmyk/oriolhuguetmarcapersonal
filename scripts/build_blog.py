@@ -15,6 +15,7 @@ from pathlib import Path
 
 import markdown
 from newsletter_form import popup_template
+import build_site
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
@@ -23,7 +24,7 @@ SITE = "https://www.oriolhuguet.com"
 CONTENT = ROOT / "content" / "blog"
 CSS = (ROOT / "scripts" / "blog.css").read_text()
 MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
-CAT = {"IA": "c-ia", "Marketing deportivo": "c-md", "Digital retail": "c-dr", "E-commerce": "c-ec", "Marca personal": "c-mp"}
+CAT = {"IA en deporte": "c-ia", "Marketing deportivo": "c-md", "Clubes": "c-dr", "Captación de socios": "c-ec", "Automatización": "c-mp"}
 WA_URL = "https://wa.me/34611416474?text=" + "Hola%20Oriol%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo"
 WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.6 28.4l6.3-1.6A12.5 12.5 0 1 0 16 3.5z" '
           'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.9 9.6c.4-.4 1-.4 1.3.1l1.4 2c.3.4.2.9-.1 '
@@ -146,25 +147,21 @@ def head(title, desc, url, og, extra_ld, kind="website"):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": extra_ld}, ensure_ascii=False, separators=(",", ":"))}</script>
 </head>'''
 
 
-NAV = '''<a class="skip" href="#main">Saltar al contenido</a>
-<div class="progress" aria-hidden="true"></div>
-<header class="nav"><div class="island">
-  <a class="brand" href="/"><b>OH</b><span>Oriol Huguet</span></a>
-  <nav aria-label="Principal"><ul class="menu"><li><a href="/">Inicio</a></li><li><a href="/#servicios">Servicios</a></li><li><a href="/cv/">CV</a></li><li><a href="/blog/"{cur}>Blog</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav>
-  <a class="cta-pill" href="/reservar/"><span>Reservar<span class="cta-x"> llamada</span></span></a>
-</div></header>'''
+NAV = build_site.header("{cur}").replace('aria-current="page"', "").replace('class="o-h"', 'class="o-h o-h--solid"') + '\n<div class="progress" aria-hidden="true"></div>'
+NAV = NAV.replace('<a href="/blog/">', '<a href="/blog/"{cur}>', 1)
 
 CTA = f'''<section class="cta" aria-labelledby="cta-t">
-  <h2 id="cta-t">¿Jugamos<br>juntos?</h2>
-  <p>Si quieres aplicar la IA, el marketing deportivo o el e-commerce en tu club o tu marca, hablemos.</p>
-  <div class="row"><a class="btn btn--ink" href="mailto:byoriolhuguet@gmail.com">byoriolhuguet@gmail.com</a><a class="btn btn--ink" href="{WA_URL}" target="_blank" rel="noopener">WhatsApp</a></div>
+  <h2 id="cta-t">¿Quieres esta charla<br>en tu club?</h2>
+  <p>Llevo la IA aplicada al deporte a clubes, federaciones, marcas y escuelas de negocio en charlas, talleres y formaciones de equipo.</p>
+  <div class="row"><a class="btn btn--ink" href="/charlas/#reserva">Reserva una charla</a><a class="btn btn--ink" href="/contacto/?tipo=club">Hablemos de tu club</a></div>
 </section>
-<footer class="foot"><span>© {date.today().year} Oriol Huguet</span><span><a href="/newsletter/">Newsletter Punto Muerto</a> · <a href="/privacidad/">Privacidad</a></span><a href="/">Volver a la web ↑</a></footer>
+{build_site.FOOTER}
 {WA}'''
 
 JS = popup_template() + '''
@@ -175,16 +172,14 @@ const f=document.querySelectorAll('.filters button');f.forEach(b=>b.addEventList
 
 
 def person_ld():
-    return {"@type": "Person", "@id": f"{SITE}/#oriol", "name": "Oriol Huguet", "url": f"{SITE}/",
-            "jobTitle": "Especialista en IA, Marketing Deportivo, Digital Retail y E-commerce",
-            "sameAs": ["https://www.linkedin.com/in/oriol-huguet-digital-retail/"]}
+    return build_site.person_ld()
 
 
 def build():
     posts = sorted((parse(p) for p in CONTENT.glob("*.md")), key=lambda p: p["date"], reverse=True)
     tmp = ROOT / "scripts" / ".archivo.ttf"
     f = TTFont(ROOT / "assets" / "fonts" / "archivo.woff2"); f.flavor = None; f.save(tmp)
-    sitemap = [f"{SITE}/", f"{SITE}/reservar/", f"{SITE}/cv/", f"{SITE}/newsletter/", f"{SITE}/privacidad/", f"{SITE}/blog/"]
+    sitemap = [f"{SITE}/", f"{SITE}/charlas/", f"{SITE}/servicios/", f"{SITE}/sobre-mi/", f"{SITE}/contacto/", f"{SITE}/reservar/", f"{SITE}/cv/", f"{SITE}/newsletter/", f"{SITE}/privacidad/", f"{SITE}/blog/"]
     for i, p in enumerate(posts):
         body, toc, faqs, words = render(p)
         og_image(p, tmp)
@@ -220,7 +215,7 @@ def build():
   <div class="prose">{body}</div>
   <aside class="side" aria-label="Índice y autor"><div class="side-in">
     <nav class="toc" aria-label="Índice del artículo"><p>En este artículo</p><ol>{toc_html}</ol></nav>
-    <div class="author"><img src="/assets/img/oriol-avatar.webp" width="160" height="160" alt="" loading="lazy"><h2>Oriol Huguet</h2><p>Especialista en IA, marketing deportivo, digital retail y e-commerce. Profesor invitado de IA en Founderz y Director de Account Managers y Client Success en Spread It.</p><a class="btn btn--y" href="{WA_URL}" target="_blank" rel="noopener">Escríbeme</a></div>
+    <div class="author"><img src="/assets/img/oriol-avatar.webp" width="160" height="160" alt="" loading="lazy"><h2>Oriol Huguet</h2><p>Head of Marketing en Play Balor. Formador y ponente de IA aplicada al deporte y profesor invitado en Founderz.</p><a class="btn btn--y" href="/charlas/">Charlas y formaciones</a></div>
   </div></aside>
 </div>
 </article>
@@ -245,16 +240,16 @@ def build():
     ld = [person_ld(), {"@type": "Blog", "@id": f"{SITE}/blog/#blog", "name": "Blog de Oriol Huguet", "url": f"{SITE}/blog/", "inLanguage": "es",
                         "author": {"@id": f"{SITE}/#oriol"},
                         "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}/", "datePublished": p["date"]} for p in posts]}]
-    desc = "Blog de Oriol Huguet sobre inteligencia artificial, marketing deportivo, digital retail y e-commerce: guías prácticas para clubes, deportistas y marcas."
-    index = head("Blog de IA, marketing deportivo y e-commerce | Oriol Huguet", desc, f"{SITE}/blog/", f"{SITE}/assets/img/og-oriol-huguet.jpg", ld) + f'''
+    desc = "Artículos prácticos sobre IA en deporte, marketing deportivo, captación de socios y automatización para clubes y marcas."
+    index = head("Blog de IA en deporte y marketing deportivo | Oriol Huguet", desc, f"{SITE}/blog/", f"{SITE}/assets/img/og-oriol-huguet.jpg", ld) + f'''
 <body>
 {NAV.format(cur=' aria-current="page"')}
 <main id="main">
 <header class="bhero">
   <ol class="crumbs"><li><a href="/">Inicio</a></li><li>Blog</li></ol>
   <span class="label">El blog</span>
-  <h1>Ideas desde el <em>banquillo</em></h1>
-  <p class="lead">Guías prácticas sobre inteligencia artificial, marketing deportivo, digital retail y e-commerce para clubes, deportistas y marcas. Lo que aprendo en el campo, en clase y en cada proyecto.</p>
+  <h1>IA en deporte y <em>marketing deportivo</em></h1>
+  <p class="lead">Guías prácticas sobre IA en deporte, marketing deportivo, captación de socios y automatización para clubes y marcas. Lo que aprendo en el campo, en clase y en cada proyecto.</p>
 </header>
 <section class="sec wrap" aria-labelledby="arts-t">
   <h2 class="sr" id="arts-t">Todos los artículos</h2>
@@ -273,7 +268,7 @@ def build():
     # portada: últimos artículos
     home = ROOT / "index.html"
     h = home.read_text()
-    teaser = "".join(card(p, i + 1) for i, p in enumerate(posts[:3]))
+    teaser = "".join(f'<a class="o-post" href="/blog/{p["slug"]}/" data-rv style="--d:{i * 90}ms"><span>{esc(p["category"])}</span><h3>{esc(p["title"])}</h3><p>{esc(p["excerpt"])}</p><small>{fdate(p["date"])} · {p["read"]} min</small></a>' for i, p in enumerate(posts[:3]))
     h = re.sub(r"(<!-- blog:start -->).*?(<!-- blog:end -->)", lambda m: m.group(1) + teaser + m.group(2), h, flags=re.S)
     home.write_text(h)
 

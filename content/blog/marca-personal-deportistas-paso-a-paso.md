@@ -3,7 +3,7 @@ title: Marca personal para deportistas: guía práctica paso a paso
 slug: marca-personal-deportistas-paso-a-paso
 description: Guía de marca personal para deportistas: posicionamiento, historia, canales, pilares de contenido, IA sin perder autenticidad, patrocinadores y reputación.
 keyword: marca personal para deportistas
-category: Marca personal
+category: Marketing deportivo
 date: 2026-09-12
 read: 6
 excerpt: Cómo construir una marca personal como deportista sin postureo: qué contar, dónde, con qué ritmo y cómo cuidarla cuando llegan los patrocinadores.

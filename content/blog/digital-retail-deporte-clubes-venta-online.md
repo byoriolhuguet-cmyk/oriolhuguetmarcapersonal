@@ -3,7 +3,7 @@ title: Digital retail en el deporte: guía para clubes y marcas
 slug: digital-retail-deporte-clubes-venta-online
 description: Qué es el digital retail en el deporte y cómo aplicarlo: omnicanalidad, datos de producto, catálogo, drops, retail media y KPIs para clubes y marcas.
 keyword: digital retail en el deporte
-category: Digital retail
+category: Captación de socios
 date: 2026-10-06
 read: 6
 excerpt: Tienda del estadio, web, marketplaces y día de partido. Cómo conectar todos los puntos de venta de un club o marca deportiva y qué medir.

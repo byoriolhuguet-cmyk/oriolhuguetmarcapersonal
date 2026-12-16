@@ -3,7 +3,7 @@ title: Shopper marketing con IA: convertir al aficionado en cliente
 slug: shopper-marketing-ia-aficionado
 description: Guía de shopper marketing con IA para clubes y marcas deportivas: momentos de compra, segmentación con datos propios, ofertas personalizadas y RGPD.
 keyword: shopper marketing con IA
-category: Digital retail
+category: Automatización
 date: 2026-09-28
 read: 6
 excerpt: Un aficionado no compra igual un martes cualquiera que la mañana de un derbi. Así se aplica el shopper marketing con IA para vender en el momento justo y sin agobiar.

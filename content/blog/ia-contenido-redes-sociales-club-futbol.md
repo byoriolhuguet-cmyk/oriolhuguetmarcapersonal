@@ -3,7 +3,7 @@ title: IA para redes sociales de un club: flujo para el día de partido
 slug: ia-contenido-redes-sociales-club-futbol
 description: Cómo usar la IA para redes sociales de un club de fútbol: flujo de matchday, copys, subtítulos, clips, traducción, guía de voz y errores a evitar.
 keyword: IA para redes sociales de un club
-category: IA
+category: Clubes
 date: 2026-10-10
 read: 6
 excerpt: Un flujo de trabajo real para el contenido de un día de partido con IA, desde la planificación hasta la revisión final, sin perder la voz del club.

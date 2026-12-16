@@ -3,7 +3,7 @@ title: Ecommerce para clubes deportivos: cómo vender más merchandising
 slug: ecommerce-club-deportivo-merchandising
 description: Ecommerce para clubes deportivos: cómo elegir plataforma, ordenar tallas, personalizar camisetas, preparar la temporada y mejorar la conversión.
 keyword: ecommerce para clubes deportivos
-category: E-commerce
+category: Clubes
 date: 2026-10-02
 read: 6
 excerpt: Plataforma, catálogo, fichas de producto, personalización, logística y emails. Todo lo que revisaría antes de abrir o mejorar la tienda online de un club.
