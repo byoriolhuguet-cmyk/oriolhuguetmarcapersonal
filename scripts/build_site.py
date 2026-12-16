@@ -240,10 +240,26 @@ TALK_FAQ = [
     ("¿Con cuánta antelación hay que reservar?", "Cuanto antes, mejor, sobre todo para fechas de eventos. Escríbeme con la fecha aproximada y te confirmo disponibilidad."),
 ]
 SERVICES = [
-    ("01", "Charlas y formaciones", "Para clubes, federaciones, escuelas de negocio y eventos. De la masterclass a la formación de equipo, con casos reales del deporte.", "/charlas/", "Ver charlas", "a"),
-    ("02", "Sesiones prácticas para clubes", "Trabajamos con tus datos y tus tareas de verdad. Sales con flujos montados, no con una lista de herramientas.", "/servicios/", "Ver sesiones", "b"),
-    ("03", "IA aplicada al marketing deportivo", "Captación de socios, contenido, CRM y seguimiento comercial con IA, pensado para equipos pequeños.", "/servicios/", "Ver servicios", "c"),
+    ("01", "Charlas y formaciones", "Para clubes, federaciones, escuelas de negocio y eventos. De la masterclass a la formación de equipo, con casos reales del deporte.", "/charlas/", "Explora"),
+    ("02", "Sesiones prácticas para clubes", "Trabajamos con tus datos y tus tareas de verdad. Sales con flujos montados, no con una lista de herramientas.", "/servicios/", "Explora"),
+    ("03", "IA aplicada al marketing deportivo", "Captación de socios, contenido, CRM y seguimiento comercial con IA, pensado para equipos pequeños.", "/servicios/", "Explora"),
+    ("04", "Transformación de tu empresa con IA", "Rediseñamos cómo trabaja tu club, marca o empresa para que la IA forme parte del día a día: procesos, herramientas y equipo.", "/servicios/", "Explora"),
+    ("05", "Auditoría de IA", "Revisamos cómo trabajáis hoy y detectamos dónde la IA ahorra más tiempo y dinero. Sales con un plan priorizado de qué hacer primero.", "/servicios/", "Explora"),
 ]
+GO = '<span class="o-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+
+
+def acc_list(items):
+    """Tarjetas que se despliegan una a una al bajar (todas abiertas sin JS)."""
+    out = ""
+    for it in items:
+        n, t, d = it[0], it[1], it[2]
+        link = f'<a class="o-acc-go" href="{it[3]}">{it[4]}{GO}</a>' if len(it) > 3 and it[3] else ""
+        out += (f'<li class="o-acc-i"><article><header><h3>{t}</h3><span class="o-acc-n" aria-hidden="true">{n}</span></header>'
+                f'<div class="o-acc-b"><div><p>{d}</p>{link}</div></div></article></li>')
+    return f'<ol class="o-acc" data-acc>{out}</ol>'
+
+
 PATH = [
     ("Play Balor", "Head of Marketing", "Estrategia de marca, contenido, comunidad y procesos con IA desde cero.", "Dic 2026 – hoy", True),
     ("Recomed", "Business Development Specialist", "Relación con clubes y automatizaciones con IA, con Claude y HubSpot.", "Dic 2026 – hoy", True),
@@ -304,20 +320,33 @@ def marquee():
 
 
 def projects_html():
-    cards = "".join(f'''<li class="o-pj o-pj--{t}" style="--i:{i}">
-  <div class="o-pj-media"><span class="o-pj-tag">{tag}</span>{vis}</div>
-  <h3>{title}</h3><p>{txt}</p>
-</li>''' for i, (tag, title, txt, t, vis) in enumerate(PROJECTS))
+    def card(i, tag, title, txt, t, vis):
+        return (f'<li class="o-pj o-pj--{t}" style="order:{i}" data-rv>'
+                f'<div class="o-pj-media"><span class="o-pj-tag">{tag}</span>{vis}<span class="o-pj-hov" aria-hidden="true">{GO}</span></div>'
+                f'<h3>{title}</h3><p>{txt}</p></li>')
+    cols = "".join('<ul class="o-pj-col">' + "".join(card(i, *p) for i, p in enumerate(PROJECTS) if i % 3 == c) + '</ul>' for c in range(3))
     return f'''<section class="o-work" aria-labelledby="proj-t"><div class="o-wrap">
   <div class="o-work-head"><span class="o-eyebrow o-eyebrow--light">Proyectos</span><h2 class="o-h2" id="proj-t" data-rv>Proyectos seleccionados</h2></div>
-</div>
-<ol class="o-pjs" data-rv tabindex="0" aria-label="Proyectos, desplazable en horizontal">{cards}</ol>
-</section>'''
+  <div class="o-pjs">{cols}</div>
+  <p class="o-pj-more" data-rv>Más por venir</p>
+</div></section>'''
 
 
 def edu_html():
     return "".join(f'<li data-rv style="--d:{i * 60}ms">{logo(org)}<div><h3>{t}</h3><p>{inst}</p></div><time>{y}</time></li>'
                    for i, (t, inst, y, org) in enumerate(EDU))
+
+
+HERO_WORK = ["Play Balor", "Recomed", "Spread It", "CE Laietà", "Terrassa FC", "AR Stars Academy", "OneFootball", "Cobaltax", "Jabac i Terrassa"]
+HERO_EDU = ["Universitat de Barcelona", "Founderz", "Universidad Europea", "Johan Cruyff Institute", "Euncet Business School"]
+
+
+def hero_logos():
+    """Logos a los lados de la foto: a la izquierda, dónde he trabajado; a la derecha, dónde he estudiado."""
+    def side(names, cls, label):
+        slots = "".join(f'<span class="o-hl" style="--k:{k}" data-srcs="{"|".join(ORGS[n][0] for n in names[k::3])}">{logo(names[k], "o-hl-img")}</span>' for k in range(3))
+        return f'<span class="o-hls {cls}" role="img" aria-label="{label}">{slots}</span>'
+    return side(HERO_WORK, "o-hls--l", "Logos de entidades con las que he trabajado") + side(HERO_EDU, "o-hls--r", "Logos de universidades donde he estudiado")
 
 
 def home():
@@ -328,9 +357,7 @@ def home():
     problems = ["Equipos pequeños que hacen de todo.", "Tareas repetitivas que se comen la semana.",
                 "Socios y escuelas que llenar cada temporada.", "Contenido constante con pocos recursos."]
     prob_html = "".join(f'<li><small>0{i + 1}</small><span>{t}</span></li>' for i, t in enumerate(problems))
-    serv_html = "".join(f'''<li style="--i:{i}"><article class="o-card o-card--{c}">
-  <div><h3>{t}</h3><p>{d}</p><a class="o-more" href="{h}">{l}</a></div><span class="o-card-n" aria-hidden="true">{n}</span>
-</article></li>''' for i, (n, t, d, h, l, c) in enumerate(SERVICES))
+    serv_html = acc_list(SERVICES)
     now_cls = ' class="is-now"'
     path_html = "".join(f'<li{now_cls if now else ""} data-rv>{logo(o)}<h3>{o}</h3><p><b>{r}</b>{d}</p><time>{y}</time></li>'
                         for o, r, d, y, now in PATH)
@@ -352,7 +379,7 @@ def home():
         <p class="o-hero-role" data-rv style="--d:320ms"><b>Head of Marketing en Play Balor</b> · Formador y ponente de IA aplicada al deporte</p>
       </div>
     </div>
-    <figure class="o-hero-photo"><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
+    <figure class="o-hero-photo">{hero_logos()}<img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -375,7 +402,7 @@ def home():
 
 <section class="o-sec" style="padding-top:0" aria-labelledby="serv-t"><div class="o-wrap">
   <div class="o-sec-head"><span class="o-eyebrow">Servicios</span><h2 class="o-h2" id="serv-t" data-rv>Cómo puedo ayudarte</h2></div>
-  <ol class="o-stack">{serv_html}</ol>
+  {serv_html}
 </div></section>
 
 {projects_html()}
@@ -497,7 +524,6 @@ def talks():
                ("Masterclass", "Para escuelas de negocio y másteres. Más profundidad y casos."),
                ("Taller práctico", "Con ordenador delante. Cada asistente sale con algo montado."),
                ("Formación para equipo", "Para el equipo de un club o una marca, con sus propias tareas y herramientas.")]
-    topic_html = "".join(f'<li style="--i:{i}"><article class="o-card o-card--{"abcd"[i % 4] if i < 4 else "a"}"><div><h3>{t}</h3><p>{d}</p></div><span class="o-card-n" aria-hidden="true">0{i + 1}</span></article></li>' for i, (t, d) in enumerate(topics))
     fmt_html = "".join(f'<div class="o-tile" data-rv style="--d:{i * 80}ms"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(formats))
     h = head("Charlas y formaciones de IA en el deporte | Oriol Huguet",
              "Ponente y formador de IA aplicada al deporte para clubes, federaciones, marcas y escuelas de negocio. Charla, masterclass, taller o formación de equipo.",
@@ -516,7 +542,7 @@ def talks():
 
 <section class="o-sec" id="temas" aria-labelledby="top-t"><div class="o-wrap">
   <div class="o-sec-head"><span class="o-eyebrow">Temas</span><h2 class="o-h2" id="top-t" data-rv>Temas de charla</h2></div>
-  <ol class="o-stack">{topic_html}</ol>
+  {acc_list([(f"0{i + 1}", t, d) for i, (t, d) in enumerate(topics)])}
 </div></section>
 
 <section class="o-sec o-sec--soft" aria-labelledby="fmt-t"><div class="o-wrap">
@@ -550,7 +576,6 @@ def services():
              ("Sistema de captación de socios y escuelas deportivas", "Un recorrido completo para atraer, convertir y retener socios y familias: mensajes, formularios, seguimiento y recordatorios."),
              ("Automatización de contenido, CRM y seguimiento comercial", "Flujos con IA para producir contenido, ordenar contactos y no dejar ningún patrocinador ni cliente sin respuesta. Trabajo con herramientas como Claude y HubSpot."),
              ("Formación interna del equipo", "Para que tu equipo use la IA por su cuenta, con sus tareas y sus herramientas, cuando yo ya no esté.")]
-    items_html = "".join(f'<li style="--i:{i}"><article class="o-card o-card--{"acbd"[i]}"><div><h3>{t}</h3><p>{d}</p></div><span class="o-card-n" aria-hidden="true">0{i + 1}</span></article></li>' for i, (t, d) in enumerate(items))
     faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in SERV_FAQ)
     h = head("IA para clubes deportivos: captación y automatización",
              "Auditoría de IA, captación de socios, automatización de contenido y CRM, y formación de equipo para clubes y marcas deportivas con equipos pequeños.",
@@ -564,7 +589,7 @@ def services():
 
 <section class="o-sec" style="padding-top:0" aria-labelledby="srv-t"><div class="o-wrap">
   <div class="o-sec-head"><span class="o-eyebrow">Servicios</span><h2 class="o-h2" id="srv-t" data-rv>Qué hacemos</h2></div>
-  <ol class="o-stack">{items_html}</ol>
+  {acc_list([(f"0{i + 1}", t, d) for i, (t, d) in enumerate(items)])}
 </div></section>
 
 <section class="o-sec o-sec--soft" aria-labelledby="proc-t"><div class="o-wrap">

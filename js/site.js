@@ -106,4 +106,46 @@
     }, { passive: true });
     document.addEventListener('mouseleave', () => root.classList.remove('is-cur'));
   }
+
+  // Botones: el texto rueda hacia arriba al pasar el ratón (relleno curvo en CSS)
+  document.querySelectorAll('.o-btn').forEach(b => {
+    const t = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    if (!t) return;
+    const txt = t.textContent.trim(), r = document.createElement('span');
+    r.className = 'o-roll';
+    r.innerHTML = '<span></span><span aria-hidden="true"></span>';
+    r.firstChild.textContent = txt; r.lastChild.textContent = txt;
+    t.replaceWith(r, ' ');
+  });
+
+  // Tarjetas de servicios: se despliegan una a una al llegar a la pantalla
+  const acc = document.querySelectorAll('[data-acc] .o-acc-i');
+  if (acc.length) {
+    if (still || !('IntersectionObserver' in window)) acc.forEach(a => a.classList.add('on'));
+    else {
+      const ia = new IntersectionObserver(es => es.forEach(x => {
+        if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.add('on'); ia.unobserve(x.target); }
+      }), { rootMargin: '0px 0px -35% 0px' });
+      acc.forEach(a => ia.observe(a));
+    }
+  }
+
+  // Hero: logos que van apareciendo a los lados de la foto
+  const hero = document.querySelector('.o-hero');
+  if (hero) {
+    requestAnimationFrame(() => hero.classList.add('ready'));
+    if (!still) {
+      const slots = [...hero.querySelectorAll('.o-hl[data-srcs]')].map(el => ({ el, srcs: el.dataset.srcs.split('|'), i: 0 }))
+        .filter(s => s.srcs.length > 1);
+      let turn = 0;
+      if (slots.length) setInterval(() => {
+        if (document.hidden) return;
+        const s = slots[turn++ % slots.length], img = s.el.querySelector('img');
+        if (!img) return;
+        s.i = (s.i + 1) % s.srcs.length;
+        img.classList.add('out');
+        setTimeout(() => { img.src = s.srcs[s.i]; img.onload = () => img.classList.remove('out'); }, 600);
+      }, 1400);
+    }
+  }
 })();
