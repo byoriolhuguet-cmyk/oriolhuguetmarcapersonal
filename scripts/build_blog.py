@@ -104,10 +104,10 @@ def og_image(meta, font_path):
     y = 140
     for ln in lines:
         d.text((120, y), ln, font=f, fill=(243, 245, 250)); y += int(size * 1.08)
-    d.ellipse((120, 512, 176, 568), fill=(255, 199, 44))
-    d.text((134, 525), "OH", font=font(22, 900, 115), fill=(0, 14, 43))
+    mark = Image.open(Path(__file__).with_name("logo-oh-mark.png")).convert("RGBA").resize((60, 40), Image.LANCZOS)
+    im.paste(mark, (118, 520), mark)
     d.text((196, 520), "Oriol Huguet", font=font(30, 800, 100), fill=(243, 245, 250))
-    d.text((196, 556), "IA · Marketing deportivo · Digital retail · E-commerce", font=font(20, 500, 100), fill=(140, 151, 179))
+    d.text((196, 556), "IA aplicada al deporte · Marketing deportivo", font=font(20, 500, 100), fill=(140, 151, 179))
     out = ROOT / "assets" / "img" / "blog" / f"{meta['slug']}.jpg"
     im.save(out, quality=84, optimize=True)
 
@@ -143,7 +143,7 @@ def head(title, desc, url, og, extra_ld, kind="website"):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-oh-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -209,13 +209,13 @@ def build():
   <span class="label">{esc(p["category"])}</span>
   <h1>{esc(p["title"])}</h1>
   <p class="lead">{esc(p["excerpt"])}</p>
-  <div class="meta"><span class="who"><img src="/assets/img/oriol-avatar.webp" width="160" height="160" alt="Oriol Huguet"><span>Por <b>Oriol Huguet</b></span></span><time datetime="{p["date"]}">{fdate(p["date"])}</time><span>{p["read"]} min de lectura</span></div>
+  <div class="meta"><span class="who"><img src="/assets/img/oh26-avatar.webp" width="160" height="160" alt="Oriol Huguet"><span>Por <b>Oriol Huguet</b></span></span><time datetime="{p["date"]}">{fdate(p["date"])}</time><span>{p["read"]} min de lectura</span></div>
 </header>
 <div class="post wrap">
   <div class="prose">{body}</div>
   <aside class="side" aria-label="Índice y autor"><div class="side-in">
     <nav class="toc" aria-label="Índice del artículo"><p>En este artículo</p><ol>{toc_html}</ol></nav>
-    <div class="author"><img src="/assets/img/oriol-avatar.webp" width="160" height="160" alt="" loading="lazy"><h2>Oriol Huguet</h2><p>Head of Marketing en Play Balor. Formador y ponente de IA aplicada al deporte y profesor invitado en Founderz.</p><a class="btn btn--y" href="/charlas/">Charlas y formaciones</a></div>
+    <div class="author"><img src="/assets/img/oh26-avatar.webp" width="160" height="160" alt="" loading="lazy"><h2>Oriol Huguet</h2><p>Head of Marketing en Play Balor. Formador y ponente de IA aplicada al deporte y profesor invitado en Founderz.</p><a class="btn btn--y" href="/charlas/">Charlas y formaciones</a></div>
   </div></aside>
 </div>
 </article>
@@ -241,7 +241,7 @@ def build():
                         "author": {"@id": f"{SITE}/#oriol"},
                         "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}/", "datePublished": p["date"]} for p in posts]}]
     desc = "Artículos prácticos sobre IA en deporte, marketing deportivo, captación de socios y automatización para clubes y marcas."
-    index = head("Blog de IA en deporte y marketing deportivo | Oriol Huguet", desc, f"{SITE}/blog/", f"{SITE}/assets/img/og-oriol-huguet.jpg", ld) + f'''
+    index = head("Blog de IA en deporte y marketing deportivo | Oriol Huguet", desc, f"{SITE}/blog/", f"{SITE}/assets/img/og-oriol-huguet-2.jpg", ld) + f'''
 <body>
 {NAV.format(cur=' aria-current="page"')}
 <main id="main">

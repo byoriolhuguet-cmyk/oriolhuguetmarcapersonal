@@ -28,7 +28,7 @@ PAGE_CSS = '''
 .nl-me img{width:100%;height:auto;animation:nlrise 1.2s .1s var(--ease) both}
 @keyframes nlrise{from{transform:translateY(8%) scale(1.06)}}
 .nl-me-tag{position:absolute;z-index:2;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(0,14,43,.78);border:1px solid rgba(243,245,250,.12);font-size:.88rem;font-weight:700}
-.nl-me-tag b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--ink);font-size:.76rem;font-weight:900;font-stretch:115%}
+.nl-me-tag b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#00215e;color:var(--ink);font-size:.76rem;font-weight:900;font-stretch:115%}
 .nl-me-tag small{display:block;color:#b8c2da;font-weight:500;font-size:.74rem}
 .nl-join{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(100px,12vh,140px) clamp(20px,5vw,72px) clamp(40px,6vh,72px);background:radial-gradient(60% 50% at 50% 30%,rgba(10,58,156,.45) 0%,transparent 70%),linear-gradient(rgba(243,245,250,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(243,245,250,.035) 1px,transparent 1px) 0 0/56px 56px,var(--ink)}
 .nl-watch{width:clamp(74px,8vw,110px);height:auto;margin-bottom:22px;color:var(--accent);filter:drop-shadow(0 18px 30px rgba(255,199,44,.18))}
@@ -46,7 +46,7 @@ PAGE_CSS = '''
   .nl-split{grid-template-columns:1fr;min-height:0}
   .nl-me{height:34svh;min-height:250px}
   .nl-me picture{width:min(62vw,calc((max(34svh,250px) - 100px) * 1.05))}
-  .nl-me-tag{padding:6px 14px 6px 6px;font-size:.8rem}.nl-me-tag b{width:30px;height:30px}
+  .nl-me-tag{padding:6px 14px 6px 6px;font-size:.8rem}.nl-me-tag b{width:30px;height:30px}.nl-me-tag b img{width:21px;height:auto}
   .nl-join{padding-top:28px}
   .nl-watch{display:none}
   .nl-join h1{margin-top:14px}
@@ -152,18 +152,18 @@ def newsletter_page():
     cards_html = "".join(f'<li class="rv"><span class="emo" aria-hidden="true">{e}</span><h3>{t}</h3><p>{p}</p></li>' for e, t, p in cards)
     html = page_head("Punto Muerto — Newsletter de IA y deporte | Oriol Huguet", SUB, url,
                      f"{SITE}/assets/img/og-punto-muerto.jpg", ld, NL_CSS + PAGE_CSS).replace(
-        "<style>", '<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/assets/img/oriol-560.avif 560w, /assets/img/oriol-860.avif 860w, /assets/img/oriol-1240.avif 1240w" imagesizes="(max-width: 900px) 100vw, 50vw">\n<style>', 1) + f'''
+        "<style>", '<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/assets/img/oh26-560.avif 560w, /assets/img/oh26-860.avif 860w, /assets/img/oh26-1240.avif 1240w" imagesizes="(max-width: 900px) 100vw, 50vw">\n<style>', 1) + f'''
 <body>
 {NAV.format(cur="").replace('<li><a href="/newsletter/">Newsletter</a></li>', '<li><a href="/newsletter/" aria-current="page">Newsletter</a></li>')}
 <main id="main">
 <section class="nl-split" aria-labelledby="nl-title">
   <div class="nl-me">
     <picture>
-      <source type="image/avif" srcset="/assets/img/oriol-560.avif 560w, /assets/img/oriol-860.avif 860w, /assets/img/oriol-1240.avif 1240w" sizes="(max-width: 900px) 100vw, 50vw">
-      <source type="image/webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width: 900px) 100vw, 50vw">
-      <img src="/assets/img/oriol-860.webp" width="1240" height="1181" alt="Oriol Huguet, autor de la newsletter Punto Muerto" fetchpriority="high" decoding="async">
+      <source type="image/avif" srcset="/assets/img/oh26-560.avif 560w, /assets/img/oh26-860.avif 860w, /assets/img/oh26-1240.avif 1240w" sizes="(max-width: 900px) 100vw, 50vw">
+      <source type="image/webp" srcset="/assets/img/oh26-560.webp 560w, /assets/img/oh26-860.webp 860w, /assets/img/oh26-1240.webp 1240w" sizes="(max-width: 900px) 100vw, 50vw">
+      <img src="/assets/img/oh26-860.webp" width="1240" height="1181" alt="Oriol Huguet, autor de la newsletter Punto Muerto" fetchpriority="high" decoding="async">
     </picture>
-    <p class="nl-me-tag"><b>OH</b><span>Oriol Huguet<small>Autor de Punto Muerto</small></span></p>
+    <p class="nl-me-tag"><b><img src="/assets/img/logo-oh-mark.svg" width="26" height="17" alt=""></b><span>Oriol Huguet<small>Autor de Punto Muerto</small></span></p>
   </div>
   <div class="nl-join">
     <svg class="nl-watch" viewBox="0 0 100 112" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M40 6h20M50 6v10M78 26l6-6"/><circle cx="50" cy="62" r="40"/><g class="hand"><path d="M50 62V36"/></g><circle cx="50" cy="62" r="4" fill="currentColor"/></svg>
@@ -182,7 +182,7 @@ def newsletter_page():
 
 <section class="nl-sec nl-who" aria-labelledby="nl-who-t">
   <div class="nl-who-grid">
-    <div class="nl-who-photo rv"><picture><source type="image/avif" srcset="/assets/img/oriol-card.avif"><img src="/assets/img/oriol-card.webp" width="520" height="683" alt="Oriol Huguet" loading="lazy" decoding="async"></picture></div>
+    <div class="nl-who-photo rv"><picture><source type="image/avif" srcset="/assets/img/oh26-card.avif"><img src="/assets/img/oh26-card.webp" width="520" height="683" alt="Oriol Huguet" loading="lazy" decoding="async"></picture></div>
     <div>
       <h2 id="nl-who-t">Quién la <em>escribe</em></h2>
       <p>Soy <b>Oriol Huguet</b>. Trabajo en marketing y gestión deportiva y estoy construyendo un proyecto de IA para el deporte. Aquí comparto lo que aprendo cada semana.</p>
@@ -214,7 +214,7 @@ def privacy_page():
     url = f"{SITE}/privacidad/"
     desc = "Política de privacidad de oriolhuguet.com y de la newsletter Punto Muerto: qué datos se recogen, para qué, con qué base legal y cómo ejercer tus derechos."
     ld = [person_ld(), {"@type": "WebPage", "@id": url, "url": url, "name": "Política de privacidad", "inLanguage": "es"}]
-    html = page_head("Política de privacidad | Oriol Huguet", desc, url, f"{SITE}/assets/img/og-oriol-huguet.jpg", ld, PAGE_CSS) + f'''
+    html = page_head("Política de privacidad | Oriol Huguet", desc, url, f"{SITE}/assets/img/og-oriol-huguet-2.jpg", ld, PAGE_CSS) + f'''
 <body>
 {NAV.format(cur="")}
 <main id="main">

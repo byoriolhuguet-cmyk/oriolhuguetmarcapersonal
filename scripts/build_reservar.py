@@ -50,7 +50,7 @@ PAGE_CSS = BOOK_CSS + '''
 .rs-alt a{color:var(--paper);text-underline-offset:4px}
 '''
 
-WHO = '''<div class="rs-who"><img src="/assets/img/oriol-avatar.webp" width="160" height="160" alt="Oriol Huguet"><span><b>Oriol Huguet</b>IA aplicada al deporte · Head of Marketing en Play Balor</span></div>'''
+WHO = '''<div class="rs-who"><img src="/assets/img/oh26-avatar.webp" width="160" height="160" alt="Oriol Huguet"><span><b>Oriol Huguet</b>IA aplicada al deporte · Head of Marketing en Play Balor</span></div>'''
 
 
 def reservar_page():
@@ -59,7 +59,7 @@ def reservar_page():
                         "description": SUB, "inLanguage": "es", "about": {"@id": f"{SITE}/#oriol"}}]
     kinds = "".join(f'<li><span class="e" aria-hidden="true">{t["emoji"]}</span><span><b>{t["title"]}</b><small>{t["who"]}. {t["desc"]}</small></span></li>' for t in TYPES)
     html = page_head("Reserva una sesión sobre IA en tu club | Oriol Huguet", SUB, url,
-                     f"{SITE}/assets/img/og-oriol-huguet.jpg", ld, PAGE_CSS) + f'''
+                     f"{SITE}/assets/img/og-oriol-huguet-2.jpg", ld, PAGE_CSS) + f'''
 <body>
 {NAV.format(cur="")}
 <main id="main">

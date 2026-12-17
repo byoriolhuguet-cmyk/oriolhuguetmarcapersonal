@@ -23,7 +23,7 @@ WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.
 WA = f'<a class="o-wa" href="{WA_URL}" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">{WA_SVG}</a>'
 CTA_TALK = "/charlas/#reserva"
 CTA_CLUB = "/contacto/?tipo=club"
-OG = f"{SITE}/assets/img/og-oriol-huguet.jpg"
+OG = f"{SITE}/assets/img/og-oriol-huguet-2.jpg"
 ARROW = '<span class="o-arrow" aria-hidden="true">↗</span>'
 MENU = [("/charlas/", "Charlas"), ("/servicios/", "Servicios"), ("/sobre-mi/", "Sobre mí"), ("/blog/", "Blog"), ("/contacto/", "Contacto")]
 CV_PDF = "/cv/oriol-huguet-cv.pdf"
@@ -64,7 +64,7 @@ def esc(s):
 
 def person_ld():
     return {"@type": "Person", "@id": f"{SITE}/#oriol", "name": "Oriol Huguet", "url": f"{SITE}/",
-            "image": f"{SITE}/assets/img/oriol-1240.webp", "email": f"mailto:{EMAIL}",
+            "image": f"{SITE}/assets/img/oh26-1240.webp", "email": f"mailto:{EMAIL}",
             "jobTitle": "Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte",
             "description": PROMISE + ".",
             "worksFor": [{"@type": "Organization", "name": "Play Balor"}, {"@type": "Organization", "name": "Recomed"}],
@@ -122,7 +122,7 @@ def head(title, desc, path, ld, extra=""):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-oh-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -137,7 +137,7 @@ def header(cur=""):
     links = "".join(f'<a href="{h}"{cur_attr if h == cur else ""}>{t}</a>' for h, t in MENU)
     return f'''<a class="o-skip" href="#main">Saltar al contenido</a>
 <header class="o-h"><div class="o-h-in">
-  <a class="o-brand" href="/" aria-label="Oriol Huguet, inicio"><b>OH</b><span>Oriol Huguet</span></a>
+  <a class="o-brand" href="/" aria-label="Oriol Huguet, inicio"><b><img src="/assets/img/logo-oh-mark.svg" width="26" height="17" alt=""></b><span>Oriol Huguet</span></a>
   <nav class="o-menu" aria-label="Principal">{links}</nav>
   <a class="o-btn o-btn--navy o-h-cta" href="{CTA_TALK}">Reserva una charla</a>
   <details class="o-mm"><summary aria-label="Abrir menú"><span></span></summary>
@@ -148,7 +148,7 @@ def header(cur=""):
 
 FOOTER = f'''<footer class="o-foot"><div class="o-wrap">
   <div class="o-foot-in">
-    <div><a class="o-brand" href="/"><b>OH</b><span>Oriol Huguet</span></a><p>{PROMISE}.</p></div>
+    <div><a class="o-brand" href="/"><b><img src="/assets/img/logo-oh-mark.svg" width="26" height="17" alt=""></b><span>Oriol Huguet</span></a><p>{PROMISE}.</p></div>
     <div><h2>Trabajo</h2><ul><li><a href="/charlas/">Charlas y formaciones</a></li><li><a href="/servicios/">Servicios para clubes</a></li><li><a href="/reservar/">Reservar una llamada</a></li></ul></div>
     <div><h2>Sobre mí</h2><ul><li><a href="/sobre-mi/">Mi historia</a></li><li><a href="/cv/">CV</a></li><li><a href="/blog/">Blog</a></li><li><a href="/newsletter/">Newsletter Punto Muerto</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="/contacto/">Escríbeme</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @byoriolhuguet</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
@@ -282,7 +282,7 @@ MARQUEE = [
     ["CE Laietà", "Forty Love Coffee", "Ron Cihuatán", "Café El Salvador", "Lleida Esportiu", "Jabac i Terrassa", "Terrassa FC", "Founderz"],
 ]
 WORDMARK = {"Founderz", "Cobaltax", "Recomed", "CE Laietà", "Café El Salvador", "Ron Cihuatán", "Euncet Business School", "Universidad Europea"}
-AVATAR = '<img class="o-pj-av" src="/assets/img/oriol-avatar.webp" width="96" height="96" alt="" loading="lazy">'
+AVATAR = '<img class="o-pj-av" src="/assets/img/oh26-avatar.webp" width="96" height="96" alt="" loading="lazy">'
 PROJECTS = [
     # (etiqueta, título, texto, tipo de tarjeta, contenido visual)
     ("Play Balor", "Balor, la app", "Head of Marketing: marca, contenido y comunidad desde cero.", "balor",
@@ -359,7 +359,7 @@ def home():
           faq_ld(f"{SITE}/", HOME_FAQ)]
     h = head("Oriol Huguet | IA aplicada al deporte y marketing deportivo",
              "Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con IA. Head of Marketing en Play Balor, formador y ponente de IA aplicada al deporte.",
-             "/", ld, '<link rel="preload" as="image" href="/assets/img/oriol-860.webp" imagesrcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" imagesizes="(max-width:960px) 92vw, 46vw" fetchpriority="high">\n')
+             "/", ld, '<link rel="preload" as="image" href="/assets/img/oh26-860.webp" imagesrcset="/assets/img/oh26-560.webp 560w, /assets/img/oh26-860.webp 860w, /assets/img/oh26-1240.webp 1240w" imagesizes="(max-width:960px) 92vw, 46vw" fetchpriority="high">\n')
     body = f'''<section class="o-hero" aria-labelledby="hero-t">
   <div class="o-hero-in">
     <div class="o-hero-main">
@@ -371,7 +371,7 @@ def home():
         <p class="o-hero-role" data-rv style="--d:320ms"><b>Head of Marketing en Play Balor</b> · Formador y ponente de IA aplicada al deporte</p>
       </div>
     </div>
-    <figure class="o-hero-photo"><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w, /assets/img/oriol-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
+    <figure class="o-hero-photo"><img src="/assets/img/oh26-860.webp" srcset="/assets/img/oh26-560.webp 560w, /assets/img/oh26-860.webp 860w, /assets/img/oh26-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -468,7 +468,7 @@ def about():
     <p class="o-lead" data-rv style="--d:160ms">Soy Oriol Huguet, de Barcelona. Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con inteligencia artificial, sin necesidad de equipos enormes.</p>
     <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="{CTA_TALK}">Reserva una charla {ARROW}</a><a class="o-btn o-btn--ghost" href="/cv/">Ver CV</a><a class="o-btn o-btn--soft" href="{CV_PDF}" download="Oriol-Huguet-CV.pdf">{DL_SVG}Descargar CV</a></div>
   </div>
-  <figure class="o-photo" data-rv><img src="/assets/img/oriol-860.webp" srcset="/assets/img/oriol-560.webp 560w, /assets/img/oriol-860.webp 860w" sizes="(max-width:760px) 92vw, 44vw" width="860" height="819" alt="Oriol Huguet"></figure>
+  <figure class="o-photo" data-rv><img src="/assets/img/oh26-860.webp" srcset="/assets/img/oh26-560.webp 560w, /assets/img/oh26-860.webp 860w" sizes="(max-width:760px) 92vw, 44vw" width="860" height="819" alt="Oriol Huguet"></figure>
 </div></section>
 
 <section class="o-sec" style="padding-top:0" aria-labelledby="story-t"><div class="o-wrap">
