@@ -64,7 +64,7 @@ def esc(s):
 
 def person_ld():
     return {"@type": "Person", "@id": f"{SITE}/#oriol", "name": "Oriol Huguet", "url": f"{SITE}/",
-            "image": f"{SITE}/assets/img/oh26-1240.webp", "email": f"mailto:{EMAIL}",
+            "image": f"{SITE}/assets/img/oh26b-1024.webp", "email": f"mailto:{EMAIL}",
             "jobTitle": "Head of Marketing en Play Balor · Formador y ponente de IA aplicada al deporte",
             "description": PROMISE + ".",
             "worksFor": [{"@type": "Organization", "name": "Play Balor"}, {"@type": "Organization", "name": "Recomed"}],
@@ -359,7 +359,7 @@ def home():
           faq_ld(f"{SITE}/", HOME_FAQ)]
     h = head("Oriol Huguet | IA aplicada al deporte y marketing deportivo",
              "Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con IA. Head of Marketing en Play Balor, formador y ponente de IA aplicada al deporte.",
-             "/", ld, '<link rel="preload" as="image" href="/assets/img/oh26-860.webp" imagesrcset="/assets/img/oh26-560.webp 560w, /assets/img/oh26-860.webp 860w, /assets/img/oh26-1240.webp 1240w" imagesizes="(max-width:960px) 92vw, 46vw" fetchpriority="high">\n')
+             "/", ld, '<link rel="preload" as="image" href="/assets/img/oh26b-800.webp" imagesrcset="/assets/img/oh26b-520.webp 520w, /assets/img/oh26b-800.webp 800w, /assets/img/oh26b-1024.webp 1024w" imagesizes="(max-width:960px) 92vw, 46vw" fetchpriority="high">\n')
     body = f'''<section class="o-hero" aria-labelledby="hero-t">
   <div class="o-hero-in">
     <div class="o-hero-main">
@@ -371,7 +371,7 @@ def home():
         <p class="o-hero-role" data-rv style="--d:320ms"><b>Head of Marketing en Play Balor</b> · Formador y ponente de IA aplicada al deporte</p>
       </div>
     </div>
-    <figure class="o-hero-photo"><img src="/assets/img/oh26-860.webp" srcset="/assets/img/oh26-560.webp 560w, /assets/img/oh26-860.webp 860w, /assets/img/oh26-1240.webp 1240w" sizes="(max-width:960px) 92vw, 44vw" width="1240" height="1181" alt="Oriol Huguet" fetchpriority="high"></figure>
+    <figure class="o-hero-photo"><img src="/assets/img/oh26b-800.webp" srcset="/assets/img/oh26b-520.webp 520w, /assets/img/oh26b-800.webp 800w, /assets/img/oh26b-1024.webp 1024w" sizes="(max-width:960px) 92vw, 44vw" width="1024" height="1350" alt="Oriol Huguet" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -468,7 +468,7 @@ def about():
     <p class="o-lead" data-rv style="--d:160ms">Soy Oriol Huguet, de Barcelona. Ayudo a clubes y marcas deportivas a captar, vender y operar mejor con inteligencia artificial, sin necesidad de equipos enormes.</p>
     <div class="o-btns" data-rv style="--d:240ms"><a class="o-btn o-btn--navy" href="{CTA_TALK}">Reserva una charla {ARROW}</a><a class="o-btn o-btn--ghost" href="/cv/">Ver CV</a><a class="o-btn o-btn--soft" href="{CV_PDF}" download="Oriol-Huguet-CV.pdf">{DL_SVG}Descargar CV</a></div>
   </div>
-  <figure class="o-photo" data-rv><img src="/assets/img/oh26-860.webp" srcset="/assets/img/oh26-560.webp 560w, /assets/img/oh26-860.webp 860w" sizes="(max-width:760px) 92vw, 44vw" width="860" height="819" alt="Oriol Huguet"></figure>
+  <figure class="o-photo" data-rv><img src="/assets/img/oh26b-800.webp" srcset="/assets/img/oh26b-520.webp 520w, /assets/img/oh26b-800.webp 800w" sizes="(max-width:760px) 92vw, 44vw" width="800" height="1055" alt="Oriol Huguet"></figure>
 </div></section>
 
 <section class="o-sec" style="padding-top:0" aria-labelledby="story-t"><div class="o-wrap">

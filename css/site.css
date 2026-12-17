@@ -102,14 +102,14 @@ body.o{margin:0;background:var(--o-bg);color:var(--o-ink);font:400 1.0625rem/1.6
 .o-hero-copy>p:first-child{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.45;max-width:34ch;text-wrap:pretty}
 .o-hero-role{font-size:.92rem;color:var(--o-sub)}
 .o-hero-role b{color:var(--o-ink);font-weight:600}
-.o-hero-photo{position:relative;width:100%;max-width:620px;justify-self:end;aspect-ratio:1240/1181}
-.o-hero-photo::before{content:"";position:absolute;inset:12% 4% 0;border-radius:999px 999px 0 0;background:radial-gradient(70% 60% at 50% 30%,#123f93 0%,var(--o-navy) 60%,var(--o-dark) 100%)}
+.o-hero-photo{position:relative;width:100%;max-width:540px;justify-self:end;aspect-ratio:1024/1350}
+.o-hero-photo::before{content:"";position:absolute;inset:9% 0 0;border-radius:999px 999px 0 0;background:radial-gradient(70% 60% at 50% 30%,#123f93 0%,var(--o-navy) 60%,var(--o-dark) 100%)}
 .o-hero-photo img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;will-change:transform}
 @media (max-width:960px){
   .o-hero{min-height:0;padding-top:100px}
   .o-hero-in{grid-template-columns:1fr;gap:8px}
   .o-hero-main{padding-bottom:12px}
-  .o-hero-photo{justify-self:center;max-width:440px}
+  .o-hero-photo{justify-self:center;max-width:400px}
 }
 
 /* ---------- pruebas (cifras) ---------- */
