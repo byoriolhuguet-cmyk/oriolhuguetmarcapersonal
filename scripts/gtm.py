@@ -1,21 +1,22 @@
-"""Google Tag Manager (GTM-MXG93HH9) con aviso de cookies.
+"""Google Tag Manager (GTM-MXG93HH9) y Google Analytics 4 (G-SJ781QJ5T6) con aviso de cookies.
 
 GTM (y con él Google Analytics) solo se carga si la persona acepta las cookies de analítica.
 La elección se guarda en localStorage ("oh-consent": "granted" | "denied") y se puede cambiar
 con cualquier elemento que tenga el atributo data-cookies (enlace «Cookies» del pie).
 """
 GTM_ID = "GTM-MXG93HH9"
+GA_ID = "G-SJ781QJ5T6"  # Google Analytics 4 (flujo «oriol huguet»), se carga directo con gtag.js
 
 _JS = r"""
 (function(){
-var K='oh-consent',ID='%s',w=window,d=document,loaded=0;
+var K='oh-consent',ID='%s',GA='%s',w=window,d=document,loaded=0;
 w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){dataLayer.push(arguments);};
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
 function set(v){try{localStorage.setItem(K,v)}catch(e){}}
 function load(){if(loaded)return;loaded=1;gtag('consent','update',{analytics_storage:'granted'});gtag('js',new Date());
 dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;
-j.src='https://www.googletagmanager.com/gtm.js?id='+ID;d.head.appendChild(j);}
+j.src='https://www.googletagmanager.com/gtm.js?id='+ID;d.head.appendChild(j);var a=d.createElement('script');a.async=true;a.src='https://www.googletagmanager.com/gtag/js?id='+GA;d.head.appendChild(a);gtag('config',GA);}
 function clear(){var h=location.hostname.replace(/^www\./,'');d.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
 if(/^_ga|^_gid|^_gat/.test(n)){['',';domain=.'+h,';domain='+location.hostname].forEach(function(x){d.cookie=n+'=;Max-Age=0;path=/'+x})}})}
 var css='.ck{position:fixed;z-index:9990;left:16px;right:16px;bottom:16px;max-width:440px;padding:20px 22px;border-radius:18px;background:#00215e;color:#f3f5fa;'+
@@ -35,7 +36,7 @@ var v=get();if(v==='granted')load();
 function ready(){if(!v)show();d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cookies]');if(t){e.preventDefault();show()}});}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
 })();
-""" % GTM_ID
+""" % (GTM_ID, GA_ID)
 
 GTM_HEAD = ("<!-- Google Tag Manager -->\n<script>" + " ".join(l.strip() for l in _JS.strip().splitlines()) +
             "</script>\n<!-- End Google Tag Manager -->")
