@@ -6,6 +6,7 @@ cada artículo y actualiza el bloque del blog en la portada, sitemap.xml y
 llms.txt. Requiere: pip install markdown pillow fonttools brotli
 Uso: python3 scripts/build_blog.py
 """
+from gtm import GTM_HEAD
 import html
 import io
 import json
@@ -126,6 +127,7 @@ def head(title, desc, url, og, extra_ld, kind="website"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{GTM_HEAD}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="author" content="Oriol Huguet">

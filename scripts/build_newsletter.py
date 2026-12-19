@@ -248,6 +248,13 @@ def privacy_page():
       <dt>Conservación</dt><dd>El tiempo necesario para atender tu consulta y, si trabajamos juntos, el que marque la ley.</dd>
     </dl>
 
+    <h2 id="analitica">Analítica web</h2>
+    <dl>
+      <dt>Qué uso</dt><dd>Google Tag Manager y Google Analytics (Google Ireland Ltd.), para saber cuántas personas visitan la web y qué páginas leen.</dd>
+      <dt>Datos</dt><dd>Datos de navegación agregados: páginas vistas, dispositivo, navegador, país aproximado y origen de la visita. No los uso para identificarte.</dd>
+      <dt>Cookies</dt><dd>Google Analytics usa cookies propias (_ga y similares). Puedes bloquearlas o borrarlas desde la configuración de tu navegador.</dd>
+    </dl>
+
     <h2>Tus derechos</h2>
     <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad (ARCO-POL) escribiendo a <a href="mailto:contact@oriolhuguet.com">contact@oriolhuguet.com</a>. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 

@@ -4,6 +4,7 @@
 Páginas: / · /sobre-mi/ · /charlas/ · /servicios/ · /contacto/ y la cabecera de llms.txt.
 Orden de build: build_site.py → build_blog.py → build_newsletter.py → build_reservar.py
 """
+from gtm import GTM_HEAD
 import html
 import json
 from datetime import date
@@ -105,6 +106,7 @@ def head(title, desc, path, ld, extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{GTM_HEAD}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="author" content="Oriol Huguet">
