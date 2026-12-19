@@ -155,7 +155,7 @@ FOOTER = f'''<footer class="o-foot"><div class="o-wrap">
     <div><h2>Sobre mí</h2><ul><li><a href="/sobre-mi/">Mi historia</a></li><li><a href="/cv/">CV</a></li><li><a href="/blog/">Blog</a></li><li><a href="/newsletter/">Newsletter Punto Muerto</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="/contacto/">Escríbeme</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @byoriolhuguet</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
   </div>
-  <div class="o-foot-bottom"><span>© {date.today().year} Oriol Huguet · Barcelona</span><a href="/privacidad/">Privacidad</a></div>
+  <div class="o-foot-bottom"><span>© {date.today().year} Oriol Huguet · Barcelona</span><span><a href="/privacidad/">Privacidad</a> · <a href="/privacidad/#analitica" data-cookies>Cookies</a></span></div>
 </div></footer>'''
 
 SCRIPTS = '<script src="/js/site.js" defer></script>'

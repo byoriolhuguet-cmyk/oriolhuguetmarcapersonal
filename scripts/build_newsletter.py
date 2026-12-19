@@ -96,7 +96,7 @@ PAGE_CSS = '''
 @media (max-width:600px){.legal dl{grid-template-columns:1fr;gap:2px}.legal dd{margin-bottom:12px}}
 '''
 
-FOOT = '''<footer class="foot"><span>© 2026 Oriol Huguet</span><span><a href="/newsletter/">Newsletter Punto Muerto</a> · <a href="/privacidad/">Privacidad</a></span><a href="/">Volver a la web ↑</a></footer>'''
+FOOT = '''<footer class="foot"><span>© 2026 Oriol Huguet</span><span><a href="/newsletter/">Newsletter Punto Muerto</a> · <a href="/privacidad/">Privacidad</a> · <a href="/privacidad/#analitica" data-cookies>Cookies</a></span><a href="/">Volver a la web ↑</a></footer>'''
 
 
 def page_head(title, desc, url, og, ld, extra_css=""):
@@ -252,7 +252,8 @@ def privacy_page():
     <dl>
       <dt>Qué uso</dt><dd>Google Tag Manager y Google Analytics (Google Ireland Ltd.), para saber cuántas personas visitan la web y qué páginas leen.</dd>
       <dt>Datos</dt><dd>Datos de navegación agregados: páginas vistas, dispositivo, navegador, país aproximado y origen de la visita. No los uso para identificarte.</dd>
-      <dt>Cookies</dt><dd>Google Analytics usa cookies propias (_ga y similares). Puedes bloquearlas o borrarlas desde la configuración de tu navegador.</dd>
+      <dt>Cookies</dt><dd>Google Analytics usa cookies propias (_ga y similares) que solo se activan si las aceptas en el aviso de cookies. Si las rechazas, no se carga ninguna herramienta de analítica.</dd>
+      <dt>Cambiar tu elección</dt><dd><a href="#analitica" data-cookies>Configurar cookies</a> cuando quieras. También puedes borrarlas desde tu navegador.</dd>
     </dl>
 
     <h2>Tus derechos</h2>
