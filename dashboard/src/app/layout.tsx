@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   manifest: '/dashboard/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Oriol Huguet', statusBarStyle: 'default' },
-  icons: { icon: '/dashboard/icon-192.png', apple: '/dashboard/apple-icon.png' },
+  icons: { icon: '/dashboard/icon-oh-192.png', apple: '/dashboard/apple-icon-oh.png' },
   formatDetection: { telephone: false },
 };
 export const viewport: Viewport = {

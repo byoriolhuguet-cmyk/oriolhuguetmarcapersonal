@@ -3,7 +3,7 @@ import { COOKIE, verifySession } from '@/lib/auth';
 
 const PUBLIC = ['/login', '/api/login'];
 // Archivos de la app instalable (sin datos privados)
-const ASSET = /^\/(manifest\.webmanifest|sw\.js|icon-(192|512|maskable)\.png|apple-icon\.png)$/;
+const ASSET = /^\/(manifest\.webmanifest|sw\.js|icon-oh-(192|512|maskable)\.png|apple-icon-oh\.png|logo-oh-mark\.svg)$/;
 
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname; // sin basePath
