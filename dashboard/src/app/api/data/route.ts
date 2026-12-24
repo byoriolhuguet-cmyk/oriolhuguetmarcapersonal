@@ -5,7 +5,9 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 // La clave va en ?key= (no en un segmento dinámico): en Vercel, las rutas [param]
 // con middleware + basePath daban INFINITE_LOOP_DETECTED.
-const OK = /^[a-zA-Z0-9:_.\-]{1,90}$/;
+const KEY = /^[a-zA-Z0-9:_.\-]{1,90}$/;
+// Las claves «secret:» (enlaces privados de calendario) solo se leen desde el servidor
+const OK = { test: (k: string) => KEY.test(k) && !k.startsWith('secret:') };
 
 export async function GET(req: NextRequest) {
   const key = req.nextUrl.searchParams.get('key') || '';

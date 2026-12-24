@@ -3,6 +3,10 @@
 export type Area = { id: string; label: string; short: string; desc: string; color: string; icon: string; group: string };
 
 export const ICONS = {
+  link: 'M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2',
+  chat: 'M4 20l1.4-4.2A8 8 0 1 1 8.6 19z',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  refresh: 'M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
   flame: 'M12 21c3.9 0 7-2.8 7-6.6 0-3-1.8-5.3-3.6-7.1-.4 1.6-1.3 2.8-2.6 3.3.2-3.3-1.3-6.1-4.1-7.6.2 2.7-1 4.6-2.5 6.2C4.8 10.7 5 12.6 5 14.4 5 18.2 8.1 21 12 21z',
   home: 'M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
@@ -41,6 +45,7 @@ export const AREAS: Area[] = [
   { id: 'finance', label: 'Finanzas', short: 'Finanzas', desc: 'Ingresos, gastos, ahorro y patrimonio.', color: '#059669', icon: ICONS.finance, group: 'Orden' },
   { id: 'brain', label: 'Segundo cerebro', short: 'Ideas', desc: 'Notas, ideas, lecturas y todo lo que quieres recordar.', color: '#ca8a04', icon: ICONS.brain, group: 'Orden' },
   { id: 'resources', label: 'Papeles', short: 'Papeles', desc: 'Documentos, trámites, seguros y suscripciones.', color: '#64748b', icon: ICONS.resources, group: 'Orden' },
+  { id: 'connections', label: 'Conexiones', short: 'Conexiones', desc: 'Google Calendar, WhatsApp y tu informe diario: que el panel se llene solo.', color: '#4f46e5', icon: ICONS.link, group: 'Orden' },
 ];
 export const GROUPS = ['Día a día', 'Crecer', 'Vida', 'Orden'];
 export const area = (id: string) => AREAS.find((a) => a.id === id);

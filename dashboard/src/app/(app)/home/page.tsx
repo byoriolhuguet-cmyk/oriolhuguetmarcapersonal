@@ -9,6 +9,7 @@ import { AREAS, ICONS, area } from '@/lib/areas';
 import { Icon, AreaChip } from '@/components/Shell';
 import { Progress, Modal, Btn } from '@/components/ui';
 import { DayList, PItem } from '@/components/Planner';
+import { useGcal, GEvent } from '@/lib/gcal';
 import RecordList from '@/components/RecordList';
 
 const FIN_CATS = ['Nómina', 'Negocio', 'Freelance', 'Inversiones', 'Vivienda', 'Comida', 'Transporte', 'Ocio', 'Salud', 'Formación', 'Suscripciones', 'Ropa', 'Viajes', 'Otros'];
@@ -63,6 +64,7 @@ function useAreaLines() {
     experiences: places.length ? plural(places.length, 'lugar en el mapa', 'lugares en el mapa') : 'Pon tu primer sitio en el mapa',
     finance: hasTx ? `Ahorro del mes: ${Math.round(mt.rate)}%` : 'Apunta tu primer gasto',
     brain: ideas.length + notes.length ? plural(ideas.length + notes.length, 'idea o nota', 'ideas y notas') : 'Guarda tu primera idea',
+    connections: 'Calendar, WhatsApp e informe diario',
     resources: subs.length ? plural(subs.length, 'suscripción', 'suscripciones') : 'Ordena tus papeles',
   } as Record<string, string>;
 }
@@ -104,14 +106,14 @@ function streak(days: string[], t: string) {
 }
 
 /** Tira con los 7 días de la semana y cuántas cosas hay en cada uno */
-function WeekStrip({ items, todo, t }: { items: PItem[]; todo: any[]; t: string }) {
+function WeekStrip({ items, todo, t, g }: { items: PItem[]; todo: any[]; t: string; g: GEvent[] }) {
   const d0 = parse(t); const mon = addDays(t, -((d0.getDay() + 6) % 7));
   const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
   const L = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
   return (
     <Link href="/planning#week" className="week-strip" aria-label="Ver la semana en la agenda">
       {days.map((d, i) => {
-        const n = items.filter((x) => x.date === d).length + todo.filter((x) => x.due === d && x.status !== 'Hecho').length;
+        const n = items.filter((x) => x.date === d).length + g.filter((x) => x.date <= d && x.endDate >= d).length + todo.filter((x) => x.due === d && x.status !== 'Hecho').length;
         return <span key={d} className={`ws-d ${d === t ? 'now' : ''} ${d < t ? 'past' : ''}`}><small>{L[i]}</small><b>{parse(d).getDate()}</b><i>{Array.from({ length: Math.min(n, 3) }, (_, k) => <em key={k} />)}</i></span>;
       })}
     </Link>
@@ -186,6 +188,11 @@ export default function Home() {
   const [projects] = useStore<any[]>('projects:index', PROJECT_SEED);
   const [apps] = useStore<any[]>('home:apps', APP_SEED);
   const lines = useAreaLines();
+  const wkMon = addDays(t, -((parse(t).getDay() + 6) % 7));
+  const { events: gAll, calendars: gCals } = useGcal(wkMon < t ? wkMon : t, addDays(t, 7));
+  const gWeek = gAll;
+  const gToday = gAll.filter((e) => e.date <= t && e.endDate >= t);
+  const gNext = gAll.filter((e) => e.date > t && e.date <= addDays(t, 7));
   const [editApps, setEditApps] = useState(false);
   const [quick, setQuick] = useState<Quick>('');
   const [f, setF] = useState<Record<string, any>>({});
@@ -199,8 +206,11 @@ export default function Home() {
   const hDone = habits.filter((h) => h.days.includes(t)).length;
   const doneToday = todo.filter((x) => x.status === 'Hecho' && x.doneAt === t).length;
   const hasFocus = !!focus.trim();
-  const total = todayItems.length + habits.length + dueToday.length + doneToday + (hasFocus ? 1 : 0);
-  const done = todayItems.filter((i) => i.done).length + hDone + doneToday + (hasFocus && focusDone ? 1 : 0);
+  const now = new Date().toTimeString().slice(0, 5);
+  const gTimed = gToday.filter((e) => !e.allDay && e.date === t);
+  const gPast = gTimed.filter((e) => (e.end || e.time) <= now).length;
+  const total = todayItems.length + habits.length + dueToday.length + doneToday + (hasFocus ? 1 : 0) + gTimed.length;
+  const done = todayItems.filter((i) => i.done).length + hDone + doneToday + (hasFocus && focusDone ? 1 : 0) + gPast;
   const goals = [...q.filter((g) => g.status === 'En marcha'), ...an.filter((g) => g.status === 'En marcha')].slice(0, 4);
   const upcoming = items.filter((i) => i.date > t && i.date <= addDays(t, 7)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).slice(0, 5);
   const mt = monthTotals(tx, monthOf(t)); const nw = netWorth(assets, sav, inv, debts);
@@ -208,8 +218,8 @@ export default function Home() {
   const sl = sleep.filter((s) => s.date >= addDays(t, -6) && s.hours); const slAvg = sl.length ? sum(sl.map((s) => s.hours)) / sl.length : 0;
   const hour = new Date().getHours();
   const hello = hour < 6 ? 'Buenas noches' : hour < 14 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches';
-  const summary = total && done >= total ? 'Lo has hecho todo por hoy. Buen trabajo: el resto es tiempo tuyo.' : !total && !pending.length ? 'Día despejado. Elige lo único que tiene que pasar hoy y empieza por ahí.'
-    : [todayItems.length && plural(todayItems.length, 'evento', 'eventos'), pending.length && plural(pending.length, 'tarea pendiente', 'tareas pendientes'), habits.length && `${hDone}/${habits.length} hábitos`].filter(Boolean).join(' · ');
+  const summary = total && done >= total && !gToday.some((e) => !e.allDay && e.time > new Date().toTimeString().slice(0, 5)) ? 'Lo has hecho todo por hoy. Buen trabajo: el resto es tiempo tuyo.' : !total && !pending.length && !gToday.length ? 'Día despejado. Elige lo único que tiene que pasar hoy y empieza por ahí.'
+    : [(todayItems.length + gToday.length) && plural(todayItems.length + gToday.length, 'evento', 'eventos'), pending.length && plural(pending.length, 'tarea pendiente', 'tareas pendientes'), habits.length && `${hDone}/${habits.length} hábitos`].filter(Boolean).join(' · ');
   const numbers = [
     (assets.length || sav.length || inv.length || debts.length) && { l: 'Patrimonio', v: eur(nw), c: '#059669', href: '/finance' },
     tx.some((x) => x.date && monthOf(x.date) === monthOf(t)) && { l: 'Ahorro del mes', v: `${Math.round(mt.rate)}%`, s: `${eur(mt.bal)} de ${eur(mt.inc)}`, c: '#059669', href: '/finance' },
@@ -255,7 +265,7 @@ export default function Home() {
               <input value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="Lo único que tiene que pasar hoy…" />
               {hasFocus && <button type="button" className="focus-ok" aria-pressed={focusDone} onClick={(e) => { e.preventDefault(); setFocusDone(!focusDone); if (!focusDone) flash('¡Foco cumplido! Lo importante, hecho.'); }}><Icon d={ICONS.check} size={16} stroke={2.6} />{focusDone ? 'Hecho' : 'Marcar hecho'}</button>}
             </span></label>
-          <WeekStrip items={items} todo={todo} t={t} />
+          <WeekStrip items={items} todo={todo} t={t} g={gWeek} />
         </div>
         <Ring value={total ? done / total : 0} free={!total} label={`${done} de ${total} hecho`} />
       </section>
@@ -271,8 +281,11 @@ export default function Home() {
       <div className="grid g2 home-today">
         <section className="card">
           <header className="card-h"><h3><AreaChip id="planning" size={28} />Hoy en tu agenda</h3><Link href="/planning" className="more">Ver agenda <Icon d={ICONS.arrow} size={14} /></Link></header>
-          <div className="card-b"><DayList storeKey="plan:items" date={t} compact />
-            {upcoming.length > 0 && <div className="next"><div className="nav-t">Próximos días</div>{upcoming.map((x) => <div key={x.id} className="next-i"><span>{fdate(x.date)}{x.time ? ` · ${x.time}` : ''}</span>{x.title}</div>)}</div>}
+          <div className="card-b">
+            {gToday.map((e) => <div key={e.id} className="g-ev" style={{ ['--c' as any]: e.color }}><i /><small>{e.allDay || e.date !== t ? 'Todo el día' : `${e.time}${e.end ? `–${e.end}` : ''}`}</small><span>{e.title}{e.location && <span className="muted small"> · {e.location}</span>}</span><em>{e.cal}</em></div>)}
+            <DayList storeKey="plan:items" date={t} compact quiet={gToday.length > 0} />
+            {!gCals.length && <Link href="/connections" className="g-cta"><Icon d={ICONS.link} size={16} />Conecta Google Calendar para ver aquí tus eventos sin apuntarlos</Link>}
+            {(upcoming.length > 0 || gNext.length > 0) && <div className="next"><div className="nav-t">Próximos días</div>{[...upcoming.map((x) => ({ id: x.id, date: x.date, time: x.time || '', title: x.title, c: '' })), ...gNext.map((e) => ({ id: e.id, date: e.date, time: e.allDay ? '' : e.time, title: e.title, c: e.color }))].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 6).map((x) => <div key={x.id} className="next-i" style={x.c ? { ['--c' as any]: x.c } : undefined}><span>{fdate(x.date)}{x.time ? ` · ${x.time}` : ''}</span>{x.c && <i className="next-dot" />}{x.title}</div>)}</div>}
           </div>
         </section>
         <section className="card">

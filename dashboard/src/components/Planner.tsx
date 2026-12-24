@@ -14,7 +14,7 @@ export function QuickAdd({ onAdd, placeholder = 'Añadir… (ej. "9:30 Reunión"
     onKeyDown={(e) => { if (e.key === 'Enter' && v.trim()) { const q = parseQuick(v); onAdd(q.title, q.time); setV(''); } }} />;
 }
 
-export function DayList({ storeKey, date, compact }: { storeKey: string; date: string; compact?: boolean }) {
+export function DayList({ storeKey, date, compact, quiet }: { storeKey: string; date: string; compact?: boolean; quiet?: boolean }) {
   const [items, setItems] = useItems(storeKey);
   const day = items.filter((i) => i.date === date).sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : 1);
   const upd = (id: string, ch: Partial<PItem>) => setItems((a) => a.map((i) => (i.id === id ? { ...i, ...ch } : i)));
@@ -31,7 +31,7 @@ export function DayList({ storeKey, date, compact }: { storeKey: string; date: s
           <button className="it-a it-x" aria-label="Eliminar" onClick={() => setItems((a) => a.filter((x) => x.id !== i.id))}>✕</button>
         </div>
       ))}
-      {!day.length && <div className="muted small" style={{ padding: '8px 0' }}>Día libre.</div>}
+      {!day.length && !quiet && <div className="muted small" style={{ padding: '8px 0' }}>Día libre.</div>}
       <div style={{ marginTop: 8 }}><QuickAdd onAdd={(title, time) => setItems((a) => [...a, { id: uid(), title, date, time }])} /></div>
     </div>
   );

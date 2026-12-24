@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { COOKIE, verifySession } from '@/lib/auth';
 
-const PUBLIC = ['/login', '/api/login'];
+// /api/cron/daily y /api/whatsapp se protegen con su propio secreto (CRON_SECRET / firma de Meta)
+const PUBLIC = ['/login', '/api/login', '/api/cron/daily', '/api/whatsapp'];
 // Archivos de la app instalable (sin datos privados)
 const ASSET = /^\/(manifest\.webmanifest|sw\.js|icon-oh-(192|512|maskable)\.png|apple-icon-oh\.png|logo-oh-mark\.svg)$/;
 

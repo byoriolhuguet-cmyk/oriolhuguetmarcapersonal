@@ -31,7 +31,9 @@ Abre `oriolhuguet.com/dashboard` en el móvil y añádelo a la pantalla de inici
 - `src/components/RecordList.tsx`: tabla/tablero/formulario genérico; casi todas las secciones son configuración de este componente.
 - Proyectos: `proj:<id>:tasks|meetings|fin|folders|clubs|cal…`. Plantilla “Con CRM de clubes” (Recomed) añade CRM y clasificación.
 
-## Integraciones (estado)
-- **Google Calendar**: embebido (pestaña Planning → Calendario) + botón “GCal ↗” en cada evento. Sincronización bidireccional = requiere OAuth de Google (siguiente fase).
+## Conexiones (sección «Conexiones» del panel)
+- **Google Calendar (lectura, automático)**: pega en Conexiones la «Dirección secreta en formato iCal» de cada calendario. Se guarda en la clave `secret:gcal` (solo legible desde el servidor). También vale la variable `GCAL_ICS_URLS` (varias separadas por comas). Los eventos aparecen en Inicio, Agenda → Calendario, el informe y la orden «hoy». Se releen cada 5 min.
+- **WhatsApp (API oficial de WhatsApp Business / Cloud API de Meta)**: webhook `https://www.oriolhuguet.com/dashboard/api/whatsapp`. Variables: `WA_TOKEN`, `WA_PHONE_ID`, `WA_TO` (tu móvil con prefijo, sin +), `WA_VERIFY_TOKEN`, `WA_APP_SECRET`; opcional `WA_TEMPLATE`/`WA_TEMPLATE_LANG` para el informe cuando hace más de 24 h que no escribes. Solo acepta mensajes de `WA_TO` firmados por Meta. Órdenes: gasto/ingreso, tarea, evento, nota/idea, hábito, peso, entreno, hoy, mañana, semana, tareas, ayuda (`src/lib/server/commands.ts`). Se pueden probar desde el chat de Conexiones.
+- **Informe diario**: Vercel Cron (`vercel.json`) llama a `/dashboard/api/cron/daily` a las 06:00 UTC con `CRON_SECRET`. Envía por email (`GMAIL_USER` + `GMAIL_APP_PASSWORD`, contraseña de aplicación de Google; destino `REPORT_TO` o el mismo Gmail) y/o WhatsApp. Vista previa y envío de prueba en Conexiones.
 - **Drive / carpetas locales**: enlaces y rutas de referencia por proyecto. Una web alojada no puede leer tu disco.
 - **Mapa**: Leaflet + OpenStreetMap (sin API key). Pegar un enlace de Google Maps fija el pin.

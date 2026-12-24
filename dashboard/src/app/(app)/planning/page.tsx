@@ -1,4 +1,5 @@
 'use client';
+import GAgenda from '@/components/GAgenda';
 import { useStore } from '@/lib/store';
 import { PageHead, Tabs, Card, Btn } from '@/components/ui';
 import Planner from '@/components/Planner';
@@ -6,26 +7,12 @@ import HabitTracker from '@/components/Habit';
 import RecordList from '@/components/RecordList';
 import { today } from '@/lib/util';
 
-function CalendarEmbed() {
-  const [cfg, setCfg] = useStore<{ id: string }>('plan:cal', { id: '' });
-  const src = cfg.id ? `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(cfg.id)}&ctz=Europe%2FMadrid&mode=WEEK&showTitle=0&showPrint=0&wkst=2` : '';
-  return (
-    <div className="stack">
-      <Card title="Google Calendar" action={<a className="btn sm" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer">Abrir ↗</a>}>
-        <div className="row"><input className="input" style={{ maxWidth: 360 }} placeholder="Tu email de Google (o ID del calendario)" value={cfg.id} onChange={(e) => setCfg({ id: e.target.value.trim() })} />
-          <span className="muted small">Se muestra tu calendario real (debes tener la sesión de Google abierta en este navegador). Cada tarea del planner tiene un icono de calendario para enviarla a tu calendario.</span></div>
-      </Card>
-      {src ? <iframe title="Google Calendar" src={src} style={{ border: 0, width: '100%', height: 680, borderRadius: 14, background: '#fff' }} /> : <Card><div className="empty">Introduce tu email de Google arriba para ver el calendario aquí.</div></Card>}
-    </div>
-  );
-}
-
 export default function Planning() {
   return (
     <>
       <PageHead n="03" title="Agenda" sub="Calendario, planners, hábitos y rutinas." />
       <Tabs tabs={[
-        { id: 'cal', label: 'Calendario', node: <CalendarEmbed /> },
+        { id: 'cal', label: 'Calendario', node: <GAgenda /> },
         { id: 'day', label: 'Diario', node: <Planner storeKey="plan:items" mode="day" /> },
         { id: 'week', label: 'Semanal', node: <Planner storeKey="plan:items" mode="week" /> },
         { id: 'month', label: 'Mensual', node: <Planner storeKey="plan:items" mode="month" /> },
