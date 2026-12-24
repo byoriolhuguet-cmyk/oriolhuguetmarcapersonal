@@ -98,7 +98,7 @@ export default function RecordList(p: Props) {
         <Btn variant="primary" onClick={() => open()}>+ {p.addLabel || 'Añadir'}</Btn>
       </div>
 
-      {list.length === 0 ? <Empty action={rows.length === 0 ? <Btn variant="primary" onClick={() => open()}>+ {p.addLabel || 'Añadir'}</Btn> : undefined}>{rows.length ? 'Ningún resultado con estos filtros.' : (p.emptyText || 'Todavía no hay nada aquí. Empieza con el primero.')}</Empty> : view === 'board' && gb ? (
+      {list.length === 0 ? <Empty action={rows.length === 0 ? <Btn variant="primary" onClick={() => open()}>+ {p.addLabel || 'Añadir'}</Btn> : undefined}>{rows.length ? 'Ningún resultado con estos filtros.' : (p.emptyText || 'Aún está vacío. Añade el primero y lo verás aquí.')}</Empty> : view === 'board' && gb ? (
         <div className="board">
           {[...(gb.options || []), ''].filter((o, i, a) => o || list.some((r) => !a.includes(r[gb.key]) || !r[gb.key])).map((o) => {
             const known = gb.options || [];

@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { today, addDays, parse, MONTHS, WEEKDAYS_LONG, cap, eur, sum, fdate, monthOf, uid, safeUrl } from '@/lib/util';
 import { PROJECT_SEED, APP_SEED } from '@/lib/seeds';
@@ -89,6 +89,28 @@ function AppTile({ a }: { a: any }) {
 
 type Quick = '' | 'task' | 'event' | 'money' | 'note';
 
+/** Días seguidos cumpliendo un hábito (cuenta desde hoy, o desde ayer si hoy aún no está marcado) */
+function streak(days: string[], t: string) {
+  const set = new Set(days); let d = set.has(t) ? t : addDays(t, -1); let n = 0;
+  while (set.has(d)) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+/** Tira con los 7 días de la semana y cuántas cosas hay en cada uno */
+function WeekStrip({ items, todo, t }: { items: PItem[]; todo: any[]; t: string }) {
+  const d0 = parse(t); const mon = addDays(t, -((d0.getDay() + 6) % 7));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
+  const L = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  return (
+    <Link href="/planning#week" className="week-strip" aria-label="Ver la semana en la agenda">
+      {days.map((d, i) => {
+        const n = items.filter((x) => x.date === d).length + todo.filter((x) => x.due === d && x.status !== 'Hecho').length;
+        return <span key={d} className={`ws-d ${d === t ? 'now' : ''} ${d < t ? 'past' : ''}`}><small>{L[i]}</small><b>{parse(d).getDate()}</b><i>{Array.from({ length: Math.min(n, 3) }, (_, k) => <em key={k} />)}</i></span>;
+      })}
+    </Link>
+  );
+}
+
 export default function Home() {
   const t = today(); const d = parse(t);
   const [focus, setFocus] = useStore<string>('home:focus:' + t, '');
@@ -143,6 +165,13 @@ export default function Home() {
     setQuick('');
   };
   const set = (k: string, v: any) => setF((x) => ({ ...x, [k]: v }));
+  // El buscador puede pedir abrir un «añadir» (desde Inicio por evento, desde otra página con ?add=)
+  useEffect(() => {
+    const k = new URLSearchParams(location.search).get('add') as Quick | null;
+    if (k && ['task', 'event', 'money', 'note'].includes(k)) { openQuick(k); history.replaceState(null, '', location.pathname); }
+    const on = (e: Event) => openQuick((e as CustomEvent).detail);
+    addEventListener('dash:quick', on); return () => removeEventListener('dash:quick', on);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const QUICK: [Quick, string, string, string][] = [
     ['task', 'Tarea', ICONS.check, '#2563eb'], ['event', 'Evento', ICONS.planning, '#7c3aed'],
     ['money', 'Gasto o ingreso', ICONS.euro, '#059669'], ['note', 'Idea o nota', ICONS.brain, '#ca8a04'],
@@ -157,6 +186,7 @@ export default function Home() {
           <p>{summary}</p>
           <label className="focus"><span><Icon d={ICONS.sun} size={16} />Foco de hoy</span>
             <input value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="Lo único que tiene que pasar hoy…" /></label>
+          <WeekStrip items={items} todo={todo} t={t} />
         </div>
         <Ring value={total ? done / total : 0} free={!total} label={`${done} de ${total} hecho`} />
       </section>
@@ -200,15 +230,16 @@ export default function Home() {
           {habits.length ? <div className="hpills">{habits.map((h) => { const on = h.days.includes(t); return (
             <button key={h.id} type="button" className={`hpill ${on ? 'on' : ''}`} aria-pressed={on}
               onClick={() => setHabits((a) => a.map((x) => (x.id === h.id ? { ...x, days: on ? x.days.filter((y) => y !== t) : [...x.days, t] } : x)))}>
-              <span className="hp-c"><Icon d={ICONS.check} size={14} stroke={2.6} /></span>{h.name}</button>); })}</div>
+              <span className="hp-c"><Icon d={ICONS.check} size={14} stroke={2.6} /></span>{h.name}
+              {streak(h.days, t) > 1 && <span className="hp-s" title={`${streak(h.days, t)} días seguidos`}><Icon d={ICONS.flame} size={13} stroke={2} />{streak(h.days, t)}</span>}</button>); })}</div>
             : <div className="calm"><Icon d={ICONS.sparkle} size={20} />Aún no tienes hábitos. <Link href="/planning">Créalos en Agenda → Hábitos</Link> y márcalos aquí cada día con un toque.</div>}
         </div>
       </section>
 
       <h2 className="sec-t">Tu vida, por áreas</h2>
       <div className="tiles">
-        {AREAS.filter((a) => a.id !== 'home').map((a) => (
-          <Link key={a.id} href={`/${a.id}`} className="tile" style={{ ['--c' as any]: a.color }}>
+        {AREAS.filter((a) => a.id !== 'home').map((a, i) => (
+          <Link key={a.id} href={`/${a.id}`} className="tile" style={{ ['--c' as any]: a.color, ['--i' as any]: i }}>
             <AreaChip id={a.id} size={40} />
             <b>{a.label}</b>
             <span>{lines[a.id]}</span>

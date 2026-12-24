@@ -3,6 +3,8 @@
 export type Area = { id: string; label: string; short: string; desc: string; color: string; icon: string; group: string };
 
 export const ICONS = {
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  flame: 'M12 21c3.9 0 7-2.8 7-6.6 0-3-1.8-5.3-3.6-7.1-.4 1.6-1.3 2.8-2.6 3.3.2-3.3-1.3-6.1-4.1-7.6.2 2.7-1 4.6-2.5 6.2C4.8 10.7 5 12.6 5 14.4 5 18.2 8.1 21 12 21z',
   home: 'M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
   vision: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12.6a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z',
   planning: 'M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 13h3M8 16.5h6',
@@ -42,3 +44,18 @@ export const AREAS: Area[] = [
 ];
 export const GROUPS = ['Día a día', 'Crecer', 'Vida', 'Orden'];
 export const area = (id: string) => AREAS.find((a) => a.id === id);
+
+/** Pestañas de cada sección, para el buscador (id = el que usa <Tabs>) */
+export const SUBTABS: Record<string, [string, string][]> = {
+  planning: [['cal', 'Calendario'], ['day', 'Diario'], ['week', 'Semanal'], ['month', 'Mensual'], ['habits', 'Hábitos'], ['todo', 'Tareas'], ['routines', 'Rutinas']],
+  projects: [['act', 'Activos'], ['idea', 'Ideas pendientes'], ['done', 'Completados'], ['board', 'Gestionar'], ['tasks', 'Tareas por proyecto'], ['prog', 'Seguimiento']],
+  vision: [['vision', 'Mi visión'], ['hor', '1 · 3 · 5 · 10 años'], ['ann', 'Objetivos anuales'], ['q', 'Objetivos trimestrales'], ['areas', 'Áreas de vida'], ['res', 'Seguimiento'], ['inc', 'Estructura de ingresos']],
+  career: [['exp', 'Experiencia'], ['cv', 'CV y portfolio'], ['skills', 'Habilidades'], ['net', 'Networking'], ['opp', 'Oportunidades'], ['plan', 'Plan de carrera']],
+  education: [['uni', 'Universidad'], ['courses', 'Cursos'], ['books', 'Libros'], ['lang', 'Idiomas'], ['extra', 'Formación complementaria'], ['notes', 'Apuntes'], ['res', 'Recursos']],
+  health: [['ov', 'Resumen'], ['wk', 'Entrenamientos'], ['pr', 'Progreso físico'], ['nut', 'Nutrición'], ['me', 'Peso y medidas'], ['sl', 'Sueño'], ['hab', 'Hábitos saludables']],
+  relationships: [['Familia', 'Familia'], ['Amigos', 'Amigos'], ['Pareja', 'Pareja'], ['dates', 'Fechas importantes'], ['keep', 'Mantener en contacto']],
+  experiences: [['map', 'Mapa'], ['Bucket list', 'Bucket list'], ['Viaje', 'Viajes'], ['Restaurante', 'Restaurantes'], ['Lugar por conocer', 'Lugares por conocer'], ['all', 'Todo']],
+  finance: [['ov', 'Resumen'], ['tx', 'Ingresos y gastos'], ['bud', 'Presupuesto'], ['sav', 'Ahorros'], ['inv', 'Inversiones'], ['nw', 'Patrimonio neto'], ['debt', 'Deudas'], ['goals', 'Objetivos financieros'], ['fi', 'Independencia financiera']],
+  brain: [['lib', 'Biblioteca'], ['notes', 'Notas'], ['ideas', 'Ideas'], ['refl', 'Reflexiones'], ['art', 'Artículos'], ['res', 'Recursos']],
+  resources: [['docs', 'Documentación'], ['tram', 'Trámites'], ['ins', 'Seguros'], ['subs', 'Suscripciones'], ['war', 'Garantías'], ['adm', 'Información administrativa']],
+};
