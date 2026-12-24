@@ -5,6 +5,7 @@
 import { readKey, updateKey, sid } from './data';
 import { todayTz, addDaysIso, weekdayEs, fdateEs } from './time';
 import { eventsBetween } from './gcal';
+import { searchAll, Hit } from './search';
 
 const CATS = ['Nómina', 'Negocio', 'Freelance', 'Inversiones', 'Vivienda', 'Comida', 'Transporte', 'Ocio', 'Salud', 'Formación', 'Suscripciones', 'Ropa', 'Viajes', 'Otros'];
 const HINT: [RegExp, string][] = [
@@ -40,8 +41,10 @@ export const HELP = [
   '• gasto 12,50 comida cena con Marta', '• ingreso 2000 nómina',
   '• tarea llamar al club mañana', '• evento viernes 18:30 reunión Recomed',
   '• nota … / idea …', '• hábito leer (lo marca como hecho hoy)', '• peso 78,4 · entreno fuerza 45',
-  '• hoy · mañana · semana · tareas',
-  'Cualquier otro texto se guarda como nota en tu bandeja.',
+  '• qué tengo el viernes · hoy · semana · tareas',
+  '• cuánto he gastado este mes · próximos cumpleaños',
+  '• busca Recomed · he hecho enviar factura',
+  'Si escribes otra cosa, la busco en todo tu panel.',
 ].join('\n');
 
 async function dayText(d: string, t: string) {
@@ -53,7 +56,7 @@ async function dayText(d: string, t: string) {
     ...(due.length ? ['', '*Tareas*', ...due.slice(0, 8).map((x) => `• ${x.task}${x.due < d ? ' (vencida)' : ''}`)] : [])].join('\n');
 }
 
-export async function runCommand(raw: string, source = 'WhatsApp'): Promise<string> {
+async function baseCommand(raw: string, source: string): Promise<string | null> {
   const text = raw.trim(); if (!text) return HELP;
   const t = todayTz();
   const [w0, ...restW] = text.split(/\s+/); const cmd = norm(w0).replace(/[:.,]$/, ''); const rest = restW.join(' ').trim();
@@ -93,9 +96,16 @@ export async function runCommand(raw: string, source = 'WhatsApp'): Promise<stri
     await updateKey<any[]>('plan:items', [], (a) => [...a, { id: sid(), title: cmd === 'evento' ? title : `${w0[0].toUpperCase() + w0.slice(1)}: ${title}`, date: date || t, time }]);
     return `📅 Evento guardado: «${title}», ${pretty(date || t, t)}${time ? ` a las ${time}` : ''}.`;
   }
-  if (['habito', 'hecho'].includes(cmd)) {
+  if (['habito', 'hecho', 'hecha', 'completar', 'completada', 'terminado', 'terminada'].includes(cmd) || /^he (hecho|terminado|acabado)\s/.test(norm(text))) {
+    const what = /^he (hecho|terminado|acabado)\s/.test(norm(text)) ? text.split(/\s+/).slice(2).join(' ') : rest;
     const hs = await readKey<any[]>('plan:habits', []);
-    const h = hs.find((x) => norm(x.name).includes(norm(rest))) || hs.find((x) => norm(rest).includes(norm(x.name)));
+    const h = what ? hs.find((x) => norm(x.name).includes(norm(what))) || hs.find((x) => norm(what).includes(norm(x.name))) : undefined;
+    if (!h && cmd !== 'habito') {
+      const todo = await readKey<any[]>('plan:todo', []);
+      const tk = todo.find((x) => x.status !== 'Hecho' && norm(x.task).includes(norm(what))) || todo.find((x) => x.status !== 'Hecho' && norm(what).split(' ').filter((w) => w.length > 3).every((w) => norm(x.task).includes(w)));
+      if (tk) { await updateKey<any[]>('plan:todo', [], (a) => a.map((x) => (x.id === tk.id ? { ...x, status: 'Hecho', doneAt: t } : x))); return `✅ Tarea completada: «${tk.task}». Una menos.`; }
+      return `No encuentro ninguna tarea ni hábito pendiente que se parezca a «${what}».`;
+    }
     if (!h) return hs.length ? `No encuentro ese hábito. Tienes: ${hs.map((x) => x.name).join(', ')}` : 'Aún no tienes hábitos. Créalos en Agenda → Hábitos.';
     await updateKey<any[]>('plan:habits', [], (a) => a.map((x) => (x.id === h.id ? { ...x, days: Array.from(new Set([...(x.days || []), t])) } : x)));
     return `🔥 «${h.name}» marcado como hecho hoy.`;
@@ -112,8 +122,74 @@ export async function runCommand(raw: string, source = 'WhatsApp'): Promise<stri
     await updateKey<any[]>('hf:workouts', [], (a) => [{ id: sid(), _c: Date.now(), date: t, type, focus: what || type, duration: mins }, ...a]);
     return `💪 Entreno apuntado: ${what || type}${mins ? `, ${mins} min` : ''}.`;
   }
-  const isIdea = cmd === 'idea'; const isNote = cmd === 'nota';
-  const body = isIdea || isNote ? rest : text;
-  await updateKey<any[]>('brain:notes', [], (a) => [{ id: sid(), title: body.split('\n')[0].slice(0, 80), body, tag: isIdea ? 'Idea' : 'Bandeja', date: t, t: Date.now() }, ...a]);
-  return isIdea || isNote ? `💡 Guardado en tu segundo cerebro.` : `📝 Guardado como nota en tu bandeja. (Escribe «ayuda» para ver lo que puedo hacer).`;
+  if (cmd === 'idea' || cmd === 'nota') {
+    if (!rest) return 'Escribe la nota después de la palabra. Ejemplo: «idea charla de IA en el deporte»';
+    await updateKey<any[]>('brain:notes', [], (a) => [{ id: sid(), title: rest.split('\n')[0].slice(0, 80), body: rest, tag: cmd === 'idea' ? 'Idea' : 'Bandeja', date: t, t: Date.now() }, ...a]);
+    return `💡 Guardado en tu segundo cerebro.`;
+  }
+  return null;
+}
+
+export type Turn = { reply: string; results?: Hit[]; actions?: { label: string; text: string }[] };
+const plural = (n: number, a: string, b: string) => `${n} ${n === 1 ? a : b}`;
+
+/** Lo que entiende el chat del panel (y WhatsApp): órdenes, preguntas y búsquedas */
+export async function chatTurn(raw: string, source = 'Panel'): Promise<Turn> {
+  const text = raw.trim().replace(/[¿?¡!]+/g, ' ').trim(); if (!text) return { reply: HELP };
+  const b = await baseCommand(text, source); if (b !== null) return { reply: b };
+  const n = norm(text); const t = todayTz();
+
+  // Buscar
+  const sm = n.match(/^(?:busca(?:r|me)?|encuentra|donde (?:esta|estan|tengo|guarde)|buscame)\s+(.+)$/);
+  if (sm) {
+    const q = text.split(/\s+/).slice(n.startsWith('donde') ? 2 : 1).join(' ');
+    const results = await searchAll(q, 20);
+    return { reply: results.length ? `He encontrado ${plural(results.length, 'resultado', 'resultados')} con «${q}»:` : `No he encontrado nada con «${q}».`, results,
+      actions: results.length ? undefined : [{ label: 'Guardarlo como nota', text: `nota ${q}` }] };
+  }
+  // Qué tengo (hoy, mañana, el viernes, el 31/12, esta semana)
+  if (/^(que|q) (tengo|hay|hago)\b|^agenda\b|^planes\b/.test(n)) {
+    if (/semana/.test(n)) { const out: string[] = []; for (let i = 0; i < 7; i++) out.push(await dayText(addDaysIso(t, i), t)); return { reply: out.join('\n\n') }; }
+    const { date } = takeWhen(text.split(/\s+/).slice(2).join(' '), t);
+    return { reply: await dayText(date || t, t) };
+  }
+  // Cuánto he gastado / ingresado
+  const cm = n.match(/^cuanto (?:he |hemos )?(gastado|gasto|ingresado|cobrado|ganado)(.*)$/) || n.match(/^(gastos|ingresos)(.*)$/);
+  if (cm) {
+    const inc = /ingres|cobr|gan/.test(cm[1]); const tail = cm[2] || '';
+    const tx = await readKey<any[]>('fin:tx', []);
+    let from = t.slice(0, 8) + '01', label = 'este mes';
+    if (/hoy/.test(tail)) { from = t; label = 'hoy'; } else if (/semana/.test(tail)) { from = addDaysIso(t, -6); label = 'en los últimos 7 días'; }
+    else if (/ano|año/.test(tail)) { from = t.slice(0, 5) + '01-01'; label = 'este año'; } else if (/mes pasado/.test(tail)) { const d = new Date(t + 'T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 1); from = d.toISOString().slice(0, 8) + '01'; label = 'el mes pasado'; }
+    const to = label === 'el mes pasado' ? addDaysIso(t.slice(0, 8) + '01', -1) : t;
+    const catW = tail.match(/\ben\s+(\w+)/); const cat = catW ? CATS.find((c) => norm(c).startsWith(catW[1].slice(0, 4))) : undefined;
+    const rows = tx.filter((x) => x.type === (inc ? 'Ingreso' : 'Gasto') && x.date >= from && x.date <= to && (!cat || x.category === cat));
+    const total = rows.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const by: Record<string, number> = {}; rows.forEach((x) => (by[x.category || 'Otros'] = (by[x.category || 'Otros'] || 0) + Number(x.amount || 0)));
+    const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return { reply: [`${inc ? 'Has ingresado' : 'Has gastado'} *${eur(total)}* ${label}${cat ? ` en ${cat}` : ''} (${plural(rows.length, 'movimiento', 'movimientos')}).`, ...(!cat && top.length > 1 ? top.map(([c, v]) => `• ${c}: ${eur(v)}`) : [])].join('\n') };
+  }
+  // Cumpleaños y fechas
+  if (/cumple|aniversario|fechas importantes|proximas fechas/.test(n)) {
+    const ds = await readKey<any[]>('rel:dates', []); const y = Number(t.slice(0, 4));
+    const up = ds.filter((r) => r.date).map((r) => { let d = r.yearly ? `${y}-${r.date.slice(5)}` : r.date; if (r.yearly && d < t) d = `${y + 1}-${r.date.slice(5)}`; return { ...r, next: d, n: Math.round((Date.parse(d) - Date.parse(t)) / 864e5) }; })
+      .filter((r) => r.n >= 0 && (!/cumple/.test(n) || /cumple/i.test(r.kind || r.name))).sort((a, b) => a.n - b.n).slice(0, 8);
+    return { reply: up.length ? ['*Próximas fechas*', ...up.map((r) => `• ${r.n === 0 ? 'Hoy' : r.n === 1 ? 'Mañana' : `En ${r.n} días`} (${fdateEs(r.next)}): ${r.name}`)].join('\n') : 'No tienes fechas guardadas. Añádelas en Relaciones → Fechas importantes o escribe «evento 12/05 cumpleaños de …».' };
+  }
+  // Lo demás: buscar primero
+  const results = await searchAll(text, 12);
+  if (source === 'WhatsApp' && !results.length) {
+    await updateKey<any[]>('brain:notes', [], (a) => [{ id: sid(), title: text.split('\n')[0].slice(0, 80), body: text, tag: 'Bandeja', date: t, t: Date.now() }, ...a]);
+    return { reply: '📝 Guardado como nota en tu bandeja. (Escribe «ayuda» para ver lo que puedo hacer).' };
+  }
+  return {
+    reply: results.length ? `He encontrado ${plural(results.length, 'cosa', 'cosas')} con «${text}». ¿O quieres guardarlo?` : `No he encontrado nada con «${text}». ¿Lo guardo?`,
+    results, actions: [{ label: 'Guardar como nota', text: `nota ${text}` }, { label: 'Crear tarea', text: `tarea ${text}` }, { label: 'Es un gasto', text: `gasto ${text}` }].filter((a) => a.label !== 'Es un gasto' || /\d/.test(text)),
+  };
+}
+
+export async function runCommand(raw: string, source = 'WhatsApp'): Promise<string> {
+  const r = await chatTurn(raw, source);
+  if (!r.results?.length) return r.reply;
+  return [r.reply.replace(' ¿O quieres guardarlo?', ''), ...r.results.slice(0, 8).map((h) => `• ${h.kind}: ${h.title}${h.sub ? ` (${h.sub})` : ''}`)].join('\n');
 }

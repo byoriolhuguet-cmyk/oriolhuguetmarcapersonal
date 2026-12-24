@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { BASE, useSync } from '@/lib/store';
 import { AREAS, GROUPS, ICONS, area } from '@/lib/areas';
 import Palette from './Palette';
+import Chat from './Chat';
 
 // Pestañas fijas de la barra inferior en el móvil (el resto, en «Más»)
 const TABS = ['home', 'planning', 'projects', 'finance'];
@@ -27,6 +28,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     const k = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement; const typing = /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable;
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setPal((v) => !v); }
+      else if ((e.key === 'j' || e.key === 'J') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); dispatchEvent(new CustomEvent('dash:chat')); }
       else if (e.key === '/' && !typing) { e.preventDefault(); setPal(true); }
     };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
@@ -51,7 +53,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <div className="shell" style={{ ['--area' as any]: current?.color || '#2a4fd6' }}>
       <aside className="side">
         <Link href="/home" className="brand"><b><img src="/dashboard/logo-oh-mark.svg" alt="" width={20} height={13} /></b><span>Oriol Huguet<small>Panel personal</small></span></Link>
-        <button type="button" className="search-btn" onClick={() => setPal(true)}><Icon d={ICONS.search} size={17} /><span>Buscar o añadir…</span><kbd>⌘K</kbd></button>
+        <button type="button" className="search-btn" onClick={() => setPal(true)}><Icon d={ICONS.search} size={17} /><span>Buscar en todo…</span><kbd>⌘K</kbd></button>
         <nav className="nav" aria-label="Secciones">
           {GROUPS.map((g) => (
             <div key={g} className="nav-g"><div className="nav-t">{g}</div>{AREAS.filter((a) => a.group === g).map((a) => navLink(a.id))}</div>
@@ -83,6 +85,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <Palette open={pal} onClose={() => setPal(false)} />
+      <Chat />
       {more && (
         <div className="sheet-bg" onClick={() => setMore(false)}>
           <div className="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-label="Todas las secciones" onClick={(e) => e.stopPropagation()}>

@@ -17,6 +17,14 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
   const [ideas] = useStore<any[]>('brain:ideas', []); const [people] = useStore<any[]>('rel:people', []);
   const [items] = useStore<any[]>('plan:items', []);
   useEffect(() => { if (open) { setQ(''); setSel(0); setTimeout(() => input.current?.focus(), 10); } }, [open]);
+  // Búsqueda en todo el panel (y Google Calendar) en el servidor
+  const [remote, setRemote] = useState<{ q: string; r: any[] }>({ q: '', r: [] });
+  useEffect(() => {
+    const qq = q.trim(); if (qq.length < 2) { setRemote({ q: '', r: [] }); return; }
+    const id = setTimeout(() => { fetch(`/dashboard/api/search?q=${encodeURIComponent(qq)}`).then((r) => r.json()).then((j) => setRemote({ q: qq, r: j.results || [] })).catch(() => {}); }, 180);
+    return () => clearTimeout(id);
+  }, [q]);
+  const askChat = (text: string) => { onClose(); setTimeout(() => dispatchEvent(new CustomEvent('dash:chat', { detail: text })), 30); };
 
   const nav = (href: string) => {
     onClose();
@@ -47,8 +55,12 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
       ...people.map((t) => ({ key: 'p' + t.id, label: t.name, hint: t.category || 'Persona', areaId: 'relationships', go: () => nav(t.category ? `/relationships#${t.category}` : '/relationships') })),
     ];
     const score = (h: Hit) => { const l = norm(h.label); if (!l) return -1; if (l.startsWith(n)) return 3; if (l.includes(n)) return 2; if (norm(h.hint).includes(n)) return 1; return -1; };
-    return [...actions, ...places, ...data].map((h) => [h, score(h)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([h]) => h);
-  }, [q, todo, items, notes, ideas, people, path]); // eslint-disable-line react-hooks/exhaustive-deps
+    const local = [...actions, ...places, ...data].map((h) => [h, score(h)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).map(([h]) => h);
+    const seen = new Set(local.map((h) => norm(h.label)));
+    const far: Hit[] = (remote.q === q.trim() ? remote.r : []).filter((r: any) => !seen.has(norm(r.title))).map((r: any, i: number) => ({ key: 'r' + i, label: r.title, hint: r.kind + (r.sub ? ` · ${r.sub}` : ''), areaId: r.area, go: () => nav(r.href) }));
+    const chat: Hit = { key: 'chat', label: `Preguntar o apuntar en el chat: «${q.trim()}»`, hint: 'Chat', areaId: 'connections', icon: ICONS.chat, go: () => askChat(q.trim()) };
+    return [...local.slice(0, 12), ...far.slice(0, 20), chat];
+  }, [q, todo, items, notes, ideas, people, path, remote]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { setSel(0); }, [q]);
   useEffect(() => { list.current?.querySelector<HTMLElement>('[data-on="1"]')?.scrollIntoView({ block: 'nearest' }); }, [sel]);
@@ -62,16 +74,16 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
   return (
     <div className="pal-bg" onClick={onClose}>
       <div className="pal" role="dialog" aria-modal="true" aria-label="Buscar" onClick={(e) => e.stopPropagation()}>
-        <div className="pal-in"><Icon d={ICONS.search} size={20} /><input ref={input} autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} placeholder="Busca una sección, tarea, nota, persona… o «añadir»" aria-label="Buscar" /><kbd>Esc</kbd></div>
+        <div className="pal-in"><Icon d={ICONS.search} size={20} /><input ref={input} autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} placeholder="Busca lo que sea: personas, gastos, notas, eventos… o escribe para el chat" aria-label="Buscar" /><kbd>Esc</kbd></div>
         <div className="pal-l" ref={list} role="listbox">
-          {!hits.length && <div className="pal-none">Nada con «{q}». Prueba con otra palabra.</div>}
+          
           {hits.map((h, i) => { const a = area(h.areaId)!; return (
             <button key={h.key} type="button" role="option" aria-selected={i === sel} data-on={i === sel ? '1' : '0'} className={`pal-i ${i === sel ? 'on' : ''}`} onMouseEnter={() => setSel(i)} onClick={h.go} style={{ ['--c' as any]: a.color }}>
               {h.icon ? <span className="chipi" style={{ ['--c' as any]: a.color, width: 30, height: 30 }}><Icon d={h.icon} size={16} stroke={2} /></span> : <AreaChip id={h.areaId} size={30} />}
               <span className="pal-t">{h.label}</span><span className="pal-h">{h.hint}</span>
             </button>); })}
         </div>
-        <div className="pal-f"><span><kbd>↑</kbd><kbd>↓</kbd> moverte</span><span><kbd>↵</kbd> abrir</span><span><kbd>⌘</kbd><kbd>K</kbd> en cualquier momento</span></div>
+        <div className="pal-f"><span><kbd>↑</kbd><kbd>↓</kbd> moverte</span><span><kbd>↵</kbd> abrir</span><span><kbd>⌘</kbd><kbd>K</kbd> buscar</span><span><kbd>⌘</kbd><kbd>J</kbd> chat</span></div>
       </div>
     </div>
   );

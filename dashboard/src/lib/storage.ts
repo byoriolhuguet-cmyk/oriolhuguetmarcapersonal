@@ -45,3 +45,9 @@ export async function clearLimit(id: string) {
   const key = K(`rl:${id}`);
   if (backend === 'redis') await cmd(['DEL', key]); else memRate.delete(key);
 }
+/** Varias claves de una vez */
+export async function getMany(keys: string[]): Promise<(string | null)[]> {
+  if (!keys.length) return [];
+  if (backend === 'redis') return (await cmd(['MGET', ...keys.map(K)])) as (string | null)[];
+  return keys.map((k) => mem.get(K(k)) ?? null);
+}

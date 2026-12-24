@@ -197,6 +197,7 @@ export default function Home() {
   const [quick, setQuick] = useState<Quick>('');
   const [f, setF] = useState<Record<string, any>>({});
   const [newTask, setNewTask] = useState('');
+  const [ask, setAsk] = useState('');
   const [toast, setToast] = useState<{ m: string; undo?: () => void } | null>(null);
 
   const todayItems = items.filter((i) => i.date === t);
@@ -270,6 +271,11 @@ export default function Home() {
         <Ring value={total ? done / total : 0} free={!total} label={`${done} de ${total} hecho`} />
       </section>
 
+      <form className="askbar" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; dispatchEvent(new CustomEvent('dash:chat', { detail: v })); setAsk(''); }}>
+        <Icon d={ICONS.chat} size={20} />
+        <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Apunta o busca: «gasto 12 comida», «qué tengo el viernes»…" aria-label="Escribe para apuntar o buscar" enterKeyHint="send" />
+        <button type="submit" className="btn primary sm">Enviar</button>
+      </form>
       <div className="quick" role="group" aria-label="Añadir rápido">
         {QUICK.map(([k, l, ic, c]) => (
           <button key={k} type="button" className="qa" style={{ ['--c' as any]: c }} onClick={() => openQuick(k)}>
