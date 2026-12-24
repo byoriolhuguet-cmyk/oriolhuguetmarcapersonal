@@ -10,7 +10,7 @@ const monthly = (r: any) => (Number(r.cost) || 0) / (r.cycle === 'Anual' ? 12 : 
 export default function Resources() {
   return (
     <>
-      <PageHead n="12" title="Resources" sub="Documentos, trámites, seguros, suscripciones y garantías." />
+      <PageHead n="12" title="Papeles" sub="Documentos, trámites, seguros, suscripciones y garantías." />
       <div className="banner" style={{ background: 'var(--soft)', color: 'var(--muted)', borderColor: 'var(--line)' }}>Guarda aquí enlaces y referencias, <b>no contraseñas ni números de tarjeta/cuenta</b>: para eso usa un gestor de contraseñas.</div>
       <Tabs tabs={[
         { id: 'docs', label: 'Documentación', node: <RecordList storeKey="res:docs" titleField="name" fields={[{ key: 'name', label: 'Documento' }, { key: 'category', label: 'Categoría', type: 'select', options: ['Identidad', 'Académico', 'Laboral', 'Médico', 'Vivienda', 'Legal', 'Otro'] }, { key: 'where', label: 'Dónde está', type: 'select', options: ['Drive', 'Físico', 'Email', 'Otro'] }, { key: 'url', label: 'Enlace', type: 'url' }, { key: 'expires', label: 'Caduca', type: 'date' }, { key: 'notes', label: 'Notas', type: 'long' }]} columns={['name', 'category', 'where', 'expires', 'url']} filters={['category', 'where']} extraCols={[{ label: 'Caducidad', render: (r) => left(r.expires) }]} addLabel="Nuevo documento" /> },

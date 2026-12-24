@@ -34,7 +34,7 @@ export default function Projects() {
   const grid = (st: string) => { const l = ps.filter((p) => p.status === st); return l.length ? <div className="grid g3">{l.map((p) => <Card1 key={p.id} p={p} />)}</div> : <div className="empty">Nada en “{st}”.</div>; };
   return (
     <>
-      <PageHead n="08" title="Projects" sub="Cada proyecto con su calendario, tareas, finanzas, reuniones y carpetas." />
+      <PageHead n="08" title="Proyectos" sub="Cada proyecto con su calendario, tareas, finanzas, reuniones y carpetas." />
       <Tabs tabs={[
         { id: 'act', label: 'Activos', node: grid('Activo') }, { id: 'idea', label: 'Ideas pendientes', node: grid('Idea') }, { id: 'done', label: 'Completados', node: grid('Completado') },
         { id: 'board', label: 'Gestionar', node: <RecordList storeKey="projects:index" seed={PROJECT_SEED} titleField="name" groupBy="status" defaultView="board" fields={PFIELDS} columns={['name', 'category', 'status', 'template']} cardFields={['category']} addLabel="Nuevo proyecto" /> },

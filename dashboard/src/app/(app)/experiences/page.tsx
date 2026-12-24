@@ -59,7 +59,7 @@ export default function Experiences() {
   const list = (cat: string, label: string) => ({ id: cat, label, node: <RecordList storeKey="exp:places" titleField="name" fields={FIELDS} fixed={{ category: cat }} columns={['name', 'place', 'status', 'date', 'rating']} groupBy="status" filters={['status']} addLabel="Añadir" /> });
   return (
     <>
-      <PageHead n="10" title="Experiences" sub="Mapa con pins, bucket list, viajes, restaurantes y lugares." />
+      <PageHead n="10" title="Experiencias" sub="Mapa con pins, bucket list, viajes, restaurantes y lugares." />
       <Tabs tabs={[
         { id: 'map', label: 'Mapa', node: <MapTab /> },
         list('Bucket list', 'Bucket list'), list('Viaje', 'Viajes'), list('Restaurante', 'Restaurantes'), list('Lugar por conocer', 'Lugares por conocer'), list('Experiencia', 'Experiencias pendientes'),

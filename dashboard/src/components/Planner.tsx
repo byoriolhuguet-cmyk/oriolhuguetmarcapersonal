@@ -25,10 +25,10 @@ export function DayList({ storeKey, date, compact }: { storeKey: string; date: s
       {day.map((i) => (
         <div key={i.id} className={`item ${i.done ? 'done' : ''}`}>
           <input type="checkbox" checked={!!i.done} onChange={(e) => upd(i.id, { done: e.target.checked })} />
-          <input type="time" className="tm" style={{ width: 74, border: 0, background: 'none', fontSize: 12, color: 'var(--muted)' }} value={i.time || ''} onChange={(e) => upd(i.id, { time: e.target.value })} />
-          <input type="text" value={i.title} onChange={(e) => upd(i.id, { title: e.target.value })} />
-          <a className="tiny" title="Añadir a Google Calendar" href={gcalLink(i.title, i.date, i.time)} target="_blank" rel="noopener noreferrer">GCal ↗</a>
-          <button className="btn ghost sm" aria-label="Eliminar" onClick={() => setItems((a) => a.filter((x) => x.id !== i.id))}>✕</button>
+          <input type="time" className="tm" aria-label="Hora" value={i.time || ''} onChange={(e) => upd(i.id, { time: e.target.value })} />
+          <input type="text" aria-label="Evento" value={i.title} onChange={(e) => upd(i.id, { title: e.target.value })} />
+          <a className="it-a" title="Añadir a Google Calendar" aria-label="Añadir a Google Calendar" href={gcalLink(i.title, i.date, i.time)} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5" /></svg></a>
+          <button className="it-a it-x" aria-label="Eliminar" onClick={() => setItems((a) => a.filter((x) => x.id !== i.id))}>✕</button>
         </div>
       ))}
       {!day.length && <div className="muted small" style={{ padding: '8px 0' }}>Día libre.</div>}

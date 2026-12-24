@@ -2,113 +2,271 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useStore } from '@/lib/store';
-import { today, addDays, parse, MONTHS, WEEKDAYS_LONG, cap, eur, sum, fdate, monthOf, uid, safeUrl, daysBetween } from '@/lib/util';
+import { today, addDays, parse, MONTHS, WEEKDAYS_LONG, cap, eur, sum, fdate, monthOf, uid, safeUrl } from '@/lib/util';
 import { PROJECT_SEED, APP_SEED } from '@/lib/seeds';
 import { netWorth, monthTotals, Tx } from '@/lib/fin';
-import { Card, Stat, PageHead, Progress, Badge, Modal, Btn } from '@/components/ui';
-import { habitStats } from '@/components/Habit';
+import { AREAS, ICONS, area } from '@/lib/areas';
+import { Icon, AreaChip } from '@/components/Shell';
+import { Progress, Modal, Btn } from '@/components/ui';
 import { DayList, PItem } from '@/components/Planner';
 import RecordList from '@/components/RecordList';
 
-function ProjectPulse({ p }: { p: any }) {
+const FIN_CATS = ['Nómina', 'Negocio', 'Freelance', 'Inversiones', 'Vivienda', 'Comida', 'Transporte', 'Ocio', 'Salud', 'Formación', 'Suscripciones', 'Ropa', 'Viajes', 'Otros'];
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** Anillo de progreso del día */
+function Ring({ value, label, free }: { value: number; label: string; free?: boolean }) {
+  const r = 42, c = 2 * Math.PI * r, v = Math.max(0, Math.min(1, value));
+  return (
+    <div className="ring" role="img" aria-label={`${Math.round(v * 100)}% del día hecho`}>
+      <svg viewBox="0 0 100 100" width="112" height="112"><circle cx="50" cy="50" r={r} className="ring-bg" /><circle cx="50" cy="50" r={r} className="ring-fg" strokeDasharray={c} strokeDashoffset={c * (1 - v)} /></svg>
+      <div>{free ? <><b className="ring-free"><Icon d={ICONS.sun} size={26} stroke={2} /></b><span>Día libre</span></> : <><b>{Math.round(v * 100)}%</b><span>{label}</span></>}</div>
+    </div>
+  );
+}
+
+/** Una línea viva por área: un dato si lo hay, o una invitación a empezar si no */
+function useAreaLines() {
+  const t = today(); const wk = addDays(t, -6);
+  const [items] = useStore<PItem[]>('plan:items', []);
+  const [q] = useStore<any[]>('vis:quarter', []); const [an] = useStore<any[]>('vis:annual', []);
+  const [tx] = useStore<Tx[]>('fin:tx', []);
+  const [workouts] = useStore<any[]>('hf:workouts', []);
+  const [projects] = useStore<any[]>('projects:index', PROJECT_SEED);
+  const [courses] = useStore<any[]>('edu:courses', []); const [books] = useStore<any[]>('edu:books', []);
+  const [opps] = useStore<any[]>('car:opps', []);
+  const [people] = useStore<any[]>('rel:people', []);
+  const [places] = useStore<any[]>('exp:places', []);
+  const [ideas] = useStore<any[]>('brain:ideas', []); const [notes] = useStore<any[]>('brain:notes', []);
+  const [subs] = useStore<any[]>('res:subs', []);
+  const goals = [...q, ...an].filter((g) => g.status === 'En marcha').length;
+  const week = items.filter((i) => i.date >= t && i.date <= addDays(t, 6)).length;
+  const mt = monthTotals(tx, monthOf(t)); const hasTx = tx.some((x) => x.date && monthOf(x.date) === monthOf(t));
+  const w = workouts.filter((x) => x.date >= wk).length;
+  const act = projects.filter((p) => p.status === 'Activo').length;
+  const learn = courses.length + books.length;
+  return {
+    planning: week ? plural(week, 'evento esta semana', 'eventos esta semana') : 'Semana despejada',
+    projects: act ? plural(act, 'proyecto activo', 'proyectos activos') : 'Crea tu primer proyecto',
+    vision: goals ? plural(goals, 'objetivo en marcha', 'objetivos en marcha') : 'Define tu primer objetivo',
+    career: opps.length ? plural(opps.length, 'oportunidad abierta', 'oportunidades') : 'Apunta una oportunidad',
+    education: learn ? plural(learn, 'curso o libro', 'cursos y libros') : 'Añade lo que estás aprendiendo',
+    health: w ? plural(w, 'entreno esta semana', 'entrenos esta semana') : 'Registra tu primer entreno',
+    relationships: people.length ? plural(people.length, 'persona', 'personas') : 'Añade a tu gente',
+    experiences: places.length ? plural(places.length, 'lugar en el mapa', 'lugares en el mapa') : 'Pon tu primer sitio en el mapa',
+    finance: hasTx ? `Ahorro del mes: ${Math.round(mt.rate)}%` : 'Apunta tu primer gasto',
+    brain: ideas.length + notes.length ? plural(ideas.length + notes.length, 'idea o nota', 'ideas y notas') : 'Guarda tu primera idea',
+    resources: subs.length ? plural(subs.length, 'suscripción', 'suscripciones') : 'Ordena tus papeles',
+  } as Record<string, string>;
+}
+
+function ProjectCard({ p, i }: { p: any; i: number }) {
   const [tasks] = useStore<any[]>(`proj:${p.id}:tasks`, []);
   const open = tasks.filter((t) => t.status !== 'Hecho'); const pct = tasks.length ? ((tasks.length - open.length) / tasks.length) * 100 : 0;
+  const hues = ['#ea580c', '#2563eb', '#059669', '#7c3aed', '#db2777', '#0891b2'];
   return (
-    <Link href={`/projects/view?id=${encodeURIComponent(p.id)}`} className="pcard">
-      <div className="row between"><span className="e">{p.emoji}</span><Badge>{p.status}</Badge></div>
-      <h3 style={{ margin: '8px 0 2px' }}>{p.name}</h3>
-      <div className="small muted" style={{ marginBottom: 8 }}>{open.length} tareas abiertas</div>
-      <Progress value={pct} />
+    <Link href={`/projects/view?id=${encodeURIComponent(p.id)}`} className="proj" style={{ ['--c' as any]: hues[i % hues.length] }}>
+      <span className="proj-e">{p.emoji || p.name?.[0]}</span>
+      <div className="proj-b"><b>{p.name}</b><span>{open.length ? plural(open.length, 'tarea abierta', 'tareas abiertas') : tasks.length ? 'Todo hecho' : 'Sin tareas todavía'}</span><Progress value={pct} /></div>
     </Link>
   );
 }
 
+function AppTile({ a }: { a: any }) {
+  const [broken, setBroken] = useState(false);
+  // si el icono falló antes de que React escuchara el error, se detecta al montar
+  const ref = (el: HTMLImageElement | null) => { if (el && el.complete && !el.naturalWidth) setBroken(true); };
+  const u = safeUrl(a.url); if (!u) return null;
+  return (
+    <a className="app" href={u} target="_blank" rel="noopener noreferrer">
+      {broken ? <span className="app-l">{String(a.name || '?').slice(0, 1)}</span>
+        // eslint-disable-next-line @next/next/no-img-element
+        : <img ref={ref} alt="" src={`https://www.google.com/s2/favicons?domain=${new URL(u).hostname}&sz=64`} onError={() => setBroken(true)} />}
+      <span>{a.name}</span>
+    </a>
+  );
+}
+
+type Quick = '' | 'task' | 'event' | 'money' | 'note';
+
 export default function Home() {
   const t = today(); const d = parse(t);
   const [focus, setFocus] = useStore<string>('home:focus:' + t, '');
-  const [items] = useStore<PItem[]>('plan:items', []);
+  const [items, setItems] = useStore<PItem[]>('plan:items', []);
   const [todo, setTodo] = useStore<any[]>('plan:todo', []);
   const [q] = useStore<any[]>('vis:quarter', []); const [an] = useStore<any[]>('vis:annual', []);
-  const [tx] = useStore<Tx[]>('fin:tx', []); const [assets] = useStore<any[]>('fin:assets', []); const [sav] = useStore<any[]>('fin:sav', []);
-  const [inv] = useStore<any[]>('fin:inv', []); const [debts] = useStore<any[]>('fin:debts', []); const [fi] = useStore<any>('fin:fi', {});
-  const [meas] = useStore<any[]>('hf:measures', []); const [wk] = useStore<any[]>('hf:workouts', []); const [sleep] = useStore<any[]>('hf:sleep', []);
-  const [habits] = useStore<any[]>('plan:habits', []);
+  const [tx, setTx] = useStore<Tx[]>('fin:tx', []); const [assets] = useStore<any[]>('fin:assets', []); const [sav] = useStore<any[]>('fin:sav', []);
+  const [inv] = useStore<any[]>('fin:inv', []); const [debts] = useStore<any[]>('fin:debts', []);
+  const [meas] = useStore<any[]>('hf:measures', []); const [sleep] = useStore<any[]>('hf:sleep', []);
+  const [habits, setHabits] = useStore<{ id: string; name: string; days: string[] }[]>('plan:habits', []);
+  const [, setNotes] = useStore<any[]>('brain:notes', []);
   const [projects] = useStore<any[]>('projects:index', PROJECT_SEED);
   const [apps] = useStore<any[]>('home:apps', APP_SEED);
+  const lines = useAreaLines();
   const [editApps, setEditApps] = useState(false);
+  const [quick, setQuick] = useState<Quick>('');
+  const [f, setF] = useState<Record<string, any>>({});
+  const [newTask, setNewTask] = useState('');
+  const [toast, setToast] = useState('');
 
   const todayItems = items.filter((i) => i.date === t);
-  const upcoming = items.filter((i) => i.date > t && i.date <= addDays(t, 7)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).slice(0, 8);
-  const pending = todo.filter((x) => x.status !== 'Hecho').sort((a, b) => (a.due || '9') < (b.due || '9') ? -1 : 1).slice(0, 8);
-  const goals = [...q.filter((g) => g.status === 'En marcha'), ...an.filter((g) => g.status === 'En marcha')].slice(0, 6);
+  const pending = todo.filter((x) => x.status !== 'Hecho').sort((a, b) => ((a.due || '9') < (b.due || '9') ? -1 : 1));
+  const overdue = pending.filter((x) => x.due && x.due < t).length;
+  const dueToday = pending.filter((x) => x.due && x.due <= t);
+  const hDone = habits.filter((h) => h.days.includes(t)).length;
+  const total = todayItems.length + habits.length + dueToday.length;
+  const done = todayItems.filter((i) => i.done).length + hDone;
+  const goals = [...q.filter((g) => g.status === 'En marcha'), ...an.filter((g) => g.status === 'En marcha')].slice(0, 4);
+  const upcoming = items.filter((i) => i.date > t && i.date <= addDays(t, 7)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).slice(0, 5);
   const mt = monthTotals(tx, monthOf(t)); const nw = netWorth(assets, sav, inv, debts);
-  const fiNum = fi.monthly ? (fi.monthly * 12) / ((fi.swr || 4) / 100) : 0; const fiPct = fiNum ? Math.min(100, ((sum(inv.map((i) => i.current)) + sum(sav.map((s) => s.current))) / fiNum) * 100) : 0;
   const lastW = [...meas].filter((m) => m.weight).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-  const wkCount = wk.filter((w) => w.date >= addDays(t, -6)).length;
   const sl = sleep.filter((s) => s.date >= addDays(t, -6) && s.hours); const slAvg = sl.length ? sum(sl.map((s) => s.hours)) / sl.length : 0;
-  const hs = habits.length ? habitStats(habits as any) : null;
   const hour = new Date().getHours();
+  const hello = hour < 6 ? 'Buenas noches' : hour < 14 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches';
+  const summary = !total && !pending.length ? 'Día despejado. Elige lo único que tiene que pasar hoy y empieza por ahí.'
+    : [todayItems.length && plural(todayItems.length, 'evento', 'eventos'), pending.length && plural(pending.length, 'tarea pendiente', 'tareas pendientes'), habits.length && `${hDone}/${habits.length} hábitos`].filter(Boolean).join(' · ');
+  const numbers = [
+    (assets.length || sav.length || inv.length || debts.length) && { l: 'Patrimonio', v: eur(nw), c: '#059669', href: '/finance' },
+    tx.some((x) => x.date && monthOf(x.date) === monthOf(t)) && { l: 'Ahorro del mes', v: `${Math.round(mt.rate)}%`, s: `${eur(mt.bal)} de ${eur(mt.inc)}`, c: '#059669', href: '/finance' },
+    lastW && { l: 'Peso', v: `${lastW.weight} kg`, s: fdate(lastW.date), c: '#e11d48', href: '/health' },
+    slAvg && { l: 'Sueño medio', v: `${slAvg.toFixed(1)} h`, s: 'últimos 7 días', c: '#7c3aed', href: '/health' },
+  ].filter(Boolean) as { l: string; v: string; s?: string; c: string; href: string }[];
+
+  const flash = (m: string) => { setToast(m); setTimeout(() => setToast(''), 2200); };
+  const openQuick = (k: Quick) => { setF(k === 'money' ? { type: 'Gasto', category: 'Comida', date: t } : k === 'event' ? { date: t } : {}); setQuick(k); };
+  const addTask = (task: string, due?: string) => { if (!task.trim()) return; setTodo((a) => [{ id: uid(), _c: Date.now(), task: task.trim(), status: 'Por hacer', priority: 'Media', due: due || '', area: '', notes: '' }, ...a]); };
+  const saveQuick = () => {
+    if (quick === 'task') { if (!f.task?.trim()) return; addTask(f.task, f.due); flash('Tarea añadida'); }
+    if (quick === 'event') { if (!f.title?.trim()) return; setItems((a) => [...a, { id: uid(), title: f.title.trim(), date: f.date || t, time: f.time || '' }]); flash('Evento añadido a la agenda'); }
+    if (quick === 'money') { if (!Number(f.amount)) return; setTx((a) => [{ id: uid(), _c: Date.now(), date: f.date || t, type: f.type, category: f.category, amount: Number(f.amount), note: f.note || f.category } as any, ...a]); flash(f.type === 'Gasto' ? 'Gasto apuntado' : 'Ingreso apuntado'); }
+    if (quick === 'note') { if (!(f.title || f.body)?.trim()) return; setNotes((a) => [{ id: uid(), title: f.title || '', body: f.body || '', date: t, t: Date.now() }, ...a]); flash('Guardado en tu segundo cerebro'); }
+    setQuick('');
+  };
+  const set = (k: string, v: any) => setF((x) => ({ ...x, [k]: v }));
+  const QUICK: [Quick, string, string, string][] = [
+    ['task', 'Tarea', ICONS.check, '#2563eb'], ['event', 'Evento', ICONS.planning, '#7c3aed'],
+    ['money', 'Gasto o ingreso', ICONS.euro, '#059669'], ['note', 'Idea o nota', ICONS.brain, '#ca8a04'],
+  ];
 
   return (
     <>
-      <PageHead n="01 · Centro de control" title={`${hour < 14 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches'}, Oriol`} sub={`${cap(WEEKDAYS_LONG[(d.getDay() + 6) % 7])}, ${d.getDate()} de ${MONTHS[d.getMonth()]} de ${d.getFullYear()}`} />
-      <div className="stack">
-        <Card title="Resumen del día">
-          <div className="grid g4" style={{ marginBottom: 14 }}>
-            <Stat label="Eventos hoy" value={todayItems.length} sub={`${todayItems.filter((i) => i.done).length} hechos`} />
-            <Stat label="Tareas pendientes" value={todo.filter((x) => x.status !== 'Hecho').length} sub={`${todo.filter((x) => x.status !== 'Hecho' && x.due && x.due < t).length} vencidas`} />
-            <Stat label="Hábitos hoy" value={hs ? `${hs.done}/${hs.total}` : '—'} />
-            <Stat label="Próximos 7 días" value={upcoming.length} sub="eventos" />
-          </div>
-          <label className="nb"><span>Foco del día — lo único que tiene que pasar hoy</span><input className="input" value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="Ej. Cerrar la reunión con el club X" /></label>
-        </Card>
-
-        <div className="grid g2">
-          <Card title="Hoy en el planner" action={<Link href="/planning" className="small">Planning →</Link>}><DayList storeKey="plan:items" date={t} compact /></Card>
-          <Card title="Tareas pendientes" action={<Link href="/planning" className="small">To-do →</Link>}>
-            {pending.length ? pending.map((x) => (
-              <div key={x.id} className="item"><input type="checkbox" onChange={() => setTodo((a) => a.map((y) => (y.id === x.id ? { ...y, status: 'Hecho' } : y)))} /><span style={{ flex: 1 }}>{x.task}</span>{x.due && <span className={`tiny ${x.due < t ? '' : 'muted'}`} style={{ color: x.due < t ? 'var(--danger)' : undefined }}>{fdate(x.due)}</span>}</div>
-            )) : <div className="muted small">Sin tareas pendientes 🎉</div>}
-          </Card>
+      <section className="hero">
+        <div className="hero-t">
+          <span className="hero-d">{cap(WEEKDAYS_LONG[(d.getDay() + 6) % 7])}, {d.getDate()} de {MONTHS[d.getMonth()]}</span>
+          <h1>{hello}, Oriol</h1>
+          <p>{summary}</p>
+          <label className="focus"><span><Icon d={ICONS.sun} size={16} />Foco de hoy</span>
+            <input value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="Lo único que tiene que pasar hoy…" /></label>
         </div>
+        <Ring value={total ? done / total : 0} free={!total} label={`${done} de ${total} hecho`} />
+      </section>
 
-        <div className="grid g2">
-          <Card title="Próximos eventos (7 días)">
-            {upcoming.length ? upcoming.map((x) => <div key={x.id} className="item"><span className="tiny muted" style={{ width: 70 }}>{fdate(x.date)} {x.time}</span><span>{x.title}</span></div>) : <div className="muted small">Nada programado.</div>}
-          </Card>
-          <Card title="Objetivos activos" action={<Link href="/vision" className="small">Vision →</Link>}>
-            {goals.length ? goals.map((g) => <div key={g.id} style={{ marginBottom: 10 }}><div className="row between small"><span>{g.objective || g.goal}</span><span className="muted">{g.progress || 0}%</span></div><Progress value={g.progress || 0} /></div>) : <div className="muted small">Marca objetivos anuales o trimestrales como “En marcha”.</div>}
-          </Card>
-        </div>
-
-        <Card title="Indicadores personales">
-          <div className="grid g4">
-            <Stat label="Patrimonio neto" value={eur(nw)} />
-            <Stat label="Ahorro este mes" value={`${Math.round(mt.rate)}%`} sub={`${eur(mt.bal)} de ${eur(mt.inc)}`} tone={mt.bal >= 0 ? 'pos' : 'neg'} />
-            <Stat label="Hacia independencia fin." value={fiNum ? `${Math.round(fiPct)}%` : '—'} sub={fiNum ? `objetivo ${eur(fiNum)}` : 'Configúralo en Finance'} />
-            <Stat label="Peso" value={lastW ? `${lastW.weight} kg` : '—'} sub={lastW ? fdate(lastW.date) : ''} />
-            <Stat label="Entrenos (7 días)" value={wkCount} />
-            <Stat label="Sueño medio (7 días)" value={slAvg ? `${slAvg.toFixed(1)} h` : '—'} />
-          </div>
-        </Card>
-
-        <Card title="Proyectos" action={<Link href="/projects" className="small">Todos →</Link>}>
-          <div className="grid g3">{projects.filter((p) => p.status === 'Activo').map((p) => <ProjectPulse key={p.id} p={p} />)}</div>
-        </Card>
-
-        <Card title="Accesos rápidos" action={<Btn sm onClick={() => setEditApps(true)}>Editar</Btn>}>
-          <div className="apps">{apps.map((a) => { const u = safeUrl(a.url); return u ? (
-            <a key={a.id} className="app" href={u} target="_blank" rel="noopener noreferrer">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="" src={`https://www.google.com/s2/favicons?domain=${new URL(u).hostname}&sz=64`} />{a.name}
-            </a>) : null; })}</div>
-        </Card>
+      <div className="quick" role="group" aria-label="Añadir rápido">
+        {QUICK.map(([k, l, ic, c]) => (
+          <button key={k} type="button" className="qa" style={{ ['--c' as any]: c }} onClick={() => openQuick(k)}>
+            <span className="qa-i"><Icon d={ic} size={20} stroke={2} /></span><span><small>Añadir</small>{l}</span>
+          </button>
+        ))}
       </div>
+
+      <div className="grid g2 home-today">
+        <section className="card">
+          <header className="card-h"><h3><AreaChip id="planning" size={28} />Hoy en tu agenda</h3><Link href="/planning" className="more">Ver agenda <Icon d={ICONS.arrow} size={14} /></Link></header>
+          <div className="card-b"><DayList storeKey="plan:items" date={t} compact />
+            {upcoming.length > 0 && <div className="next"><div className="nav-t">Próximos días</div>{upcoming.map((x) => <div key={x.id} className="next-i"><span>{fdate(x.date)}{x.time ? ` · ${x.time}` : ''}</span>{x.title}</div>)}</div>}
+          </div>
+        </section>
+        <section className="card">
+          <header className="card-h"><h3><AreaChip id="vision" size={28} />Tareas</h3><span className="row">{overdue > 0 && <span className="pill bad">{overdue} vencida{overdue > 1 ? 's' : ''}</span>}<Link href="/planning" className="more">Todas <Icon d={ICONS.arrow} size={14} /></Link></span></header>
+          <div className="card-b">
+            {pending.slice(0, 7).map((x) => (
+              <label key={x.id} className="task">
+                <input type="checkbox" onChange={() => { setTodo((a) => a.map((y) => (y.id === x.id ? { ...y, status: 'Hecho' } : y))); flash('¡Hecha! Una menos'); }} />
+                <span className="task-t">{x.task}</span>
+                {x.due && <span className={`task-d ${x.due < t ? 'bad' : x.due === t ? 'now' : ''}`}>{x.due === t ? 'Hoy' : fdate(x.due)}</span>}
+              </label>
+            ))}
+            {!pending.length && <div className="calm"><Icon d={ICONS.check} size={20} />Nada pendiente. Disfrútalo.</div>}
+            <form className="addline" onSubmit={(e) => { e.preventDefault(); addTask(newTask); setNewTask(''); }}>
+              <Icon d={ICONS.plus} size={16} /><input value={newTask} onChange={(e) => setNewTask(e.target.value)} placeholder="Nueva tarea y Enter" aria-label="Nueva tarea" />
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <section className="card habits-card">
+        <header className="card-h"><h3><AreaChip id="health" size={28} />Hábitos de hoy</h3><Link href="/planning" className="more">Gestionar <Icon d={ICONS.arrow} size={14} /></Link></header>
+        <div className="card-b">
+          {habits.length ? <div className="hpills">{habits.map((h) => { const on = h.days.includes(t); return (
+            <button key={h.id} type="button" className={`hpill ${on ? 'on' : ''}`} aria-pressed={on}
+              onClick={() => setHabits((a) => a.map((x) => (x.id === h.id ? { ...x, days: on ? x.days.filter((y) => y !== t) : [...x.days, t] } : x)))}>
+              <span className="hp-c"><Icon d={ICONS.check} size={14} stroke={2.6} /></span>{h.name}</button>); })}</div>
+            : <div className="calm"><Icon d={ICONS.sparkle} size={20} />Aún no tienes hábitos. <Link href="/planning">Créalos en Agenda → Hábitos</Link> y márcalos aquí cada día con un toque.</div>}
+        </div>
+      </section>
+
+      <h2 className="sec-t">Tu vida, por áreas</h2>
+      <div className="tiles">
+        {AREAS.filter((a) => a.id !== 'home').map((a) => (
+          <Link key={a.id} href={`/${a.id}`} className="tile" style={{ ['--c' as any]: a.color }}>
+            <AreaChip id={a.id} size={40} />
+            <b>{a.label}</b>
+            <span>{lines[a.id]}</span>
+            <i className="tile-go"><Icon d={ICONS.arrow} size={16} /></i>
+          </Link>
+        ))}
+      </div>
+
+      {(goals.length > 0 || numbers.length > 0) && (
+        <div className="grid g2" style={{ marginTop: 18 }}>
+          {goals.length > 0 && <section className="card"><header className="card-h"><h3><AreaChip id="vision" size={28} />Objetivos en marcha</h3><Link href="/vision" className="more">Visión <Icon d={ICONS.arrow} size={14} /></Link></header>
+            <div className="card-b">{goals.map((g) => <div key={g.id} className="goal"><div className="row between"><span>{g.objective || g.goal}</span><b>{g.progress || 0}%</b></div><Progress value={g.progress || 0} /></div>)}</div></section>}
+          {numbers.length > 0 && <section className="card"><header className="card-h"><h3><AreaChip id="finance" size={28} />Tus números</h3></header>
+            <div className="card-b nums">{numbers.map((n) => <Link key={n.l} href={n.href} className="num" style={{ ['--c' as any]: n.c }}><span>{n.l}</span><b>{n.v}</b>{n.s && <small>{n.s}</small>}</Link>)}</div></section>}
+        </div>
+      )}
+
+      {projects.filter((p) => p.status === 'Activo').length > 0 && <>
+        <div className="sec-row"><h2 className="sec-t">Proyectos activos</h2><Link href="/projects" className="more">Todos <Icon d={ICONS.arrow} size={14} /></Link></div>
+        <div className="projs">{projects.filter((p) => p.status === 'Activo').map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}</div>
+      </>}
+
+      <div className="sec-row"><h2 className="sec-t">Accesos rápidos</h2><Btn sm variant="ghost" onClick={() => setEditApps(true)}>Editar</Btn></div>
+      <div className="apps">{apps.map((a) => <AppTile key={a.id} a={a} />)}</div>
+
       <Modal open={editApps} onClose={() => setEditApps(false)} title="Accesos rápidos" footer={<Btn onClick={() => setEditApps(false)}>Cerrar</Btn>}>
         <div style={{ gridColumn: '1/-1' }}>
           <RecordList storeKey="home:apps" seed={APP_SEED as any} fields={[{ key: 'name', label: 'Nombre' }, { key: 'url', label: 'URL', type: 'url' }]} sort={{ key: '_c', dir: 'desc' }} addLabel="Añadir app" />
         </div>
       </Modal>
+
+      <Modal open={!!quick} onClose={() => setQuick('')} title={quick === 'task' ? 'Nueva tarea' : quick === 'event' ? 'Nuevo evento' : quick === 'money' ? 'Apuntar dinero' : 'Nueva idea o nota'}
+        footer={<><Btn onClick={() => setQuick('')}>Cancelar</Btn><Btn variant="primary" onClick={saveQuick}>Guardar</Btn></>}>
+        <form className="qform" onSubmit={(e) => { e.preventDefault(); saveQuick(); }}>
+          {quick === 'task' && <>
+            <label className="field full"><span>¿Qué tienes que hacer?</span><input className="input" autoFocus value={f.task || ''} onChange={(e) => set('task', e.target.value)} placeholder="Ej. Llamar al club X" /></label>
+            <label className="field full"><span>¿Para cuándo? (opcional)</span><input className="input" type="date" value={f.due || ''} onChange={(e) => set('due', e.target.value)} /></label>
+          </>}
+          {quick === 'event' && <>
+            <label className="field full"><span>¿Qué es?</span><input className="input" autoFocus value={f.title || ''} onChange={(e) => set('title', e.target.value)} placeholder="Ej. Reunión con Recomed" /></label>
+            <label className="field"><span>Día</span><input className="input" type="date" value={f.date || t} onChange={(e) => set('date', e.target.value)} /></label>
+            <label className="field"><span>Hora (opcional)</span><input className="input" type="time" value={f.time || ''} onChange={(e) => set('time', e.target.value)} /></label>
+          </>}
+          {quick === 'money' && <>
+            <div className="field full"><div className="seg big">{['Gasto', 'Ingreso'].map((x) => <button key={x} type="button" className={f.type === x ? 'on' : ''} onClick={() => setF((y) => ({ ...y, type: x, category: x === 'Ingreso' ? 'Nómina' : 'Comida' }))}>{x}</button>)}</div></div>
+            <label className="field"><span>Importe (€)</span><input className="input" autoFocus type="number" inputMode="decimal" step="any" value={f.amount ?? ''} onChange={(e) => set('amount', e.target.value)} placeholder="0" /></label>
+            <label className="field"><span>Categoría</span><select className="sel" style={{ width: '100%' }} value={f.category} onChange={(e) => set('category', e.target.value)}>{FIN_CATS.map((c) => <option key={c}>{c}</option>)}</select></label>
+            <label className="field"><span>Concepto (opcional)</span><input className="input" value={f.note || ''} onChange={(e) => set('note', e.target.value)} placeholder="Ej. Cena con el equipo" /></label>
+            <label className="field"><span>Día</span><input className="input" type="date" value={f.date || t} onChange={(e) => set('date', e.target.value)} /></label>
+          </>}
+          {quick === 'note' && <>
+            <label className="field full"><span>Título</span><input className="input" autoFocus value={f.title || ''} onChange={(e) => set('title', e.target.value)} placeholder="Ej. Idea para la charla del Laietà" /></label>
+            <label className="field full"><span>Detalle (opcional)</span><textarea className="ta" rows={4} value={f.body || ''} onChange={(e) => set('body', e.target.value)} /></label>
+          </>}
+          <button type="submit" hidden />
+        </form>
+      </Modal>
+      {toast && <div className="toast" role="status">{toast}</div>}
     </>
   );
 }

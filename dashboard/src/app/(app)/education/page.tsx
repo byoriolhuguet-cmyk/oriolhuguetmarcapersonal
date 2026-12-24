@@ -6,7 +6,7 @@ import NotesPane from '@/components/NotesPane';
 export default function Education() {
   return (
     <>
-      <PageHead n="06" title="Education" sub="Universidad, cursos, lecturas, idiomas y apuntes." />
+      <PageHead n="06" title="Formación" sub="Universidad, cursos, lecturas, idiomas y apuntes." />
       <Tabs tabs={[
         { id: 'uni', label: 'Universidad', node: <RecordList storeKey="edu:uni" titleField="title" groupBy="status" sort={{ key: 'date', dir: 'asc' }} fields={[{ key: 'title', label: 'Examen / entrega' }, { key: 'subject', label: 'Asignatura' }, { key: 'type', label: 'Tipo', type: 'select', options: ['Examen', 'Entrega', 'Práctica', 'Seminario', 'Otro'] }, { key: 'date', label: 'Fecha', type: 'date' }, { key: 'grade', label: 'Nota', type: 'number' }, { key: 'status', label: 'Estado', type: 'select', options: ['Pendiente', 'Preparando', 'Hecho'], def: 'Pendiente' }, { key: 'notes', label: 'Notas', type: 'long' }]} columns={['title', 'subject', 'type', 'date', 'grade', 'status']} filters={['subject', 'type', 'status']} addLabel="Añadir" /> },
         { id: 'courses', label: 'Cursos', node: <RecordList storeKey="edu:courses" titleField="name" groupBy="status" fields={[{ key: 'name', label: 'Curso' }, { key: 'platform', label: 'Plataforma' }, { key: 'url', label: 'Enlace', type: 'url' }, { key: 'progress', label: 'Progreso', type: 'percent' }, { key: 'status', label: 'Estado', type: 'select', options: ['Pendiente', 'En curso', 'Completado'], def: 'Pendiente' }]} columns={['name', 'platform', 'progress', 'status', 'url']} addLabel="Nuevo curso" /> },

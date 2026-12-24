@@ -98,7 +98,7 @@ export default function RecordList(p: Props) {
         <Btn variant="primary" onClick={() => open()}>+ {p.addLabel || 'Añadir'}</Btn>
       </div>
 
-      {list.length === 0 ? <Empty>{p.emptyText || 'Nada por aquí todavía.'}</Empty> : view === 'board' && gb ? (
+      {list.length === 0 ? <Empty action={rows.length === 0 ? <Btn variant="primary" onClick={() => open()}>+ {p.addLabel || 'Añadir'}</Btn> : undefined}>{rows.length ? 'Ningún resultado con estos filtros.' : (p.emptyText || 'Todavía no hay nada aquí. Empieza con el primero.')}</Empty> : view === 'board' && gb ? (
         <div className="board">
           {[...(gb.options || []), ''].filter((o, i, a) => o || list.some((r) => !a.includes(r[gb.key]) || !r[gb.key])).map((o) => {
             const known = gb.options || [];
@@ -123,8 +123,8 @@ export default function RecordList(p: Props) {
           <thead><tr>{cols.map((c) => <th key={c.key}>{c.label}</th>)}{p.extraCols?.map((c) => <th key={c.label}>{c.label}</th>)}</tr></thead>
           <tbody>{list.map((r, i) => (
             <tr key={r.id} onClick={() => open(r)}>
-              {cols.map((c) => <td key={c.key}>{fmtCell(c, r, { idx: i, toggle: () => patch(r.id, { [c.key]: !r[c.key] }) })}</td>)}
-              {p.extraCols?.map((c) => <td key={c.label}>{c.render(r)}</td>)}
+              {cols.map((c, ci) => <td key={c.key} data-label={c.label} className={ci === 0 ? 'td-main' : ''}>{fmtCell(c, r, { idx: i, toggle: () => patch(r.id, { [c.key]: !r[c.key] }) })}</td>)}
+              {p.extraCols?.map((c) => <td key={c.label} data-label={c.label}>{c.render(r)}</td>)}
             </tr>))}</tbody>
         </table></div>
       )}

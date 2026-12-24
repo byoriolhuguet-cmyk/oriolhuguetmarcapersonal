@@ -6,7 +6,7 @@ import NotesPane from '@/components/NotesPane';
 export default function Brain() {
   return (
     <>
-      <PageHead n="11" title="Second Brain" sub="Todo lo que quieres recordar, conectar y reutilizar." />
+      <PageHead n="11" title="Segundo cerebro" sub="Todo lo que quieres recordar, conectar y reutilizar." />
       <Tabs tabs={[
         { id: 'lib', label: 'Biblioteca', node: <RecordList storeKey="brain:library" titleField="title" fields={[{ key: 'title', label: 'Título' }, { key: 'kind', label: 'Tipo', type: 'select', options: ['Libro', 'Curso', 'Podcast', 'Vídeo', 'Paper', 'Herramienta', 'Otro'] }, { key: 'topic', label: 'Tema' }, { key: 'url', label: 'Enlace', type: 'url' }, { key: 'status', label: 'Estado', type: 'select', options: ['Por ver', 'En curso', 'Hecho'], def: 'Por ver' }, { key: 'notes', label: 'Lo que me llevo', type: 'long' }]} columns={['title', 'kind', 'topic', 'status', 'url']} filters={['kind', 'topic', 'status']} addLabel="Añadir a la biblioteca" /> },
         { id: 'notes', label: 'Notas', node: <NotesPane storeKey="brain:notes" label="Nota" /> },

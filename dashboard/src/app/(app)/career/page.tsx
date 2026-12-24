@@ -5,7 +5,7 @@ import RecordList from '@/components/RecordList';
 export default function Career() {
   return (
     <>
-      <PageHead n="07" title="Career" sub="Experiencia, CV, habilidades, networking y plan de carrera." />
+      <PageHead n="07" title="Carrera" sub="Experiencia, CV, habilidades, networking y plan de carrera." />
       <Tabs tabs={[
         { id: 'exp', label: 'Experiencia', node: <RecordList storeKey="car:exp" titleField="role" sort={{ key: 'start', dir: 'desc' }} fields={[{ key: 'role', label: 'Puesto' }, { key: 'company', label: 'Organización' }, { key: 'start', label: 'Inicio', type: 'date' }, { key: 'end', label: 'Fin (vacío = actual)', type: 'date' }, { key: 'desc', label: 'Funciones', type: 'long' }, { key: 'wins', label: 'Logros', type: 'long' }]} columns={['role', 'company', 'start', 'end']} addLabel="Nueva experiencia" /> },
         { id: 'cv', label: 'CV y portfolio', node: <div className="stack"><RecordList storeKey="car:cv" titleField="name" fields={[{ key: 'name', label: 'Documento' }, { key: 'kind', label: 'Tipo', type: 'select', options: ['CV', 'Portfolio', 'LinkedIn', 'Web personal', 'Carta de presentación', 'Otro'] }, { key: 'url', label: 'Enlace', type: 'url' }, { key: 'version', label: 'Versión' }, { key: 'updated', label: 'Actualizado', type: 'date' }]} columns={['name', 'kind', 'version', 'updated', 'url']} addLabel="Añadir documento" /><NoteBox storeKey="car:pitch" label="Mi pitch personal (30 segundos)" rows={4} /></div> },

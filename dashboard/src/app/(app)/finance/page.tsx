@@ -16,6 +16,7 @@ function Overview() {
   const byCat = Object.entries(tx.filter((t) => t.type === 'Gasto' && monthOf(t.date) === ym).reduce((a: any, t) => ({ ...a, [t.category || 'Otros']: (a[t.category || 'Otros'] || 0) + Number(t.amount) }), {})).map(([label, value]) => ({ label, value: value as number })).sort((a, b) => b.value - a.value).slice(0, 6);
   return (
     <div className="stack">
+      {!tx.length && <div className="onboard"><div><b>Empieza apuntando tu primer movimiento</b><span>Cada gasto o ingreso que apuntes aparece aquí en gráficos. También puedes apuntarlos en un segundo desde Inicio.</span></div><a className="btn primary" href="#tx">Apuntar movimiento</a></div>}
       <div className="grid g4">
         <Stat label="Patrimonio neto" value={eur(netWorth(assets, sav, inv, debts))} />
         <Stat label="Ingresos del mes" value={eur(mt.inc)} />
@@ -69,7 +70,7 @@ function FI() {
 export default function Finance() {
   return (
     <>
-      <PageHead n="04" title="Finance" sub="Ingresos, presupuesto, patrimonio e independencia financiera." />
+      <PageHead n="04" title="Finanzas" sub="Ingresos, presupuesto, patrimonio e independencia financiera." />
       <Tabs tabs={[
         { id: 'ov', label: 'Resumen', node: <Overview /> },
         { id: 'tx', label: 'Ingresos y gastos', node: <RecordList storeKey="fin:tx" titleField="note" sort={{ key: 'date', dir: 'desc' }} fields={[{ key: 'date', label: 'Fecha', type: 'date', def: 'today' }, { key: 'type', label: 'Tipo', type: 'select', options: ['Ingreso', 'Gasto'], def: 'Gasto' }, { key: 'category', label: 'Categoría', type: 'select', options: CATS }, { key: 'amount', label: 'Importe (€)', type: 'money' }, { key: 'note', label: 'Concepto' }]} columns={['date', 'type', 'category', 'amount', 'note']} filters={['type', 'category']} addLabel="Movimiento" summary={(rows) => { const i = sum(rows.filter((r) => r.type === 'Ingreso').map((r) => r.amount)), g = sum(rows.filter((r) => r.type === 'Gasto').map((r) => r.amount)); return <div className="grid g3"><Stat label="Ingresos (filtro)" value={eur(i)} /><Stat label="Gastos (filtro)" value={eur(g)} /><Stat label="Balance" value={eur(i - g)} tone={i - g >= 0 ? 'pos' : 'neg'} /></div>; }} /> },

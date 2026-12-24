@@ -27,7 +27,7 @@ function Overview() {
 export default function Health() {
   return (
     <>
-      <PageHead n="05" title="Health & Fitness" sub="Entreno, cuerpo, nutrición, sueño y hábitos." />
+      <PageHead n="05" title="Salud" sub="Entreno, cuerpo, nutrición, sueño y hábitos." />
       <Tabs tabs={[
         { id: 'ov', label: 'Resumen', node: <Overview /> },
         { id: 'wk', label: 'Entrenamientos', node: <RecordList storeKey="hf:workouts" titleField="focus" sort={{ key: 'date', dir: 'desc' }} fields={[{ key: 'date', label: 'Fecha', type: 'date', def: 'today' }, { key: 'type', label: 'Tipo', type: 'select', options: ['Fuerza', 'Cardio', 'Deporte', 'Movilidad', 'Otro'] }, { key: 'focus', label: 'Sesión / foco' }, { key: 'duration', label: 'Duración (min)', type: 'number' }, { key: 'intensity', label: 'Intensidad', type: 'rating' }, { key: 'notes', label: 'Notas', type: 'long' }]} columns={['date', 'type', 'focus', 'duration', 'intensity']} filters={['type']} addLabel="Entrenamiento" /> },
