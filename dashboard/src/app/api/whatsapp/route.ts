@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'node:crypto';
-import { runCommand } from '@/lib/server/commands';
+import { replyText } from '@/lib/server/ai';
 import { sendWhatsApp } from '@/lib/server/notify';
 import { allow } from '@/lib/storage';
 
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     if (!(await allow('wa', 60, 600))) break;
     const text = m.type === 'text' ? m.text?.body : m.type === 'button' ? m.button?.text : m.interactive?.button_reply?.title || '';
     let reply: string;
-    try { reply = text ? await runCommand(text, 'WhatsApp') : 'De momento solo entiendo mensajes de texto. Escribe «ayuda».'; }
+    try { reply = text ? await replyText(text, 'WhatsApp') : 'De momento solo entiendo mensajes de texto. Escribe «ayuda».'; }
     catch { reply = 'Ups, no he podido guardarlo. Inténtalo de nuevo en un momento.'; }
     try { await sendWhatsApp(reply, m.from); } catch {}
   }

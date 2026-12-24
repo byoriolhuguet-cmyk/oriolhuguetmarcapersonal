@@ -19,6 +19,7 @@ export async function GET() {
     calendars: cals.map((c) => ({ id: c.id, name: c.name, color: c.color, url: mask(c.url), fromEnv: c.id.startsWith('env'), ...st.find((s) => s.id === c.id) })),
     email: { ready: emailReady(), to: process.env.REPORT_TO || process.env.GMAIL_USER || '' },
     whatsapp: { ready: waReady(), inbound: !!(process.env.WA_APP_SECRET && process.env.WA_VERIFY_TOKEN), to: process.env.WA_TO ? `+${process.env.WA_TO.replace(/\D/g, '').slice(0, 2)}•••${process.env.WA_TO.slice(-3)}` : '' },
+    ai: { ready: !!process.env.ANTHROPIC_API_KEY },
     cron: { ready: !!process.env.CRON_SECRET, last: await readKey('conn:lastreport', null) },
   });
 }

@@ -20,7 +20,7 @@ function Rich({ t }: { t: string }) {
 export default function Chat() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([HELLO]);
-  const [line, setLine] = useState(''); const [busy, setBusy] = useState(false);
+  const [line, setLine] = useState(''); const [busy, setBusy] = useState(false); const [ai, setAi] = useState(false);
   const box = useRef<HTMLDivElement>(null); const inp = useRef<HTMLInputElement>(null);
 
   useEffect(() => { try { const s = sessionStorage.getItem(KEY); if (s) setMsgs(JSON.parse(s)); } catch {} }, []);
@@ -36,9 +36,9 @@ export default function Chat() {
   async function send(txt = line) {
     const text = txt.trim(); if (!text || busy) return;
     setLine(''); setMsgs((m) => [...m, { me: true, t: text }]); setBusy(true);
-    const r = await fetch(`${BASE}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
+    const r = await fetch(`${BASE}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, history: msgs.slice(1).slice(-10).map((m) => ({ me: m.me, t: m.t })) }) })
       .then((x) => (x.status === 401 ? (location.href = BASE + '/login', null) : x.json())).catch(() => null);
-    setBusy(false);
+    setBusy(false); if (r) setAi(!!r.ai);
     setMsgs((m) => [...m, r ? { me: false, t: r.reply || r.error, results: r.results, actions: r.actions } : { me: false, t: 'No hay conexión. Inténtalo de nuevo.' }]);
     // Lo guardado en el servidor se refleja al volver a la pantalla
     if (r && !r.results?.length) dispatchEvent(new Event('focus'));
@@ -53,7 +53,7 @@ export default function Chat() {
       <aside className={`chat ${open ? 'open' : ''}`} aria-label="Chat del panel" aria-hidden={!open}>
         <header className="chat-h">
           <span className="chat-av"><img src="/dashboard/logo-oh-mark.svg" alt="" width={18} /></span>
-          <div><b>Tu panel</b><small>Apunta, pregunta y busca escribiendo</small></div>
+          <div><b>Tu panel {ai && <span className="ai-tag">IA</span>}</b><small>{ai ? 'Escríbeme como quieras: lo entiendo' : 'Apunta, pregunta y busca escribiendo'}</small></div>
           <button type="button" className="it-a" onClick={() => setMsgs([HELLO])} title="Borrar conversación" aria-label="Borrar conversación"><Icon d={ICONS.refresh} size={16} /></button>
           <button type="button" className="it-a" onClick={() => setOpen(false)} aria-label="Cerrar"><Icon d="M6 6l12 12M18 6L6 18" size={18} /></button>
         </header>

@@ -7,7 +7,7 @@ import { Icon } from '@/components/Shell';
 import { PageHead, Btn, Modal } from '@/components/ui';
 
 type Cal = { id: string; name: string; color: string; url: string; fromEnv?: boolean; ok?: boolean; error?: string; count?: number };
-type St = { backend: string; calendars: Cal[]; email: { ready: boolean; to: string }; whatsapp: { ready: boolean; inbound: boolean; to: string }; cron: { ready: boolean; last: { at: number; res: Record<string, string> } | null } };
+type St = { backend: string; calendars: Cal[]; email: { ready: boolean; to: string }; whatsapp: { ready: boolean; inbound: boolean; to: string }; ai?: { ready: boolean }; cron: { ready: boolean; last: { at: number; res: Record<string, string> } | null } };
 
 const Pill = ({ ok, children }: { ok: boolean | 'part'; children: React.ReactNode }) => <span className={`cpill ${ok === true ? 'ok' : ok === 'part' ? 'part' : ''}`}><i />{children}</span>;
 const api = (p: string, init?: RequestInit) => fetch(`${BASE}/api/${p}`, { cache: 'no-store', ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) } });
@@ -89,6 +89,20 @@ export default function Connections() {
             </Steps>
             <p className="muted small">Ese enlace es privado: queda guardado solo en el servidor del panel y no se muestra entero en ningún sitio. Si algún día lo compartes por error, en esa misma pantalla de Google puedes «Restablecer» y crear uno nuevo.</p>
           </details>
+        </div>
+      </section>
+
+      <section className="card conn">
+        <header className="card-h"><h3><span className="chipi" style={{ ['--c' as any]: '#d97706', width: 32, height: 32 }}><Icon d={ICONS.brain} size={18} stroke={2} /></span>Chat con IA</h3>
+          <Pill ok={st?.ai?.ready ? true : false}>{st?.ai?.ready ? 'Activado' : 'Sin activar'}</Pill></header>
+        <div className="card-b">
+        <p className="cdesc">Con la IA (Claude), el chat del panel y WhatsApp entienden cualquier forma de decirlo: «ayer me fundí 20 pavos en una cena con Marta y el jueves tengo dentista a las 10» y lo apunta todo. Sin ella, el chat funciona igual con frases tipo «gasto 20 comida».</p>
+        {!st?.ai?.ready && <Steps>
+          <li>Entra en <b>platform.claude.com</b> con tu cuenta (es la consola de desarrolladores de Anthropic, distinta de claude.ai), añade un método de pago y crea una <b>API key</b> en «API keys».</li>
+          <li>En Vercel → proyecto <b>oriolhuguet-dashboard</b> → Settings → Environment Variables, añade <code>ANTHROPIC_API_KEY</code> con esa clave (marcada como Sensitive, entorno Production).</li>
+          <li>Vuelve a publicar el panel (Deployments → Redeploy) y abre el chat: verás la etiqueta <b>IA</b>.</li>
+        </Steps>}
+        <p className="muted small">Se cobra por uso. Con un uso personal normal suele ser poco; puedes poner un límite de gasto en la consola. El panel además limita el chat a 120 mensajes por hora.</p>
         </div>
       </section>
 

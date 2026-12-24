@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "ical.js": "^2.2.1",
     "leaflet": "^1.9.4",
     "next": "^15.5.0",
