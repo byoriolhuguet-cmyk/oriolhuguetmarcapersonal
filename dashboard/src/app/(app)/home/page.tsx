@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from '@/lib/store';
-import { today, addDays, parse, MONTHS, WEEKDAYS_LONG, cap, eur, sum, fdate, monthOf, uid, safeUrl } from '@/lib/util';
+import { today, addDays, parse, MONTHS, WEEKDAYS_LONG, cap, eur, sum, fdate, monthOf, uid, safeUrl, nextAnnual, daysBetween } from '@/lib/util';
 import { PROJECT_SEED, APP_SEED } from '@/lib/seeds';
 import { netWorth, monthTotals, Tx } from '@/lib/fin';
 import { AREAS, ICONS, area } from '@/lib/areas';
@@ -16,6 +16,13 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 /** Anillo de progreso del día */
 function Ring({ value, label, free }: { value: number; label: string; free?: boolean }) {
+  if (value >= 1 && !free) return (
+    <div className="ring full" role="img" aria-label="Día completo">
+      <svg viewBox="0 0 100 100" width="112" height="112"><circle cx="50" cy="50" r="42" className="ring-fg" strokeDasharray="264 0" /></svg>
+      <div><b className="ring-free"><Icon d={ICONS.check} size={30} stroke={2.6} /></b><span>¡Día completo!</span></div>
+      <span className="confetti" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ ['--k' as any]: i }} />)}</span>
+    </div>
+  );
   const r = 42, c = 2 * Math.PI * r, v = Math.max(0, Math.min(1, value));
   return (
     <div className="ring" role="img" aria-label={`${Math.round(v * 100)}% del día hecho`}>
@@ -111,9 +118,63 @@ function WeekStrip({ items, todo, t }: { items: PItem[]; todo: any[]; t: string 
   );
 }
 
+const inDays = (n: number) => (n === 0 ? 'Hoy' : n === 1 ? 'Mañana' : `En ${n} días`);
+
+/** Lo que viene: cumpleaños y fechas importantes, y cobros de suscripciones */
+function Upcoming() {
+  const t = today();
+  const [dates] = useStore<any[]>('rel:dates', []); const [subs] = useStore<any[]>('res:subs', []);
+  const list = [
+    ...dates.filter((r) => r.date).map((r) => { const n = r.yearly ? nextAnnual(r.date) : { date: r.date, days: daysBetween(t, r.date) };
+      return { id: 'd' + r.id, title: r.name, kind: r.kind || 'Fecha', date: n.date, days: n.days, area: 'relationships', href: '/relationships#dates' }; }),
+    ...subs.filter((r) => r.renewal && r.active !== false).map((r) => ({ id: 's' + r.id, title: r.name, kind: `Cobro · ${eur(Number(r.cost) || 0)}`, date: r.renewal, days: daysBetween(t, r.renewal), area: 'resources', href: '/resources#subs' })),
+  ].filter((x) => x.days >= 0 && x.days <= 30).sort((a, b) => a.days - b.days).slice(0, 6);
+  if (!list.length) return null;
+  return (
+    <section className="card">
+      <header className="card-h"><h3><AreaChip id="relationships" size={28} />Próximamente</h3><span className="muted small">30 días</span></header>
+      <div className="card-b">{list.map((x) => (
+        <Link key={x.id} href={x.href} className="up-i"><AreaChip id={x.area} size={32} /><span className="up-t"><b>{x.title}</b><small>{x.kind} · {fdate(x.date)}</small></span><span className={`up-d ${x.days <= 3 ? 'soon' : ''}`}>{inDays(x.days)}</span></Link>
+      ))}</div>
+    </section>
+  );
+}
+
+/** Resumen de los últimos 7 días: hábitos día a día, tareas hechas, gasto y entrenos */
+function MyWeek({ habits, todo, tx }: { habits: { days: string[] }[]; todo: any[]; tx: Tx[] }) {
+  const t = today(); const from = addDays(t, -6); const prevFrom = addDays(t, -13);
+  const [workouts] = useStore<any[]>('hf:workouts', []);
+  const days = Array.from({ length: 7 }, (_, i) => addDays(from, i));
+  const L = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+  const hPct = days.map((d) => (habits.length ? habits.filter((h) => h.days.includes(d)).length / habits.length : 0));
+  const doneW = todo.filter((x) => x.doneAt && x.doneAt >= from).length;
+  const spend = (a: string, b: string) => sum(tx.filter((x) => x.type === 'Gasto' && x.date >= a && x.date <= b).map((x) => x.amount));
+  const sW = spend(from, t), sP = spend(prevFrom, addDays(from, -1));
+  const wk = workouts.filter((x) => x.date >= from).length;
+  if (!habits.length && !doneW && !sW && !wk) return null;
+  const diff = sP ? Math.round(((sW - sP) / sP) * 100) : 0;
+  return (
+    <section className="card">
+      <header className="card-h"><h3><AreaChip id="vision" size={28} />Tus últimos 7 días</h3></header>
+      <div className="card-b">
+        {habits.length > 0 && <div className="wk-bars" aria-label="Hábitos cumplidos cada día">
+          {days.map((d, i) => <span key={d} className={d === t ? 'now' : ''} title={`${Math.round(hPct[i] * 100)}% de hábitos`}><i><em style={{ height: `${Math.max(6, hPct[i] * 100)}%`, opacity: hPct[i] ? 1 : .25 }} /></i><small>{L[parse(d).getDay()]}</small></span>)}
+          <div className="wk-l"><b>{Math.round((sum(hPct) / 7) * 100)}%</b><small>de hábitos cumplidos</small></div>
+        </div>}
+        <div className="wk-n">
+          <div><b>{doneW}</b><small>{doneW === 1 ? 'tarea hecha' : 'tareas hechas'}</small></div>
+          <div><b>{wk}</b><small>{wk === 1 ? 'entreno' : 'entrenos'}</small></div>
+          <div><b>{eur(sW)}</b><small>gastado{sP ? <> · <span className={diff > 0 ? 'neg' : 'pos'}>{diff > 0 ? '+' : ''}{diff}%</span> vs. semana anterior</> : ''}</small></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const t = today(); const d = parse(t);
   const [focus, setFocus] = useStore<string>('home:focus:' + t, '');
+  const [focusDone, setFocusDone] = useStore<boolean>('home:focusdone:' + t, false);
   const [items, setItems] = useStore<PItem[]>('plan:items', []);
   const [todo, setTodo] = useStore<any[]>('plan:todo', []);
   const [q] = useStore<any[]>('vis:quarter', []); const [an] = useStore<any[]>('vis:annual', []);
@@ -129,15 +190,17 @@ export default function Home() {
   const [quick, setQuick] = useState<Quick>('');
   const [f, setF] = useState<Record<string, any>>({});
   const [newTask, setNewTask] = useState('');
-  const [toast, setToast] = useState('');
+  const [toast, setToast] = useState<{ m: string; undo?: () => void } | null>(null);
 
   const todayItems = items.filter((i) => i.date === t);
   const pending = todo.filter((x) => x.status !== 'Hecho').sort((a, b) => ((a.due || '9') < (b.due || '9') ? -1 : 1));
   const overdue = pending.filter((x) => x.due && x.due < t).length;
   const dueToday = pending.filter((x) => x.due && x.due <= t);
   const hDone = habits.filter((h) => h.days.includes(t)).length;
-  const total = todayItems.length + habits.length + dueToday.length;
-  const done = todayItems.filter((i) => i.done).length + hDone;
+  const doneToday = todo.filter((x) => x.status === 'Hecho' && x.doneAt === t).length;
+  const hasFocus = !!focus.trim();
+  const total = todayItems.length + habits.length + dueToday.length + doneToday + (hasFocus ? 1 : 0);
+  const done = todayItems.filter((i) => i.done).length + hDone + doneToday + (hasFocus && focusDone ? 1 : 0);
   const goals = [...q.filter((g) => g.status === 'En marcha'), ...an.filter((g) => g.status === 'En marcha')].slice(0, 4);
   const upcoming = items.filter((i) => i.date > t && i.date <= addDays(t, 7)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).slice(0, 5);
   const mt = monthTotals(tx, monthOf(t)); const nw = netWorth(assets, sav, inv, debts);
@@ -145,7 +208,7 @@ export default function Home() {
   const sl = sleep.filter((s) => s.date >= addDays(t, -6) && s.hours); const slAvg = sl.length ? sum(sl.map((s) => s.hours)) / sl.length : 0;
   const hour = new Date().getHours();
   const hello = hour < 6 ? 'Buenas noches' : hour < 14 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches';
-  const summary = !total && !pending.length ? 'Día despejado. Elige lo único que tiene que pasar hoy y empieza por ahí.'
+  const summary = total && done >= total ? 'Lo has hecho todo por hoy. Buen trabajo: el resto es tiempo tuyo.' : !total && !pending.length ? 'Día despejado. Elige lo único que tiene que pasar hoy y empieza por ahí.'
     : [todayItems.length && plural(todayItems.length, 'evento', 'eventos'), pending.length && plural(pending.length, 'tarea pendiente', 'tareas pendientes'), habits.length && `${hDone}/${habits.length} hábitos`].filter(Boolean).join(' · ');
   const numbers = [
     (assets.length || sav.length || inv.length || debts.length) && { l: 'Patrimonio', v: eur(nw), c: '#059669', href: '/finance' },
@@ -154,14 +217,17 @@ export default function Home() {
     slAvg && { l: 'Sueño medio', v: `${slAvg.toFixed(1)} h`, s: 'últimos 7 días', c: '#7c3aed', href: '/health' },
   ].filter(Boolean) as { l: string; v: string; s?: string; c: string; href: string }[];
 
-  const flash = (m: string) => { setToast(m); setTimeout(() => setToast(''), 2200); };
+  const timer = useRef<any>(null);
+  const flash = (m: string, undo?: () => void) => { clearTimeout(timer.current); setToast({ m, undo }); timer.current = setTimeout(() => setToast(null), undo ? 5000 : 2200); };
   const openQuick = (k: Quick) => { setF(k === 'money' ? { type: 'Gasto', category: 'Comida', date: t } : k === 'event' ? { date: t } : {}); setQuick(k); };
-  const addTask = (task: string, due?: string) => { if (!task.trim()) return; setTodo((a) => [{ id: uid(), _c: Date.now(), task: task.trim(), status: 'Por hacer', priority: 'Media', due: due || '', area: '', notes: '' }, ...a]); };
+  const addTask = (task: string, due?: string) => { if (!task.trim()) return ''; const id = uid(); setTodo((a) => [{ id, _c: Date.now(), task: task.trim(), status: 'Por hacer', priority: 'Media', due: due || '', area: '', notes: '' }, ...a]); return id; };
+  const drop = (setter: (u: (p: any[]) => any[]) => void, id: string) => () => { setter((a) => a.filter((x) => x.id !== id)); setToast(null); };
   const saveQuick = () => {
-    if (quick === 'task') { if (!f.task?.trim()) return; addTask(f.task, f.due); flash('Tarea añadida'); }
-    if (quick === 'event') { if (!f.title?.trim()) return; setItems((a) => [...a, { id: uid(), title: f.title.trim(), date: f.date || t, time: f.time || '' }]); flash('Evento añadido a la agenda'); }
-    if (quick === 'money') { if (!Number(f.amount)) return; setTx((a) => [{ id: uid(), _c: Date.now(), date: f.date || t, type: f.type, category: f.category, amount: Number(f.amount), note: f.note || f.category } as any, ...a]); flash(f.type === 'Gasto' ? 'Gasto apuntado' : 'Ingreso apuntado'); }
-    if (quick === 'note') { if (!(f.title || f.body)?.trim()) return; setNotes((a) => [{ id: uid(), title: f.title || '', body: f.body || '', date: t, t: Date.now() }, ...a]); flash('Guardado en tu segundo cerebro'); }
+    const id = uid();
+    if (quick === 'task') { if (!f.task?.trim()) return; const tid = addTask(f.task, f.due); flash('Tarea añadida', drop(setTodo, tid)); }
+    if (quick === 'event') { if (!f.title?.trim()) return; setItems((a) => [...a, { id, title: f.title.trim(), date: f.date || t, time: f.time || '' }]); flash('Evento añadido a la agenda', drop(setItems as any, id)); }
+    if (quick === 'money') { if (!Number(f.amount)) return; setTx((a) => [{ id, _c: Date.now(), date: f.date || t, type: f.type, category: f.category, amount: Number(f.amount), note: f.note || f.category } as any, ...a]); flash(f.type === 'Gasto' ? `Gasto de ${eur(Number(f.amount))} apuntado` : `Ingreso de ${eur(Number(f.amount))} apuntado`, drop(setTx as any, id)); }
+    if (quick === 'note') { if (!(f.title || f.body)?.trim()) return; setNotes((a) => [{ id, title: f.title || '', body: f.body || '', date: t, t: Date.now() }, ...a]); flash('Guardado en tu segundo cerebro', drop(setNotes, id)); }
     setQuick('');
   };
   const set = (k: string, v: any) => setF((x) => ({ ...x, [k]: v }));
@@ -185,7 +251,10 @@ export default function Home() {
           <h1>{hello}, Oriol</h1>
           <p>{summary}</p>
           <label className="focus"><span><Icon d={ICONS.sun} size={16} />Foco de hoy</span>
-            <input value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="Lo único que tiene que pasar hoy…" /></label>
+            <span className={`focus-r ${hasFocus && focusDone ? 'ok' : ''}`}>
+              <input value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="Lo único que tiene que pasar hoy…" />
+              {hasFocus && <button type="button" className="focus-ok" aria-pressed={focusDone} onClick={(e) => { e.preventDefault(); setFocusDone(!focusDone); if (!focusDone) flash('¡Foco cumplido! Lo importante, hecho.'); }}><Icon d={ICONS.check} size={16} stroke={2.6} />{focusDone ? 'Hecho' : 'Marcar hecho'}</button>}
+            </span></label>
           <WeekStrip items={items} todo={todo} t={t} />
         </div>
         <Ring value={total ? done / total : 0} free={!total} label={`${done} de ${total} hecho`} />
@@ -211,7 +280,7 @@ export default function Home() {
           <div className="card-b">
             {pending.slice(0, 7).map((x) => (
               <label key={x.id} className="task">
-                <input type="checkbox" onChange={() => { setTodo((a) => a.map((y) => (y.id === x.id ? { ...y, status: 'Hecho' } : y))); flash('¡Hecha! Una menos'); }} />
+                <input type="checkbox" onChange={() => { const prev = x.status; setTodo((a) => a.map((y) => (y.id === x.id ? { ...y, status: 'Hecho', doneAt: t } : y))); flash('¡Hecha! Una menos', () => { setTodo((a) => a.map((y) => (y.id === x.id ? { ...y, status: prev, doneAt: undefined } : y))); setToast(null); }); }} />
                 <span className="task-t">{x.task}</span>
                 {x.due && <span className={`task-d ${x.due < t ? 'bad' : x.due === t ? 'now' : ''}`}>{x.due === t ? 'Hoy' : fdate(x.due)}</span>}
               </label>
@@ -235,6 +304,8 @@ export default function Home() {
             : <div className="calm"><Icon d={ICONS.sparkle} size={20} />Aún no tienes hábitos. <Link href="/planning">Créalos en Agenda → Hábitos</Link> y márcalos aquí cada día con un toque.</div>}
         </div>
       </section>
+
+      <div className="grid g2 home-more"><MyWeek habits={habits} todo={todo} tx={tx} /><Upcoming /></div>
 
       <h2 className="sec-t">Tu vida, por áreas</h2>
       <div className="tiles">
@@ -297,7 +368,7 @@ export default function Home() {
           <button type="submit" hidden />
         </form>
       </Modal>
-      {toast && <div className="toast" role="status">{toast}</div>}
+      {toast && <div className="toast" role="status"><span>{toast.m}</span>{toast.undo && <button type="button" onClick={toast.undo}>Deshacer</button>}</div>}
     </>
   );
 }

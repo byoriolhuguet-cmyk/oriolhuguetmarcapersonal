@@ -58,12 +58,18 @@ export default function RecordList(p: Props) {
     p.fields.forEach((f) => { if (d[f.key] === undefined) d[f.key] = f.def === 'today' ? today() : f.def ?? (f.type === 'bool' ? false : ''); });
     setDraft(d); setIsNew(true);
   };
+  // Guarda el día en que algo pasa a «Hecho» (para el resumen semanal de Inicio)
+  const stamp = (prev: Row | undefined, next: Row): Row => {
+    if (next.status === 'Hecho' && prev?.status !== 'Hecho') return { ...next, doneAt: today() };
+    if (next.status !== undefined && next.status !== 'Hecho' && next.doneAt) { const { doneAt, ...rest } = next; return rest as Row; }
+    return next;
+  };
   const save = () => {
     if (!draft || !String(draft[titleKey] ?? '').trim()) return;
-    setAll((a) => (isNew ? [draft, ...a] : a.map((r) => (r.id === draft.id ? draft : r)))); setDraft(null);
+    setAll((a) => (isNew ? [stamp(undefined, draft), ...a] : a.map((r) => (r.id === draft.id ? stamp(r, draft) : r)))); setDraft(null);
   };
   const del = () => { if (draft && confirm('¿Eliminar este registro?')) { setAll((a) => a.filter((r) => r.id !== draft.id)); setDraft(null); } };
-  const patch = (id: string, ch: Partial<Row>) => setAll((a) => a.map((r) => (r.id === id ? { ...r, ...ch } : r)));
+  const patch = (id: string, ch: Partial<Row>) => setAll((a) => a.map((r) => (r.id === id ? stamp(r, { ...r, ...ch } as Row) : r)));
   const optsFor = (k: string) => { const f = F(k); return f.options || Array.from(new Set(rows.map((r) => r[k]).filter(Boolean))).sort() as string[]; };
   const cols = (p.columns || p.fields.slice(0, 5).map((f) => f.key)).map(F).filter(Boolean);
   const gb = p.groupBy ? F(p.groupBy) : null;
